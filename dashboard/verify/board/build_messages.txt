@@ -1,0 +1,8 @@
+# build_messages.txt -- written by board/copy_reports.js from board/build/build.log (Vivado 2026.1, board/build.tcl).
+# Only the message lines are copied; the log header (computer name) is left out.
+ERROR 0
+CRITICAL WARNING 0
+WARNING 1
+bitstream written: yes (board/build/burst_ecc_uart.bit)
+
+WARNING: [Synth 8-13157] FSM with state register 'st_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register

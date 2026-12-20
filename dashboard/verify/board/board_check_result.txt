@@ -1,0 +1,6 @@
+# board_check_result.txt -- written by run_board_check.mjs (2026-12-20T04:27:47.723Z). Do not edit by hand.
+1: 579 frames built, 579 replies parsed, against board/uart_frames.txt
+2: hologram in this headless window: available
+
+CHECKS 1263
+FAILED 0

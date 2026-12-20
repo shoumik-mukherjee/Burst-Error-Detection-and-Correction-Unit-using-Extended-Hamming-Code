@@ -1,0 +1,24 @@
+SCHEMATIC CHECK: the How it works schematic (dashboard/js/schem.js) against Vivado's elaborated design
+Vivado export: dashboard/verify/schematic/rtl_netlist.txt (rtl_export.tcl, synth_design -rtl -top burst_ecc_top -part xc7a50tftg256-1; log: vivado_rtl_export_log.txt)
+Run: node dashboard/verify/schematic/check_schematic.js
+
+1. Blocks and their pins (instance name, module, width of every pin, every Vivado pin drawn)
+   16 drawn blocks, 11 Vivado blocks, 5 Vivado ports
+2. Buses, bit by bit: for every bit, the net Vivado has on the pin at each end = the net in the drawing
+   29 buses, 202 wires
+3. corrected and uncorrectable: Vivado's OR gates traced from the output port back to their inputs
+4. Interleaver and deinterleaver wiring: frame[4i+k] = cw_k[i], from the net inside each block
+5. Fault injector: frame_out[j] = frame_in[j] XOR error_mask[j], one XOR per bit
+6. Encoder: each codeword bit, from the data bits (Vivado XOR gates traced back)
+7. Decoder: syndrome, overall parity, flags and correction (Vivado gates traced back to the codeword bits)
+
+NOT TRACEABLE DEC0 data[0]: in Vivado's elaborated netlist the XOR's second input DEC0/data0_i/I1 has no net, while the mux output DEC0/syn_i/O[0] drives net DEC0/syn_i_n_3 with no load. Vivado leaves this one pin unconnected in its export; the drawing follows the RTL line (rtl/hamming_dec.v:38). The working is proven by simulation instead: dashboard/verify/js_check_result.txt (16,424 cases, Vivado xsim).
+NOT TRACEABLE DEC1 data[0]: in Vivado's elaborated netlist the XOR's second input DEC1/data0_i/I1 has no net, while the mux output DEC1/syn_i/O[0] drives net DEC1/syn_i_n_3 with no load. Vivado leaves this one pin unconnected in its export; the drawing follows the RTL line (rtl/hamming_dec.v:38). The working is proven by simulation instead: dashboard/verify/js_check_result.txt (16,424 cases, Vivado xsim).
+NOT TRACEABLE DEC2 data[0]: in Vivado's elaborated netlist the XOR's second input DEC2/data0_i/I1 has no net, while the mux output DEC2/syn_i/O[0] drives net DEC2/syn_i_n_3 with no load. Vivado leaves this one pin unconnected in its export; the drawing follows the RTL line (rtl/hamming_dec.v:38). The working is proven by simulation instead: dashboard/verify/js_check_result.txt (16,424 cases, Vivado xsim).
+NOT TRACEABLE DEC3 data[0]: in Vivado's elaborated netlist the XOR's second input DEC3/data0_i/I1 has no net, while the mux output DEC3/syn_i/O[0] drives net DEC3/syn_i_n_3 with no load. Vivado leaves this one pin unconnected in its export; the drawing follows the RTL line (rtl/hamming_dec.v:38). The working is proven by simulation instead: dashboard/verify/js_check_result.txt (16,424 cases, Vivado xsim).
+
+CONNECTIONS COMPARED 839
+MISMATCHES 0
+NOT TRACEABLE IN THE VIVADO EXPORT 4 (listed above, with the reason)
+SUMMARY: 839 matched, 0 mismatched, 4 not traceable
+Second attempt to trace them (6 ways in the elaborated design, and the fan-in in the synthesized design): trace_data0_result.txt

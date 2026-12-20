@@ -1,0 +1,9 @@
+# visual_check_result.txt -- written by run_visual_check.mjs (2026-12-19T18:36:35.879Z). Do not edit by hand.
+window: page 1266 x 723 CSS px, scaling 150%, GPU: ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)
+schematic, scrolled-during-animation: 18 of 18 blocks painted (weakest block: 2.5 x its outline length)
+schematic, replay-twice: 18 of 18 blocks painted (weakest block: 2.5 x its outline length)
+schematic, left-and-returned: 18 of 18 blocks painted (weakest block: 2.5 x its outline length)
+schematic, browser-tab-hidden: 18 of 18 blocks painted (weakest block: 2.5 x its outline length)
+
+CHECKS 8
+FAILED 0

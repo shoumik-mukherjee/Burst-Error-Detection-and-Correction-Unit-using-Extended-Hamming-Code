@@ -1,0 +1,65 @@
+Hologram board parts (js/holo.js BEHOLO.PARTS), 57 entries, 54 drawn
+Source: the official top-view photo of the EDGE Artix 7, board outline 45,132 to 1550,1288 px
+(1505 x 1156 px = 130 x 100 mm). Positions in mm from the back-left corner (x right, y toward the slide switches).
+Heights are not in the photo: they are the usual height of that package, rounded (1 unit = 10 mm).
+
+id    part                                          x0   y0   x1   y1 mm  h(mm)  how it is drawn                                               unsure
+J5    Power jack                                     1    0   12   16     11.0  box, round opening on the back edge                           
+U9    USB Type-B port (USB PROG / UART)             13   -8   25    9     11.0  tall box past the back edge, square opening with the tongue   
+J9    UART header (GND RX TX)                       27    1   30    8      8.5  1 x 3 pins                                                    
+U4    HDMI connector                                31   -2   46   12      6.0  flat box, HDMI-shaped opening on the back edge                
+P1    VGA connector with side screws                51   -7   82   16     12.5  body, D-shaped shell with 15 pin dots on the back edge, two screw posts
+J6    BLE header (TX RX GND KEY)                    86    1   88   11      8.5  1 x 4 pins                                                    
+J4    BLE power jumper                              86   12   88   19      6.0  2 pins with a cap                                             
+BLE   Bluetooth module with PCB antenna             90   -6  104   22      1.2  flat module board, its chip, meander antenna past the back edge
+J2    Wi-Fi header (TX RX GND GPIO0)               106    1  108   11      8.5  1 x 4 pins                                                    
+J3    Wi-Fi power jumper                           106   12  108   19      6.0  2 pins with a cap                                             
+WIFI  Wi-Fi module ESP-12F with PCB antenna        111   -7  127   18      3.0  module board, metal shield can, meander antenna past the back edge
+SW2   Power switch                                   1   17   14   23      5.0  box with the slider                                           
+D2    Power LED                                     15   20   16   22      0.8  small lens                                                    
+U12   8-pin chip (SOIC)                             25   18   31   26      1.5  flat box, pins on two sides                                   
+U10   USB chip (FTDI, USB to UART and JTAG)          7   25   20   38      1.6  flat square, pins on four sides                               
+Y1    Crystal for the USB chip                      27   28   32   40      3.5  oval HC-49 can                                                
+J8    JTAG header (3V3 GND TCK TDO TDI TMS)          1   26    4   40      3.0  1 x 6 pads                                                    pins or bare pads: the photo shows round pads
+U6    Regulator                                     41   24   46   28      1.0  small flat box                                                
+U8    Regulator                                     57   24   61   28      1.0  small flat box                                                
+U7    Regulator                                     74   24   79   28      1.0  small flat box                                                
+L3    Inductor (2R2)                                47   25   53   34      4.0  square block with its round winding                           
+L2    Inductor (2R2)                                63   25   70   34      4.0  square block with its round winding                           
+L1    Inductor (2R2)                                79   25   86   34      4.0  square block with its round winding                           
+U16   SDRAM                                         59   35   82   48      1.2  long flat box, pins on the long sides                         
+Y2    50 MHz clock                                  83   38   90   44      1.4  flat box                                                      
+J12   Buzzer jumper                                 90   28   92   35      6.0  3 pins with a cap                                             
+LS1   Buzzer                                        94   23  107   36      9.5  cylinder with the sound hole                                  
+U3    Micro SD socket                              114   20  130   37      2.0  low metal box                                                 which side the card goes in
+J1    Audio jack                                   117   39  133   52      6.0  box past the right edge, round opening on the right           
+U13   DAC chip (8 pins)                              2   44    7   51      1.5  flat box, pins on two sides                                   
+RC1   Resistors and capacitors                      10   42   41   54      0.6  NOT DRAWN                                                     count and exact places of the small parts cannot be read from the photo
+RC2   Resistors and capacitors around the regulators  39   20   88   35      0.6  NOT DRAWN                                                     count and exact places cannot be read from the photo
+RC3   Capacitors under the FPGA                     64   72   84   76      0.6  NOT DRAWN                                                     count and exact places cannot be read from the photo
+U15   7-segment display, 4 digits                   11   57   41   72      8.0  block with four 8-shaped digits                               
+J13   ADC / DAC header                               3   56    8   72      8.5  2 x 6 pins                                                    
+U14   Flash memory                                  44   60   51   69      1.5  flat box, pins on two sides                                   
+C33   Capacitor                                     55   66   59   68      2.0  small block                                                   
+C5    Capacitor                                     80   66   85   69      2.0  small block                                                   
+U1    FPGA XC7A50T (FTG256)                         62   53   80   70      3.2  square package, its lid lifts when the chip opens             
+D1    DONE LED                                      90   56   93   58      0.8  small lens                                                    
+SW21  Push button                                   99   49  107   56      5.0  square base with a round cap                                  
+SW19  Push button                                   89   58   97   66      5.0  square base with a round cap                                  
+SW22  Push button                                   99   58  107   66      5.0  square base with a round cap                                  
+SW20  Push button                                  111   58  119   66      5.0  square base with a round cap                                  
+SW23  Push button                                   99   68  107   76      5.0  square base with a round cap                                  
+J11   Expansion header (2 x 10)                    122   53  128   78      8.5  2 x 10 socket                                                 
+LED   16 LEDs                                       14   79  114   81      0.8  16 small lenses in a row                                      
+SW    16 slide switches                             13   84  117   96      5.5  16 boxes, each with its lever                                 
+SW1   Reset button                                 120   83  128   91      5.0  square base with a round cap                                  
+R112  Light sensor (LDR)                             3   80    8   84      2.0  disc with its zigzag track                                    
+Q6    Temperature sensor                             4   87    8   91      4.5  small half-round body                                         
+J7    LCD header                                    31   97   73  100      8.5  1 x 16 socket on the front edge                               pin count
+J10   Header                                        95   97  117  100      8.5  1 x 8 socket on the front edge                                pin count
+H1    Mounting hole                                 23   13   26   16      0.0  ring                                                          
+H2    Mounting hole                                105   21  108   24      0.0  ring                                                          
+H3    Mounting hole                                  5   93    7   96      0.0  ring                                                          
+H4    Mounting hole                                121   94  124   96      0.0  ring                                                          
+
+Negative or > 100 mm values: parts that stick out past the board edge in the photo (connectors, antennas).

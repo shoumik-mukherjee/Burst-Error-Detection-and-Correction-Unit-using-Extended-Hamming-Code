@@ -1,0 +1,34 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Tue Dec  1 12:19:46 2026
+# Process ID         : 32120
+# Current directory  : <project>/sim_work
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/tb_hamming_sim/xsim_script.tcl}
+# Log file           : <project>/sim_work/xsim.log
+# Journal file       : <project>/sim_work\xsim.jou
+# Running On         : <host>
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 125H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 18
+# Host memory        : 16766 MB
+# Swap memory        : 17179 MB
+# Total Virtual      : 33945 MB
+# Available Virtual  : 18340 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_hamming_sim/xsim_script.tcl
+# xsim {tb_hamming_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+--------------------------------------
+ tb_hamming : total tests = 592
+ PASS = 592   FAIL = 0
+--------------------------------------
+$finish called at time : 592 ns : File "<project>/tb/tb_hamming.v" Line 72
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 12:20:01 2026...

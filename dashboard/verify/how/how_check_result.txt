@@ -1,0 +1,7 @@
+HOW IT WORKS CHECK (dashboard/verify/how/run_how_check.mjs, headless Chrome)
+
+A. drawing: 29 buses, 67 ends / labels / single-wire sets checked
+
+
+CHECKS 270
+FAILED 0

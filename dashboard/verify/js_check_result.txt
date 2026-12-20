@@ -1,0 +1,28 @@
+JavaScript copy (dashboard/js/ecc.js) vs Vivado xsim (dashboard/verify/tb_js_check.v)
+
+1. codec, 16 data values x 256 error patterns : 4096 cases, 16384 values compared
+2. burst_ecc_top, lengths 0-32 at every start, 8 data values : 4488 cases, 98736 values compared
+3. tb_burst.v trial sequence (with + without interleaving) : 7840 cases, 54880 values compared
+4. burst mask rule (length 0-32, start -2..34, clamped to 0..32-length) : 1221 cases
+
+MISMATCHES: 0
+
+tb_burst counts per burst length: trials CORR DET WRONG (with interleaving) | CORR DET WRONG (without)
+xsim = dashboard/verify/xsim_tb_burst.txt (original run), js = counted from the JavaScript copy on the same trials
+   1  xsim 640 640 0 0 640 0 0  |  js 640 640 0 0 640 0 0  same
+   2  xsim 620 620 0 0 60 560 0  |  js 620 620 0 0 60 560 0  same
+   3  xsim 600 600 0 0 0 120 480  |  js 600 600 0 0 0 120 480  same
+   4  xsim 580 580 0 0 0 220 360  |  js 580 580 0 0 0 220 360  same
+   5  xsim 560 0 560 0 0 120 440  |  js 560 0 560 0 0 120 440  same
+   6  xsim 540 0 540 0 0 360 180  |  js 540 0 540 0 0 360 180  same
+   7  xsim 520 0 520 0 0 240 280  |  js 520 0 520 0 0 240 280  same
+   8  xsim 500 0 500 0 0 120 380  |  js 500 0 500 0 0 120 380  same
+   9  xsim 480 0 480 0 0 240 240  |  js 480 0 480 0 0 240 240  same
+  10  xsim 460 0 460 0 0 240 220  |  js 460 0 460 0 0 240 220  same
+  11  xsim 440 0 440 0 0 200 240  |  js 440 0 440 0 0 200 240  same
+  12  xsim 420 0 0 420 0 100 320  |  js 420 0 0 420 0 100 320  same
+  13  xsim 400 0 160 240 0 200 200  |  js 400 0 160 240 0 200 200  same
+  14  xsim 380 0 200 180 0 200 180  |  js 380 0 200 180 0 200 180  same
+  15  xsim 360 0 240 120 0 160 200  |  js 360 0 240 120 0 160 200  same
+  16  xsim 340 0 280 60 0 80 260  |  js 340 0 280 60 0 80 260  same
+rows the same: 16 of 16, different: 0

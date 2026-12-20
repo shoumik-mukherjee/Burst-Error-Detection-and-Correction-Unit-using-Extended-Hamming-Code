@@ -1,0 +1,36 @@
+Hologram: stage-by-stage comparison with the reference (2026-12-20)
+Reference: the old repo fpga-accelerator-for-sparse-nn, branch el-phase3 (read only; exported with git archive, never
+checked out): dashboard/js/holo.js and its screenshots results/evidence/dash_final/holo_*.jpg.
+Ours: dashboard/js/holo.js (Demo page). Screenshots of ours: see the list in HANDOFF.md.
+
+Stage            Reference (Basys 3, CNN)                         Ours (EDGE Artix 7, burst ECC)                         Same / changed, and why
+---------------  -----------------------------------------------  -----------------------------------------------------  ------------------------------------------------
+Look             dotted board above a round projector, light       the same shaders, projector, cone, scan ring, dot       same
+                 cone, scan ring, mint/silk/gold colours           sizes and colours (from css/app.css)
+Before connect   board shown at once ("Connect (fake)")            projector only; Run says "Connect first"               changed: the brief asks for the projector only
+Connect          board forms from swirling dots                    the same forming (2 s); SIMULATION strip appears       same forming; strip is new (sim/board split)
+Board            Basys 3, about 20 parts                           EDGE Artix 7, 54 parts drawn from the measured         changed: our board; parts we cannot place
+                                                                   top-view photo (parts_table.txt); 3 groups of small   from the photo are not drawn
+                                                                   parts listed but not drawn
+Input            6,272 pixel bits stream into the USB port         the 16 data_in and 32 error_mask bits (as 0/1          same idea, our real values; the camera now
+                 (0-1.5 s)                                         glyphs) fly into U9 (0-1.0 s); one caption             follows them to the port
+Path on board    none: straight zoom into the FPGA                 U9 -> U10 -> U1, each part lit in turn, a lasting      new: the brief asks for this path
+                                                                   trail and a moving head; camera follows (0-2.0 s)
+Zoom / open      zoom in, the FPGA opens to two cores (1.5-2.3)    zoom in, the lid lifts, the chip opens (2.0-2.7)       same move
+Inside           two panels of cells (dense core, 2:4 core) and    11 blocks in signal order: data_in, ENC3-0, IL,        changed: our design; one caption instead of a
+                 a stage list (conv1, pool, conv2, pool, fc)       error_mask, FI, DIL, DEC3-0, one caption at a time     stage list (the brief: one caption at a time)
+Key moment       none in particular (cores fill in)                FI: camera moves to error_mask and FI, rows above      new: the brief makes the burst the clearest
+                                                                   dim, red lines drop, two shock rings, exact bits in    moment
+                                                                   the caption (from frame_tx and frame_rx)
+Decoders         -                                                 DIL spreads the red bits per codeword; each DEC shows  ours; every bit/flag from js/ecc.js
+                                                                   single_err / double_err and its ending colour
+Answer           zoom out, the answer rises (5.3-6.5)              verdict in the caption, zoom out, the card (verdict,   same "rises" ending; the answer then goes back
+                                                                   data_out, both flags) rises; the answer goes back      over the path in the verdict colour
+                                                                   U1 -> U10 -> U9 (7.1-9.6)
+Length           6.5 s                                             9.6 s (8 to 10 s asked)                                changed: more stages
+Honesty note     "Slowed-down replay, stages not to scale."        "Slowed-down replay. The real logic has no clock."     same kind of note; plus the signal-order line
+                 at the bottom of the hologram                     and "Inside the chip the blocks are drawn in signal
+                                                                   order, not in their places on the silicon." below it
+Controls         Skip, Esc or a click skips                        Skip, Esc or a click skips; Replay                     same, plus Replay
+Speed            dot reduction on slow machines                    the same reduction (never needed here: 60 fps at      same
+                                                                   full detail, visible Chrome, 150%, Intel Arc)

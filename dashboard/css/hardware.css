@@ -1,0 +1,153 @@
+/* dashboard/css/hardware.css -- Hardware tab (js/hardware.js). Reference card/chart style (.hw-chart, .tview in app.css),
+   spacing from --s1..--s6. Colours: the verdict tokens --v-corr, --v-det, --v-silent from app.css (one colour each on every page). */
+.hx { gap: var(--s5); }
+.hx-top .kicker { margin-bottom: var(--s1); }
+.hx .hw-title { font-size: clamp(40px, 4.4vw, 72px); }
+.hx .hw-lead { max-width: 60ch; font-size: 19px; line-height: 1.5; margin-bottom: 0; }
+.hx-sec { display: grid; gap: var(--s2); min-width: 0; }
+.hx-h { margin: 0; display: flex; align-items: baseline; gap: 14px; font: 700 28px/1.2 var(--text); color: var(--silk); }
+.hx-h span { font: 800 22px/1 var(--display); color: var(--gold); }
+.hx-sub { margin: 0; font-size: 17px; line-height: 1.5; color: var(--silk-dim); max-width: 75ch; }
+.hx .na { color: var(--silk-dim); font-style: italic; }
+.hx b.ok { color: var(--gold-hi); } .hx b.al { color: var(--alarm); } .hx b.warn { color: var(--v-det); }
+
+/* 1. summary cards */
+.hx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+.hx-card { display: grid; align-content: start; gap: 8px; padding: var(--s2); border-radius: 12px; min-width: 0;
+           background: rgba(10, 42, 34, .72); box-shadow: inset 0 0 0 1px var(--trace); }
+.hx-card p { margin: 0; }
+.hx-big { font: 800 clamp(44px, 4vw, 60px)/.95 var(--display); color: var(--silk); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hx-big small { font-size: .42em; margin-left: .15em; color: var(--silk-dim); }
+.hx-card.ok .hx-big { color: var(--gold); }
+.hx-card.det .hx-big { color: var(--v-det); }
+.hx-card.bad .hx-big { color: var(--alarm); }
+.hx-what { font-size: 16px; line-height: 1.4; color: var(--silk); }
+.hx-src .mtag { margin-left: 0; }
+
+/* 2. burst chart: 100% stacked bars, with / without interleaving side by side */
+.hx .sw.corr { background: var(--v-corr); } .hx .sw.det { background: var(--v-det); } .hx .sw.wrong { background: var(--v-silent); }
+.bc { display: grid; gap: 6px; }
+.bc-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); gap: 6px var(--s2); align-items: center; }
+.bc-head span { font-size: 15px; color: var(--silk-dim); }
+.bc-len { font: 600 15px var(--text); color: var(--silk-dim); text-align: right; font-variant-numeric: tabular-nums; }
+.sbar { display: flex; height: 18px; gap: 2px; min-width: 0; }
+.sbar .sg { height: 100%; min-width: 3px; }
+.sbar .sg:first-child { border-radius: 4px 0 0 4px; } .sbar .sg:last-child { border-radius: 0 4px 4px 0; } .sbar .sg:only-child { border-radius: 4px; }
+.sbar .sg.corr { background: var(--v-corr); } .sbar .sg.det { background: var(--v-det); } .sbar .sg.wrong { background: var(--v-silent); }
+.sbar .sg:hover { filter: brightness(1.2); }
+.hx-tbl table th, .hx-tbl table td { padding: 6px 8px; font-size: 15px; }
+.hx-tbl { min-width: 0; max-width: 100%; }
+.hx-tbl-narrow { display: none; }
+.hx-tbl-half caption { text-align: left; font-weight: 600; color: var(--silk); padding: var(--s1) 0 0; }
+.wv-short { display: none; }
+.hx-sec > *, .hx .hw-chart > * { min-width: 0; }
+
+/* 3, 4, 6: tables */
+.hx .tview.open table { margin-top: 0; }
+.hx .tview tbody th { text-align: left; font-weight: 600; color: var(--silk); }
+.hx .tview tbody th small, .hx .tview td small { display: block; font-size: 13px; font-weight: 400; color: var(--silk-dim); margin-top: 2px; }
+.hx-ver td:last-child, .hx-res td:last-child { text-align: right; }
+.hx-board td { text-align: left !important; }
+
+/* 5. waveform viewer */
+.wv-label { margin: 0; font-size: 17px; color: var(--silk); }
+.wv { display: grid; gap: var(--s1); padding: var(--s2); border-radius: 12px; background: rgba(10, 42, 34, .72); box-shadow: inset 0 0 0 1px var(--trace); min-width: 0; }
+.wv-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1); }
+.wv-cases { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.wv-cases .btn[aria-pressed="true"] { background: var(--gold); color: var(--mask-deep); }
+.wv-zoom { display: inline-flex; align-items: center; gap: 6px; }
+.wv-zoom button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--mask-deep); color: var(--silk);
+                  font: 600 18px var(--text); cursor: pointer; box-shadow: inset 0 0 0 1px var(--trace); }
+.wv-zoom button:disabled { opacity: .4; cursor: default; }
+.wv-zoom button:focus-visible, .wv-gbtn:focus-visible, .wv-scroll:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.wv-cur { margin: 0; font-size: 16px; color: var(--silk-dim); }
+.wv-cur b { color: var(--silk); }
+.wv-grid { display: grid; grid-template-columns: 150px 104px minmax(0, 1fr); border-radius: 6px; overflow: hidden; background: #061a15; box-shadow: inset 0 0 0 1px var(--trace); }
+.wv-names, .wv-vals { display: grid; grid-auto-rows: 30px; align-content: start; border-right: 1px solid var(--trace); min-width: 0; }
+.wv-h { height: 30px; display: flex; align-items: center; padding: 0 8px; font-size: 13px; color: var(--silk-dim); border-bottom: 1px solid var(--trace); }
+.wv-n, .wv-v { display: flex; align-items: center; gap: 4px; padding: 0 8px; font: 500 14px "Consolas", ui-monospace, monospace; color: var(--silk); white-space: nowrap; overflow: hidden; }
+.wv-n.sub { padding-left: 22px; }
+.wv-n small { font-size: 11px; color: var(--silk-dim); }
+.wv-v { color: var(--gold-hi); justify-content: flex-end; }
+.wv-gbtn { display: flex; align-items: center; gap: 4px; height: 30px; min-width: 0; padding: 0 8px; border: 0; background: rgba(214, 171, 71, .08); color: var(--gold);
+           font: 600 13px var(--text); text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wv-gv { background: rgba(214, 171, 71, .08); }
+.wv-gbtn small { margin-left: auto; font-size: 11px; font-weight: 400; color: var(--silk-dim); }
+.wv-scroll { overflow-x: auto; overflow-y: hidden; cursor: crosshair; min-width: 0; touch-action: pan-x; }
+.wv-svg { display: block; }
+.wv-tick { stroke: rgba(166, 189, 180, .12); stroke-width: 1; }
+.wv-tl { fill: var(--silk-dim); font: 500 11px var(--text); }
+.wv-case { stroke: rgba(214, 171, 71, .25); stroke-width: 1; stroke-dasharray: 3 3; }
+.wv-grow { fill: rgba(214, 171, 71, .08); }
+.wv-bit { fill: none; stroke: #6fd39c; stroke-width: 1.6; }
+.wv-bus { fill: rgba(111, 211, 156, .08); stroke: #6fd39c; stroke-width: 1.4; }
+.wv-bt { fill: var(--silk); font: 500 12px "Consolas", ui-monospace, monospace; text-anchor: middle; }
+.wv-cursor { stroke: var(--gold-hi); stroke-width: 1.5; }
+.wv-cflag { fill: var(--gold); }
+.wv-ct { fill: var(--mask-deep); font: 700 11px var(--text); text-anchor: middle; }
+
+@media (max-width: 760px) {
+  .hx { gap: var(--s4); }
+  .hx-h { font-size: 23px; }
+  .hx .hw-lead, .hx-sub { font-size: 16px; }
+  .hx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1); }
+  .hx-card { padding: 14px; }
+  .hx-big { font-size: 40px; }
+  .hx-what { font-size: 14px; }
+  .bc-row { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 10px; }
+  .bc-head span { font-size: 12px; }
+  .hx .hw-chart { padding: var(--s2) 12px; }
+  .hx .tview table { font-size: 14px; }
+  .hx .tview th, .hx .tview td { padding: 6px 4px; }
+  /* tables become one small card per row, each value with its column name */
+  .hx-ver table, .hx-res table, .hx-board table, .hx-ver tbody, .hx-res tbody, .hx-board tbody,
+  .hx-ver tr, .hx-res tr, .hx-board tr, .hx-ver tbody th, .hx-res tbody th, .hx-board tbody th, .hx-ver td, .hx-res td, .hx-board td { display: block; }
+  .hx-ver thead, .hx-res thead, .hx-board thead { display: none; }
+  .hx-ver tr, .hx-res tr, .hx-board tr { padding: 10px 0; border-bottom: 1px solid var(--trace); }
+  .hx .hx-ver td, .hx .hx-res td, .hx .hx-board td { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: right !important; border: 0; padding: 3px 0; }
+  .hx-ver td::before, .hx-res td::before, .hx-board td::before { content: attr(data-l); color: var(--silk-dim); font-size: 13px; text-align: left; flex: none; }
+  .hx-res td small, .hx-ver td small { display: inline; margin-left: 6px; }
+  .hx .tview tbody th { border: 0; padding: 0 0 4px; }
+  .wv-h { font-size: 11px; padding: 0 4px; }
+  .wv-cases .btn { font-size: 14px; padding: 8px 12px; }
+  .wv { padding: 12px 8px; }
+  .wv-grid { grid-template-columns: 92px 64px minmax(0, 1fr); }
+  .wv-n, .wv-v { font-size: 12px; padding: 0 4px; }
+  .wv-n.sub { padding-left: 10px; }
+  .wv-n small { display: none; }
+  .wv-gbtn { font-size: 11px; padding: 0 4px; }
+  .wv-long { display: none; } .wv-short { display: inline; }
+  /* the burst table: the 8 columns do not fit, so the same numbers come as two 5-column tables */
+  .hx .hx-tbl-wide { display: none; }
+  .hx-tbl-narrow { display: grid; gap: var(--s1); }
+  .hx .hx-tbl .hx-tbl-half { display: table; width: 100%; margin-top: 0; }
+  .hx .hx-tbl-half th, .hx .hx-tbl-half td { padding: 5px 4px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .sbar .sg { transition: none; } }
+
+/* Part A / Part B headers: the mode colour on the left edge */
+.hx-part { display: grid; gap: 4px; padding: var(--s1) 0 var(--s1) var(--s2); margin-top: var(--s2); border-left: 4px solid var(--mode-sim); }
+.hx-part.board { border-left-color: var(--mode-board); }
+.hx-part-k { margin: 0; font: 700 14px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--silk-dim); }
+.hx-part-h { margin: 0; font: 800 clamp(30px, 3vw, 42px)/1.1 var(--display); color: var(--silk); }
+.hx-part-s { margin: 0; font-size: 17px; color: var(--silk-dim); }
+/* 6. the Vivado evidence: closed until opened */
+.hx-ev { border-radius: 12px; background: rgba(10, 42, 34, .5); box-shadow: inset 0 0 0 1px var(--trace); }
+.hx-ev > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: var(--s2); cursor: pointer; list-style: none; }
+.hx-ev > summary::-webkit-details-marker { display: none; }
+.hx-ev > summary::before { content: "\25B8"; color: var(--gold); font-size: 18px; }
+.hx-ev[open] > summary::before { content: "\25BE"; }
+.hx-ev > summary:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; border-radius: 12px; }
+.hx-ev-t { font: 700 20px/1.2 var(--text); color: var(--silk); }
+.hx-ev-s { font-size: 16px; color: var(--silk-dim); }
+.hx-ev-body { display: grid; gap: var(--s1); padding: 0 var(--s2) var(--s2); min-width: 0; }
+.hx-ev-body > * { min-width: 0; }
+/* the live waveform panel (js/live.js), also on the Demo page */
+.lw { display: grid; gap: var(--s1); min-width: 0; }
+.lw > * { min-width: 0; }
+.lw-label { margin: 0; font-size: 17px; color: var(--silk); }
+.lw-n { margin-left: 8px; font-size: 15px; color: var(--silk-dim); }
+.lw-empty { margin: 0; padding: var(--s2); border-radius: 12px; font-size: 18px; color: var(--silk-dim);
+            background: rgba(10, 42, 34, .5); box-shadow: inset 0 0 0 1px var(--trace); }
+.lw-empty a { color: var(--gold); }
+.wv-zl { min-width: 70px; text-align: center; font-size: 15px; color: var(--silk-dim); }

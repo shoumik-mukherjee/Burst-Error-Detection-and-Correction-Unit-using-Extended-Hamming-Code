@@ -1,0 +1,115 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 01-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Dec 19 13:10:55 2026
+# Process ID         : 9224
+# Current directory  : <home>/AppData/Local/Temp/claude/s/035609061607/scratchpad/schem_run
+# Command line       : vivado.exe -mode batch -nojournal -log export.log -source wrap.tcl
+# Log file           : <home>/AppData/Local/Temp/claude/s/035609061607/scratchpad/schem_run/export.log
+# Journal file       : 
+# Running On         : <host>
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 125H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 18
+# Host memory        : 16766 MB
+# Swap memory        : 9663 MB
+# Total Virtual      : 26429 MB
+# Available Virtual  : 8821 MB
+#-----------------------------------------------------------
+source wrap.tcl
+# source {<project>/dashboard/verify/schematic/rtl_export.tcl}
+## set PART xc7a50tftg256-1
+## if {[llength $argv] > 0} { set PART [lindex $argv 0] }
+## set here [file dirname [file normalize [info script]]]
+## set rtl  [file normalize [file join $here .. .. .. rtl]]
+## foreach f {hamming_enc.v hamming_dec.v interleaver.v deinterleaver.v fault_injector.v burst_ecc_top.v} {
+##   read_verilog -library xil_defaultlib [list [file join $rtl $f]]
+## }
+read_verilog: Time (s): cpu = 00:00:09 ; elapsed = 00:00:13 . Memory (MB): peak = 588.340 ; gain = 269.523
+## synth_design -rtl -top burst_ecc_top -part $PART
+Command: synth_design -rtl -top burst_ecc_top -part xc7a50tftg256-1
+Starting synth_design
+INFO: [Device 21-403] Loading part xc7a50tftg256-1
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 23732
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:11 . Memory (MB): peak = 1347.887 ; gain = 578.461
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'burst_ecc_top' [<project>/rtl/burst_ecc_top.v:7]
+INFO: [Synth 8-6157] synthesizing module 'hamming_enc' [<project>/rtl/hamming_enc.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'hamming_enc' (0#1) [<project>/rtl/hamming_enc.v:10]
+INFO: [Synth 8-6157] synthesizing module 'interleaver' [<project>/rtl/interleaver.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'interleaver' (0#1) [<project>/rtl/interleaver.v:7]
+INFO: [Synth 8-6157] synthesizing module 'fault_injector' [<project>/rtl/fault_injector.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'fault_injector' (0#1) [<project>/rtl/fault_injector.v:5]
+INFO: [Synth 8-6157] synthesizing module 'deinterleaver' [<project>/rtl/deinterleaver.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'deinterleaver' (0#1) [<project>/rtl/deinterleaver.v:4]
+INFO: [Synth 8-6157] synthesizing module 'hamming_dec' [<project>/rtl/hamming_dec.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'hamming_dec' (0#1) [<project>/rtl/hamming_dec.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'burst_ecc_top' (0#1) [<project>/rtl/burst_ecc_top.v:7]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:13 . Memory (MB): peak = 1468.078 ; gain = 698.652
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:13 . Memory (MB): peak = 1468.078 ; gain = 698.652
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:13 . Memory (MB): peak = 1468.078 ; gain = 698.652
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1468.078 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1526.824 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+RTL Elaboration Complete:  : Time (s): cpu = 00:00:10 ; elapsed = 00:00:16 . Memory (MB): peak = 1526.824 ; gain = 757.398
+20 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:11 ; elapsed = 00:00:21 . Memory (MB): peak = 1526.824 ; gain = 938.484
+## set out [open [file join $here rtl_netlist.txt] w]
+## puts $out "# rtl_netlist.txt -- written by rtl_export.tcl: Vivado [version -short], synth_design -rtl -top burst_ecc_top -part $PART"
+## puts $out "# source: rtl/*.v. Do not edit by hand."
+## foreach p [lsort -dictionary [get_ports]] {
+##   puts $out "PORT $p [string tolower [get_property DIRECTION $p]]"
+## }
+## proc net_of {pin boundary} {
+##   set n [get_nets -quiet -of_objects $pin -boundary_type $boundary]
+##   if {[llength $n] == 0} { return "-" }
+##   return [lindex $n 0]
+## }
+## set cells [lsort -dictionary [concat [get_cells] [get_cells -quiet -hierarchical -filter {PARENT != ""}]]]
+## set seen {}
+## foreach c [lsort -unique -dictionary [get_cells -hierarchical]] {
+##   puts $out "CELL $c [get_property REF_NAME $c]"
+##   foreach k {SEL_VAL INV} {
+##     set v [get_property -quiet $k $c]
+##     if {$v ne ""} { puts $out "PROP $c $k $v" }
+##   }
+##   foreach p [lsort -dictionary [get_pins -of_objects $c]] {
+##     set dir [string tolower [get_property DIRECTION $p]]
+##     set up [net_of $p upper]
+##     set lo [expr {[get_property IS_PRIMITIVE $c] ? "-" : [net_of $p lower]}]
+##     puts $out "PIN $p $dir $up $lo"
+##   }
+## }
+## close $out
+## puts "DONE: [file join $here rtl_netlist.txt]"
+DONE: <project>/dashboard/verify/schematic/rtl_netlist.txt
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 19 13:11:36 2026...

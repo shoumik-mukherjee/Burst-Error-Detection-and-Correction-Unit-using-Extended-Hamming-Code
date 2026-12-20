@@ -1,0 +1,7 @@
+# webserial_probe_result.txt -- written by dashboard/verify/board/webserial_probe.mjs (installed Chrome, no port opened)
+Chrome/159.0.0.0 headless file://           typeof navigator.serial = object    isSecureContext = true
+Chrome/159.0.0.0 headless http://127.0.0.1  typeof navigator.serial = object    isSecureContext = true
+Chrome/159.0.0.0 visible  file://           typeof navigator.serial = object    isSecureContext = true
+Chrome/159.0.0.0 visible  http://127.0.0.1  typeof navigator.serial = object    isSecureContext = true
+file:// offers Web Serial: YES
+http://127.0.0.1 offers Web Serial: YES

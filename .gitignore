@@ -1,0 +1,41 @@
+# Vivado temporary / generated files
+sim_work/
+xsim.dir/
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.jou
+*.log
+*.wdb
+*.pb
+
+# Archives
+*.zip
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Board build outputs (reports are copied into dashboard/verify/)
+board/build/
+
+# Documents are not pushed (kept on disk)
+*.docx
+*.pptx
+*.pdf
+
+# Local-only name list for the site check
+dashboard/verify/site/names.local.txt
+
+# Vivado temp and log files inside vivado_proj/ (the .xpr and sources are kept)
+vivado_proj/*.jou
+vivado_proj/*.log
+vivado_proj/*.str
+vivado_proj/.Xil/
+vivado_proj/*.cache/
+vivado_proj/*.runs/
+vivado_proj/*.sim/
+vivado_proj/*.hw/
+vivado_proj/*.ip_user_files/

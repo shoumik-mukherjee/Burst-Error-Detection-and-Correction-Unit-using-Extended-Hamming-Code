@@ -1,0 +1,306 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 01-oct-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Dec 19 14:27:37 2026
+# Process ID         : 21160
+# Current directory  : <home>/AppData/Local/Temp/claude/s/035609061607/scratchpad/schem_run
+# Command line       : vivado.exe -mode batch -nojournal -log trace.log -source wrap2.tcl
+# Log file           : <home>/AppData/Local/Temp/claude/s/035609061607/scratchpad/schem_run/trace.log
+# Journal file       : 
+# Running On         : <host>
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 125H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 18
+# Host memory        : 16766 MB
+# Swap memory        : 9663 MB
+# Total Virtual      : 26429 MB
+# Available Virtual  : 8257 MB
+#-----------------------------------------------------------
+source wrap2.tcl
+# source {<project>/dashboard/verify/schematic/trace_data0.tcl}
+## set PART xc7a50tftg256-1
+## set here [file dirname [file normalize [info script]]]
+## set rtl  [file normalize [file join $here .. .. .. rtl]]
+## set out [open [file join $here trace_data0_result.txt] w]
+## proc say {s} { global out; puts $out $s; puts $s }
+## proc rd {} {
+##   global rtl
+##   foreach f {hamming_enc.v hamming_dec.v interleaver.v deinterleaver.v fault_injector.v burst_ecc_top.v} {
+##     read_verilog -library xil_defaultlib [list [file join $rtl $f]]
+##   }
+## }
+## say "# trace_data0_result.txt -- written by trace_data0.tcl, Vivado [version -short], part $PART. Do not edit by hand."
+# trace_data0_result.txt -- written by trace_data0.tcl, Vivado 2026.1, part xc7a50tftg256-1. Do not edit by hand.
+## rd
+read_verilog: Time (s): cpu = 00:00:09 ; elapsed = 00:00:26 . Memory (MB): peak = 589.059 ; gain = 267.672
+## synth_design -rtl -top burst_ecc_top -part $PART
+Command: synth_design -rtl -top burst_ecc_top -part xc7a50tftg256-1
+Starting synth_design
+INFO: [Device 21-403] Loading part xc7a50tftg256-1
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 16436
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:12 . Memory (MB): peak = 1350.676 ; gain = 577.828
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'burst_ecc_top' [<project>/rtl/burst_ecc_top.v:7]
+INFO: [Synth 8-6157] synthesizing module 'hamming_enc' [<project>/rtl/hamming_enc.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'hamming_enc' (0#1) [<project>/rtl/hamming_enc.v:10]
+INFO: [Synth 8-6157] synthesizing module 'interleaver' [<project>/rtl/interleaver.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'interleaver' (0#1) [<project>/rtl/interleaver.v:7]
+INFO: [Synth 8-6157] synthesizing module 'fault_injector' [<project>/rtl/fault_injector.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'fault_injector' (0#1) [<project>/rtl/fault_injector.v:5]
+INFO: [Synth 8-6157] synthesizing module 'deinterleaver' [<project>/rtl/deinterleaver.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'deinterleaver' (0#1) [<project>/rtl/deinterleaver.v:4]
+INFO: [Synth 8-6157] synthesizing module 'hamming_dec' [<project>/rtl/hamming_dec.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'hamming_dec' (0#1) [<project>/rtl/hamming_dec.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'burst_ecc_top' (0#1) [<project>/rtl/burst_ecc_top.v:7]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:16 . Memory (MB): peak = 1470.664 ; gain = 697.816
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:16 . Memory (MB): peak = 1470.664 ; gain = 697.816
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:16 . Memory (MB): peak = 1470.664 ; gain = 697.816
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1470.664 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1534.703 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+RTL Elaboration Complete:  : Time (s): cpu = 00:00:08 ; elapsed = 00:00:19 . Memory (MB): peak = 1534.703 ; gain = 761.855
+20 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:09 ; elapsed = 00:00:47 . Memory (MB): peak = 1534.703 ; gain = 945.645
+## say "== elaborated design (synth_design -rtl)"
+== elaborated design (synth_design -rtl)
+## foreach k {0 1 2 3} {
+##   set D DEC$k
+##   set pin [get_pins $D/data0_i/I1]
+##   say "$D A get_nets -of pin:                     '[get_nets -quiet -of $pin]'"
+##   say "$D B get_nets -segments -of pin:           '[get_nets -quiet -segments -of $pin]'"
+##   say "$D C pins on net $D/syn_i_n_3:             '[get_pins -quiet -of [get_nets -quiet $D/syn_i_n_3]]'"
+##   say "$D D all_fanin -to pin (flat):             '[all_fanin -quiet -flat -to $pin]'"
+##   say "$D E all_fanout -from $D/syn_i/O\[0\] (flat):  '[all_fanout -quiet -flat -from [get_pins $D/syn_i/O[0]]]'"
+##   set hit {}
+##   foreach n [get_nets -quiet -hierarchical -filter "NAME =~ $D/*"] {
+##     if {[lsearch -exact [get_pins -quiet -of $n] $D/data0_i/I1] >= 0} { lappend hit $n }
+##   }
+##   say "$D F every net in $D searched for the pin:  '$hit'"
+## }
+DEC0 A get_nets -of pin:                     ''
+DEC0 B get_nets -segments -of pin:           ''
+DEC0 C pins on net DEC0/syn_i_n_3:             'DEC0/syn_i/O[0]'
+DEC0 D all_fanin -to pin (flat):             'DEC0/data0_i/I1'
+DEC0 E all_fanout -from DEC0/syn_i/O[0] (flat):  ''
+DEC0 F every net in DEC0 searched for the pin:  ''
+DEC1 A get_nets -of pin:                     ''
+DEC1 B get_nets -segments -of pin:           ''
+DEC1 C pins on net DEC1/syn_i_n_3:             'DEC1/syn_i/O[0]'
+DEC1 D all_fanin -to pin (flat):             'DEC1/data0_i/I1'
+DEC1 E all_fanout -from DEC1/syn_i/O[0] (flat):  ''
+DEC1 F every net in DEC1 searched for the pin:  ''
+DEC2 A get_nets -of pin:                     ''
+DEC2 B get_nets -segments -of pin:           ''
+DEC2 C pins on net DEC2/syn_i_n_3:             'DEC2/syn_i/O[0]'
+DEC2 D all_fanin -to pin (flat):             'DEC2/data0_i/I1'
+DEC2 E all_fanout -from DEC2/syn_i/O[0] (flat):  ''
+DEC2 F every net in DEC2 searched for the pin:  ''
+DEC3 A get_nets -of pin:                     ''
+DEC3 B get_nets -segments -of pin:           ''
+DEC3 C pins on net DEC3/syn_i_n_3:             'DEC3/syn_i/O[0]'
+DEC3 D all_fanin -to pin (flat):             'DEC3/data0_i/I1'
+DEC3 E all_fanout -from DEC3/syn_i/O[0] (flat):  ''
+DEC3 F every net in DEC3 searched for the pin:  ''
+## close_design
+## rd
+WARNING: [filemgmt 56-12] File '<project>/rtl/hamming_enc.v' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '<project>/rtl/hamming_dec.v' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '<project>/rtl/interleaver.v' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '<project>/rtl/deinterleaver.v' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '<project>/rtl/fault_injector.v' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '<project>/rtl/burst_ecc_top.v' cannot be added to the project because it already exists in the project, skipping this file
+## synth_design -top burst_ecc_top -part $PART -flatten_hierarchy none
+Command: synth_design -top burst_ecc_top -part xc7a50tftg256-1 -flatten_hierarchy none
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a50t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a50t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:13 . Memory (MB): peak = 1535.840 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'burst_ecc_top' [<project>/rtl/burst_ecc_top.v:7]
+INFO: [Synth 8-6157] synthesizing module 'hamming_enc' [<project>/rtl/hamming_enc.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'hamming_enc' (0#1) [<project>/rtl/hamming_enc.v:10]
+INFO: [Synth 8-6157] synthesizing module 'interleaver' [<project>/rtl/interleaver.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'interleaver' (0#1) [<project>/rtl/interleaver.v:7]
+INFO: [Synth 8-6157] synthesizing module 'fault_injector' [<project>/rtl/fault_injector.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'fault_injector' (0#1) [<project>/rtl/fault_injector.v:5]
+INFO: [Synth 8-6157] synthesizing module 'deinterleaver' [<project>/rtl/deinterleaver.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'deinterleaver' (0#1) [<project>/rtl/deinterleaver.v:4]
+INFO: [Synth 8-6157] synthesizing module 'hamming_dec' [<project>/rtl/hamming_dec.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'hamming_dec' (0#1) [<project>/rtl/hamming_dec.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'burst_ecc_top' (0#1) [<project>/rtl/burst_ecc_top.v:7]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:07 ; elapsed = 00:00:16 . Memory (MB): peak = 1535.840 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:19 . Memory (MB): peak = 1535.840 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a50tftg256-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:19 . Memory (MB): peak = 1535.840 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:19 . Memory (MB): peak = 1535.840 ; gain = 0.000
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---XORs : 
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 48    
+	   5 Input      1 Bit         XORs := 4     
+	   3 Input      1 Bit         XORs := 4     
+	   4 Input      1 Bit         XORs := 4     
+	   6 Input      1 Bit         XORs := 4     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 120 (col length:60)
+BRAMs: 150 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:23 . Memory (MB): peak = 1570.141 ; gain = 34.301
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:23 . Memory (MB): peak = 1570.141 ; gain = 34.301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:11 ; elapsed = 00:00:23 . Memory (MB): peak = 1570.141 ; gain = 34.301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:15 ; elapsed = 00:00:33 . Memory (MB): peak = 1824.414 ; gain = 288.574
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:15 ; elapsed = 00:00:33 . Memory (MB): peak = 1824.414 ; gain = 288.574
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:15 ; elapsed = 00:00:33 . Memory (MB): peak = 1824.414 ; gain = 288.574
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |LUT2 |    32|
+|2     |LUT3 |    16|
+|3     |LUT4 |    22|
+|4     |LUT5 |    20|
+|5     |IBUF |    48|
+|6     |OBUF |    18|
++------+-----+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:15 ; elapsed = 00:00:33 . Memory (MB): peak = 1824.414 ; gain = 288.574
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:15 ; elapsed = 00:00:33 . Memory (MB): peak = 1824.414 ; gain = 288.574
+Synthesis Optimization Complete : Time (s): cpu = 00:00:15 ; elapsed = 00:00:33 . Memory (MB): peak = 1824.414 ; gain = 288.574
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1836.512 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1901.184 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 9b1f5193
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+20 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:18 ; elapsed = 00:00:37 . Memory (MB): peak = 1926.188 ; gain = 390.348
+## say "== synthesized design (synth_design, -flatten_hierarchy none): codeword bits in the fan-in of each decoder's data\[0\]"
+== synthesized design (synth_design, -flatten_hierarchy none): codeword bits in the fan-in of each decoder's data[0]
+## foreach k {0 1 2 3} {
+##   set D DEC$k
+##   set cone [all_fanin -quiet -flat -startpoints_only -to [get_pins $D/data[0]]]
+##   set cws [lsort -dictionary [lsearch -all -inline -regexp $cone "^$D/cw\\\[\\d\\\]$"]]
+##   if {[llength $cws] == 0} {
+##     # startpoints may be the top-level ports: map data_out[4k] back through rcw to the frame ports is not needed; list ports instead
+##     set cws [lsort -dictionary $cone]
+##   }
+##   say "$D data\[0\] fan-in: [llength $cws] items: $cws"
+## }
+DEC0 data[0] fan-in: 12 items: {data_in[0]} {data_in[1]} {data_in[2]} {data_in[3]} {error_mask[0]} {error_mask[4]} {error_mask[8]} {error_mask[12]} {error_mask[16]} {error_mask[20]} {error_mask[24]} {error_mask[28]}
+DEC1 data[0] fan-in: 12 items: {data_in[4]} {data_in[5]} {data_in[6]} {data_in[7]} {error_mask[1]} {error_mask[5]} {error_mask[9]} {error_mask[13]} {error_mask[17]} {error_mask[21]} {error_mask[25]} {error_mask[29]}
+DEC2 data[0] fan-in: 12 items: {data_in[8]} {data_in[9]} {data_in[10]} {data_in[11]} {error_mask[2]} {error_mask[6]} {error_mask[10]} {error_mask[14]} {error_mask[18]} {error_mask[22]} {error_mask[26]} {error_mask[30]}
+DEC3 data[0] fan-in: 12 items: {data_in[12]} {data_in[13]} {data_in[14]} {data_in[15]} {error_mask[3]} {error_mask[7]} {error_mask[11]} {error_mask[15]} {error_mask[19]} {error_mask[23]} {error_mask[27]} {error_mask[31]}
+## close $out
+## puts "DONE"
+DONE
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 19 14:30:15 2026...

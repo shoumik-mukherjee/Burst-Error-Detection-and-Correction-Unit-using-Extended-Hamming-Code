@@ -1,0 +1,266 @@
+Hologram check (dashboard/verify/holo/run_holo_check.mjs), 2026-12-20, 1280 x 800 unless stated
+
+ex 0: page NO ERROR 0xA3C5 [corrected = 0, uncorrectable = 0]   hologram NO ERROR 0xA3C5 [corrected = 0, uncorrectable = 0]
+ex 1: page CORRECTED 0xA3C5 [corrected = 1, uncorrectable = 0]   hologram CORRECTED 0xA3C5 [corrected = 1, uncorrectable = 0]
+ex 2: page DETECTED 0xB2D4 [corrected = 0, uncorrectable = 1]   hologram DETECTED 0xB2D4 [corrected = 0, uncorrectable = 1]
+ex 3: page SILENT ERROR 0x90F6 [corrected = 1, uncorrectable = 0]   hologram SILENT ERROR 0x90F6 [corrected = 1, uncorrectable = 0]
+
+0.50 s  lit U9  caption "USB port (U9): data_in and error_mask arrive from the PC"
+1.25 s  lit U10  caption "USB chip (U10): USB to UART"
+1.75 s  lit U1  caption "FPGA (U1)"
+8.65 s  lit U10  caption "Answer back: FPGA → USB chip → USB port"
+9.20 s  lit U9  caption "Answer back: FPGA → USB chip → USB port"
+ex 0 FI: "No burst: error_mask is 0, so frame_rx = frame_tx"
+ex 1 FI: "Burst hits frame bits 15 to 12: 0101 → 1010"
+ex 2 FI: "Burst hits frame bits 19 to 12: 01010101 → 10101010"
+ex 3 FI: "Burst hits frame bits 23 to 12: 110001010101 → 001110101010"
+1280x650 after the replay: verdict top 151, bottom 204, window 650 (reported only)
+
+PASS  example 0: written result shown
+PASS  example 0: hologram reached its final frame
+PASS  example 0: verdict, hologram = page  (NO ERROR / NO ERROR)
+PASS  example 0: data_out, hologram = page  (0xA3C5 / 0xA3C5)
+PASS  example 0: flags, hologram = page  (corrected = 0, uncorrectable = 0)
+PASS  example 0: DETECTED warning, hologram = page  (none)
+PASS  example 0: DEC0-3 rows spell data_out  (0xA3C5)
+PASS  example 0: red FI bits = error_mask  (0x00000000)
+PASS  example 0: red DIL bits per codeword = deinterleave(error_mask)  ([0,0,0,0])
+PASS  example 0: wrong data_out bits stay red at the end  (0x0000)
+PASS  example 0: ending = nothing hit  (none,none,none,none)
+PASS  example 0: replay finished by itself  (10.0 s)
+PASS  example 0: no console errors
+PASS  example 0: data_in row = data_in  (0xA3C5)
+PASS  example 0: error_mask row = error_mask  (0x00000000)
+PASS  example 0: verdict colour, hologram = page  (rgb(214, 171, 71) / rgb(214, 171, 71))
+PASS  example 0: window not scrolled by the replay  (scrollY 0)
+PASS  example 1: written result shown
+PASS  example 1: hologram reached its final frame
+PASS  example 1: verdict, hologram = page  (CORRECTED / CORRECTED)
+PASS  example 1: data_out, hologram = page  (0xA3C5 / 0xA3C5)
+PASS  example 1: flags, hologram = page  (corrected = 1, uncorrectable = 0)
+PASS  example 1: DETECTED warning, hologram = page  (none)
+PASS  example 1: DEC0-3 rows spell data_out  (0xA3C5)
+PASS  example 1: red FI bits = error_mask  (0x0000F000)
+PASS  example 1: red DIL bits per codeword = deinterleave(error_mask)  ([8,8,8,8])
+PASS  example 1: wrong data_out bits stay red at the end  (0x0000)
+PASS  example 1: ending = repaired (every hit codeword fixed)  (fix,fix,fix,fix)
+PASS  example 1: replay finished by itself  (10.0 s)
+PASS  example 1: no console errors
+PASS  example 1: data_in row = data_in  (0xA3C5)
+PASS  example 1: error_mask row = error_mask  (0x0000F000)
+PASS  example 1: verdict colour, hologram = page  (rgb(214, 171, 71) / rgb(214, 171, 71))
+PASS  example 1: window not scrolled by the replay  (scrollY 0)
+PASS  example 2: written result shown
+PASS  example 2: hologram reached its final frame
+PASS  example 2: verdict, hologram = page  (DETECTED / DETECTED)
+PASS  example 2: data_out, hologram = page  (0xB2D4 / 0xB2D4)
+PASS  example 2: flags, hologram = page  (corrected = 0, uncorrectable = 1)
+PASS  example 2: DETECTED warning, hologram = page  (Error detected. Do not use this data.)
+PASS  example 2: DEC0-3 rows spell data_out  (0xB2D4)
+PASS  example 2: red FI bits = error_mask  (0x000FF000)
+PASS  example 2: red DIL bits per codeword = deinterleave(error_mask)  ([24,24,24,24])
+PASS  example 2: wrong data_out bits stay red at the end  (0x1111)
+PASS  example 2: ending = warning on a decoder  (warn,warn,warn,warn)
+PASS  example 2: replay finished by itself  (10.0 s)
+PASS  example 2: no console errors
+PASS  example 2: data_in row = data_in  (0xA3C5)
+PASS  example 2: error_mask row = error_mask  (0x000FF000)
+PASS  example 2: verdict colour, hologram = page  (rgb(91, 155, 213) / rgb(91, 155, 213))
+PASS  example 2: window not scrolled by the replay  (scrollY 0)
+PASS  example 3: written result shown
+PASS  example 3: hologram reached its final frame
+PASS  example 3: verdict, hologram = page  (SILENT ERROR / SILENT ERROR)
+PASS  example 3: data_out, hologram = page  (0x90F6 / 0x90F6)
+PASS  example 3: flags, hologram = page  (corrected = 1, uncorrectable = 0)
+PASS  example 3: DETECTED warning, hologram = page  (none)
+PASS  example 3: DEC0-3 rows spell data_out  (0x90F6)
+PASS  example 3: red FI bits = error_mask  (0x00FFF000)
+PASS  example 3: red DIL bits per codeword = deinterleave(error_mask)  ([56,56,56,56])
+PASS  example 3: wrong data_out bits stay red at the end  (0x3333)
+PASS  example 3: ending = alarm, wrong data visible  (bad,bad,bad,bad)
+PASS  example 3: replay finished by itself  (10.0 s)
+PASS  example 3: no console errors
+PASS  example 3: data_in row = data_in  (0xA3C5)
+PASS  example 3: error_mask row = error_mask  (0x00FFF000)
+PASS  example 3: verdict colour, hologram = page  (rgb(242, 147, 127) / rgb(242, 147, 127))
+PASS  example 3: window not scrolled by the replay  (scrollY 0)
+PASS  twice quickly: exactly one replay  (done events 1)
+PASS  twice quickly: written result shown
+PASS  twice quickly: hologram reached its final frame
+PASS  twice quickly: verdict, hologram = page  (CORRECTED / CORRECTED)
+PASS  twice quickly: data_out, hologram = page  (0xA3C5 / 0xA3C5)
+PASS  twice quickly: flags, hologram = page  (corrected = 1, uncorrectable = 0)
+PASS  twice quickly: DETECTED warning, hologram = page  (none)
+PASS  twice quickly: DEC0-3 rows spell data_out  (0xA3C5)
+PASS  twice quickly: red FI bits = error_mask  (0x0000F000)
+PASS  twice quickly: red DIL bits per codeword = deinterleave(error_mask)  ([8,8,8,8])
+PASS  twice quickly: wrong data_out bits stay red at the end  (0x0000)
+PASS  twice quickly: ending = repaired (every hit codeword fixed)  (fix,fix,fix,fix)
+PASS  input changed mid-replay: replay stopped  (state idle)
+PASS  input changed mid-replay: no answer shown
+PASS  input changed mid-replay: the page says so  (The input changed, so the replay stopped. Press Run it to see this burst.)
+PASS  after input change (data_in 0xA3C4): written result shown
+PASS  after input change (data_in 0xA3C4): hologram reached its final frame
+PASS  after input change (data_in 0xA3C4): verdict, hologram = page  (CORRECTED / CORRECTED)
+PASS  after input change (data_in 0xA3C4): data_out, hologram = page  (0xA3C4 / 0xA3C4)
+PASS  after input change (data_in 0xA3C4): flags, hologram = page  (corrected = 1, uncorrectable = 0)
+PASS  after input change (data_in 0xA3C4): DETECTED warning, hologram = page  (none)
+PASS  after input change (data_in 0xA3C4): DEC0-3 rows spell data_out  (0xA3C4)
+PASS  after input change (data_in 0xA3C4): red FI bits = error_mask  (0x0000F000)
+PASS  after input change (data_in 0xA3C4): red DIL bits per codeword = deinterleave(error_mask)  ([8,8,8,8])
+PASS  after input change (data_in 0xA3C4): wrong data_out bits stay red at the end  (0x0000)
+PASS  after input change (data_in 0xA3C4): ending = repaired (every hit codeword fixed)  (fix,fix,fix,fix)
+PASS  after input change: the run used the new word  (0xA3C4)
+PASS  tab hidden: replay clock stopped  (3.02 -> 3.02 s)
+PASS  tab hidden: no answer yet
+PASS  tab shown again: replay finished
+PASS  after tab hidden: written result shown
+PASS  after tab hidden: hologram reached its final frame
+PASS  after tab hidden: verdict, hologram = page  (DETECTED / DETECTED)
+PASS  after tab hidden: data_out, hologram = page  (0xB2D4 / 0xB2D4)
+PASS  after tab hidden: flags, hologram = page  (corrected = 0, uncorrectable = 1)
+PASS  after tab hidden: DETECTED warning, hologram = page  (Error detected. Do not use this data.)
+PASS  after tab hidden: DEC0-3 rows spell data_out  (0xB2D4)
+PASS  after tab hidden: red FI bits = error_mask  (0x000FF000)
+PASS  after tab hidden: red DIL bits per codeword = deinterleave(error_mask)  ([24,24,24,24])
+PASS  after tab hidden: wrong data_out bits stay red at the end  (0x1111)
+PASS  after tab hidden: ending = warning on a decoder  (warn,warn,warn,warn)
+PASS  left the page mid-replay: fresh Demo, no stale answer  (state idle)
+PASS  left the page mid-replay: no console errors
+PASS  Skip button visible during the replay
+PASS  Skip at 1.8 s: written result shown
+PASS  Skip at 1.8 s: hologram reached its final frame
+PASS  Skip at 1.8 s: verdict, hologram = page  (SILENT ERROR / SILENT ERROR)
+PASS  Skip at 1.8 s: data_out, hologram = page  (0x90F6 / 0x90F6)
+PASS  Skip at 1.8 s: flags, hologram = page  (corrected = 1, uncorrectable = 0)
+PASS  Skip at 1.8 s: DETECTED warning, hologram = page  (none)
+PASS  Skip at 1.8 s: DEC0-3 rows spell data_out  (0x90F6)
+PASS  Skip at 1.8 s: red FI bits = error_mask  (0x00FFF000)
+PASS  Skip at 1.8 s: red DIL bits per codeword = deinterleave(error_mask)  ([56,56,56,56])
+PASS  Skip at 1.8 s: wrong data_out bits stay red at the end  (0x3333)
+PASS  Skip at 1.8 s: ending = alarm, wrong data visible  (bad,bad,bad,bad)
+PASS  Skip button hidden afterwards
+PASS  reduced motion: replay finished
+PASS  reduced motion: written result shown
+PASS  reduced motion: hologram reached its final frame
+PASS  reduced motion: verdict, hologram = page  (DETECTED / DETECTED)
+PASS  reduced motion: data_out, hologram = page  (0xB2D4 / 0xB2D4)
+PASS  reduced motion: flags, hologram = page  (corrected = 0, uncorrectable = 1)
+PASS  reduced motion: DETECTED warning, hologram = page  (Error detected. Do not use this data.)
+PASS  reduced motion: DEC0-3 rows spell data_out  (0xB2D4)
+PASS  reduced motion: red FI bits = error_mask  (0x000FF000)
+PASS  reduced motion: red DIL bits per codeword = deinterleave(error_mask)  ([24,24,24,24])
+PASS  reduced motion: wrong data_out bits stay red at the end  (0x1111)
+PASS  reduced motion: ending = warning on a decoder  (warn,warn,warn,warn)
+PASS  reduced motion: no console errors
+PASS  phone: replay finished
+PASS  phone 390 px: written result shown
+PASS  phone 390 px: hologram reached its final frame
+PASS  phone 390 px: verdict, hologram = page  (CORRECTED / CORRECTED)
+PASS  phone 390 px: data_out, hologram = page  (0xA3C5 / 0xA3C5)
+PASS  phone 390 px: flags, hologram = page  (corrected = 1, uncorrectable = 0)
+PASS  phone 390 px: DETECTED warning, hologram = page  (none)
+PASS  phone 390 px: DEC0-3 rows spell data_out  (0xA3C5)
+PASS  phone 390 px: red FI bits = error_mask  (0x0000F000)
+PASS  phone 390 px: red DIL bits per codeword = deinterleave(error_mask)  ([8,8,8,8])
+PASS  phone 390 px: wrong data_out bits stay red at the end  (0x0000)
+PASS  phone 390 px: ending = repaired (every hit codeword fixed)  (fix,fix,fix,fix)
+PASS  phone: page not wider than the window
+PASS  no WebGL: message shown in the hologram's place  (WebGL is not available in this browser.The hologram is skipp)
+PASS  no WebGL: written result shown at once  (SILENT ERROR)
+PASS  no WebGL: no console errors
+PASS  before Connect: Run disabled
+PASS  before Connect: Run says Connect first  (Connect first)
+PASS  before Connect: a Connect board button  (Connect board)
+PASS  before Connect: no board (projector only)  (off)
+PASS  before Connect: the projector is drawn
+PASS  before Connect: no mode strip, mode none  (none)
+PASS  hologram: one line, no heading or badge  (Slowed-down replay. The real logic has no clock. / 0)
+PASS  Connect without a board (since part g): an error, no board in the hologram, no silent simulation
+PASS  Connect: the board forms by itself  (forming -> idle)
+PASS  Connect: Run enabled  (Run it)
+PASS  Connect: SIMULATION MODE strip shown  (SIMULATION MODE – no board)
+PASS  no XC7A50T label on the hologram
+PASS  before and after Connect: no console errors
+PASS  replay length 8 to 10 s  (9.6 s)
+PASS  path at 0.5 s: U9 lit  (U9)
+PASS  path at 0.5 s: one caption  (USB port (U9): data_in and error_mask arrive from the PC)
+PASS  path at 1.25 s: U10 lit  (U10)
+PASS  path at 1.25 s: one caption  (USB chip (U10): USB to UART)
+PASS  path at 1.75 s: U1 lit  (U1)
+PASS  path at 1.75 s: one caption  (FPGA (U1))
+PASS  path at 8.65 s: U10 lit  (U10)
+PASS  path at 8.65 s: one caption  (Answer back: FPGA → USB chip → USB port)
+PASS  path at 9.200000000000001 s: U9 lit  (U9)
+PASS  path at 9.200000000000001 s: one caption  (Answer back: FPGA → USB chip → USB port)
+PASS  ex 0 at the fault injector: one caption  (1)
+PASS  ex 0 FI caption: no burst  (No burst: error_mask is 0, so frame_rx = frame_tx)
+PASS  ex 0 FI hold: red frame bits = error_mask  (0x00000000)
+PASS  ex 0 FI hold: error_mask row shown = error_mask  (0x00000000)
+PASS  ex 0 verdict caption = page verdict and data_out  (NO ERROR: data_out 0xA3C5)
+PASS  ex 1 at the fault injector: one caption  (1)
+PASS  ex 1 FI caption = frame bits from frame_tx and frame_tx ^ error_mask  (Burst hits frame bits 15 to 12: 0101 → 1010)
+PASS  ex 1 FI caption: frame_rx bits = the design's frame_rx
+PASS  ex 1 FI hold: red frame bits = error_mask  (0x0000F000)
+PASS  ex 1 FI hold: error_mask row shown = error_mask  (0x0000F000)
+PASS  ex 1 verdict caption = page verdict and data_out  (CORRECTED: data_out 0xA3C5)
+PASS  ex 2 at the fault injector: one caption  (1)
+PASS  ex 2 FI caption = frame bits from frame_tx and frame_tx ^ error_mask  (Burst hits frame bits 19 to 12: 01010101 → 10101010)
+PASS  ex 2 FI caption: frame_rx bits = the design's frame_rx
+PASS  ex 2 FI hold: red frame bits = error_mask  (0x000FF000)
+PASS  ex 2 FI hold: error_mask row shown = error_mask  (0x000FF000)
+PASS  ex 2 verdict caption = page verdict and data_out  (DETECTED: data_out 0xB2D4)
+PASS  ex 3 at the fault injector: one caption  (1)
+PASS  ex 3 FI caption = frame bits from frame_tx and frame_tx ^ error_mask  (Burst hits frame bits 23 to 12: 110001010101 → 001110101010)
+PASS  ex 3 FI caption: frame_rx bits = the design's frame_rx
+PASS  ex 3 FI hold: red frame bits = error_mask  (0x00FFF000)
+PASS  ex 3 FI hold: error_mask row shown = error_mask  (0x00FFF000)
+PASS  ex 3 verdict caption = page verdict and data_out  (SILENT ERROR: data_out 0x90F6)
+PASS  path at 0.5 s: no leg drawn yet (bits still flying into U9)  (null)
+PASS  path at 1.10 s: U9 -> U10 drawn, U10 -> U1 not yet  ({"dir":"in","prog":[1,0]})
+PASS  path at 1.75 s: both legs into the FPGA drawn  ({"dir":"in","prog":[1,1]})
+PASS  path at 9.15 s: the answer's way back, U1 -> U10 done, U10 -> U9 under way  ({"dir":"back","prog":[1,0.625]})
+PASS  ex 0 at 5.25 s: the camera is on the fault injector  (1)
+PASS  ex 0 at the FI: labels of the dimmed rows (data_in, ENC) stepped aside  (0)
+PASS  ex 0 at the FI: FI label in the alarm colour exactly when error_mask is not 0  ({"fi":1,"mask":0,"fiLab":[false],"above":0})
+PASS  ex 1 at 5.25 s: the camera is on the fault injector  (1)
+PASS  ex 1 at the FI: labels of the dimmed rows (data_in, ENC) stepped aside  (0)
+PASS  ex 1 at the FI: FI label in the alarm colour exactly when error_mask is not 0  ({"fi":1,"mask":61440,"fiLab":[true],"above":0})
+PASS  ex 2 at 5.25 s: the camera is on the fault injector  (1)
+PASS  ex 2 at the FI: labels of the dimmed rows (data_in, ENC) stepped aside  (0)
+PASS  ex 2 at the FI: FI label in the alarm colour exactly when error_mask is not 0  ({"fi":1,"mask":1044480,"fiLab":[true],"above":0})
+PASS  ex 3 at 5.25 s: the camera is on the fault injector  (1)
+PASS  ex 3 at the FI: labels of the dimmed rows (data_in, ENC) stepped aside  (0)
+PASS  ex 3 at the FI: FI label in the alarm colour exactly when error_mask is not 0  ({"fi":1,"mask":16773120,"fiLab":[true],"above":0})
+PASS  answer at 8.25 s: the card is still rising  (35 px)
+PASS  answer at the end: the card has risen into place  (0 px)
+PASS  nothing above the hologram: it is the first thing in its column  (d-holo)
+PASS  the page says the chip's blocks are in signal order, not the silicon layout  (Inside the chip the blocks are drawn in signal order, not in their places on the silicon.)
+PASS  board: the named parts are drawn (FPGA, USB-B, USB chip, HDMI, VGA, 7-segment, switches, LEDs, buttons, reset, headers)  (all drawn)
+PASS  board: the small-part groups whose places the photo does not give are not drawn  (RC1 not drawn, RC2 not drawn, RC3 not drawn)
+PASS  1280x800 after Run: .holo-sub fully in view  (top 567, bottom 589, free from 108 to 800)
+PASS  1280x800 after Run: #d-holo fully in view  (top 128, bottom 559, free from 108 to 800)
+PASS  1280x800 after Run: window not scrolled  (scrollY 0)
+PASS  1280x800 after the replay: window not scrolled  (scrollY 0)
+PASS  1280x800 after the replay: verdict in view  (top 151, bottom 204)
+PASS  1280x650 after Run: .holo-sub fully in view  (top 519, bottom 541, free from 108 to 650)
+PASS  1280x650 after Run: #d-holo fully in view  (top 128, bottom 511, free from 108 to 650)
+PASS  1280x650 after Run: window not scrolled  (scrollY 0)
+PASS  1280x650 after the replay: window not scrolled  (scrollY 0)
+PASS  1366x768 after Run: .holo-sub fully in view  (top 569, bottom 591, free from 108 to 768)
+PASS  1366x768 after Run: #d-holo fully in view  (top 128, bottom 561, free from 108 to 768)
+PASS  1366x768 after Run: window not scrolled  (scrollY 0)
+PASS  1366x768 after the replay: window not scrolled  (scrollY 0)
+PASS  1366x768 after the replay: verdict in view  (top 151, bottom 208)
+PASS  1536x864 after Run: .holo-sub fully in view  (top 571, bottom 593, free from 108 to 864)
+PASS  1536x864 after Run: #d-holo fully in view  (top 128, bottom 563, free from 108 to 864)
+PASS  1536x864 after Run: window not scrolled  (scrollY 0)
+PASS  1536x864 after the replay: window not scrolled  (scrollY 0)
+PASS  1536x864 after the replay: verdict in view  (top 151, bottom 212)
+PASS  1920x1080 after Run: .holo-sub fully in view  (top 691, bottom 712, free from 108 to 1080)
+PASS  1920x1080 after Run: #d-holo fully in view  (top 216, bottom 674, free from 108 to 1080)
+PASS  1920x1080 after Run: window not scrolled  (scrollY 0)
+PASS  1920x1080 after the replay: window not scrolled  (scrollY 0)
+PASS  1920x1080 after the replay: verdict in view  (top 151, bottom 212)
+
+CHECKS: 246, FAILED: 0

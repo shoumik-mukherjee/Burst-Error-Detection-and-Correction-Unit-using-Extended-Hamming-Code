@@ -1,0 +1,31 @@
+# trace_data0_result.txt -- written by trace_data0.tcl, Vivado 2026.1, part xc7a50tftg256-1. Do not edit by hand.
+== elaborated design (synth_design -rtl)
+DEC0 A get_nets -of pin:                     ''
+DEC0 B get_nets -segments -of pin:           ''
+DEC0 C pins on net DEC0/syn_i_n_3:             'DEC0/syn_i/O[0]'
+DEC0 D all_fanin -to pin (flat):             'DEC0/data0_i/I1'
+DEC0 E all_fanout -from DEC0/syn_i/O[0] (flat):  ''
+DEC0 F every net in DEC0 searched for the pin:  ''
+DEC1 A get_nets -of pin:                     ''
+DEC1 B get_nets -segments -of pin:           ''
+DEC1 C pins on net DEC1/syn_i_n_3:             'DEC1/syn_i/O[0]'
+DEC1 D all_fanin -to pin (flat):             'DEC1/data0_i/I1'
+DEC1 E all_fanout -from DEC1/syn_i/O[0] (flat):  ''
+DEC1 F every net in DEC1 searched for the pin:  ''
+DEC2 A get_nets -of pin:                     ''
+DEC2 B get_nets -segments -of pin:           ''
+DEC2 C pins on net DEC2/syn_i_n_3:             'DEC2/syn_i/O[0]'
+DEC2 D all_fanin -to pin (flat):             'DEC2/data0_i/I1'
+DEC2 E all_fanout -from DEC2/syn_i/O[0] (flat):  ''
+DEC2 F every net in DEC2 searched for the pin:  ''
+DEC3 A get_nets -of pin:                     ''
+DEC3 B get_nets -segments -of pin:           ''
+DEC3 C pins on net DEC3/syn_i_n_3:             'DEC3/syn_i/O[0]'
+DEC3 D all_fanin -to pin (flat):             'DEC3/data0_i/I1'
+DEC3 E all_fanout -from DEC3/syn_i/O[0] (flat):  ''
+DEC3 F every net in DEC3 searched for the pin:  ''
+== synthesized design (synth_design, -flatten_hierarchy none): codeword bits in the fan-in of each decoder's data[0]
+DEC0 data[0] fan-in: 12 items: {data_in[0]} {data_in[1]} {data_in[2]} {data_in[3]} {error_mask[0]} {error_mask[4]} {error_mask[8]} {error_mask[12]} {error_mask[16]} {error_mask[20]} {error_mask[24]} {error_mask[28]}
+DEC1 data[0] fan-in: 12 items: {data_in[4]} {data_in[5]} {data_in[6]} {data_in[7]} {error_mask[1]} {error_mask[5]} {error_mask[9]} {error_mask[13]} {error_mask[17]} {error_mask[21]} {error_mask[25]} {error_mask[29]}
+DEC2 data[0] fan-in: 12 items: {data_in[8]} {data_in[9]} {data_in[10]} {data_in[11]} {error_mask[2]} {error_mask[6]} {error_mask[10]} {error_mask[14]} {error_mask[18]} {error_mask[22]} {error_mask[26]} {error_mask[30]}
+DEC3 data[0] fan-in: 12 items: {data_in[12]} {data_in[13]} {data_in[14]} {data_in[15]} {error_mask[3]} {error_mask[7]} {error_mask[11]} {error_mask[15]} {error_mask[19]} {error_mask[23]} {error_mask[27]} {error_mask[31]}

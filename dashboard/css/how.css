@@ -1,0 +1,258 @@
+/* dashboard/css/how.css -- How it works: the schematic of burst_ecc_top and the six chapters.
+   Colours: gold = good data / corrected, coral (--alarm) = flipped bits / silent errors, blue = detected (chapter 6 chart);
+   codewords cw0..cw3 each keep one tint everywhere on the page. Spacing uses --s1..--s6. */
+
+/* ------------------------------------------------------------------ schematic section */
+.sc-sec { display: grid; gap: var(--s2); padding: var(--s5) 0 var(--s4); }
+.sc-top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s3); flex-wrap: wrap; }
+.sc-h { font-size: clamp(36px, 4vw, 60px); }
+.sc-note { margin: var(--s1) 0 0; font-size: 18px; color: var(--silk-dim); }
+.sc-check { margin: 0; font-size: 17px; color: var(--silk); }
+.sc-check b { color: var(--gold); }
+.sc-more-t { margin: 0; max-width: 60em; font-size: 16px; line-height: 1.5; color: var(--silk-dim); }
+.linkish { background: none; border: 0; padding: 0 4px; color: var(--gold-hi); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
+.linkish:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sc-host { display: grid; gap: var(--s2); }
+.sc-stage { display: grid; gap: var(--s1); padding: var(--s2) var(--s3); border-radius: 14px; background: rgba(10, 42, 34, .72); box-shadow: inset 0 0 0 1px var(--trace); }
+.sc-stage[hidden] { display: none; }
+.schem { width: 100%; height: auto; display: block; max-height: calc(100vh - var(--bar-h) - 150px); overflow: visible; }
+.sc-info { min-height: 44px; display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.sc-info p { margin: 0; }
+.sci-hint { font-size: 16px; color: var(--silk-dim); }
+.sci-name b { font: 700 22px/1 var(--display); color: var(--gold); letter-spacing: .04em; }
+.sci-name span { margin-left: 10px; font: 500 14px/1 "Consolas", ui-monospace, monospace; color: var(--silk-dim); }
+.sci-io { font-size: 16px; color: var(--silk); }
+
+/* SVG parts */
+.sc-wire { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; opacity: .8; }
+.sc-bus.multi .sc-wire { stroke-width: 6; }
+.sc-bits { opacity: 0; transition: opacity .2s; }
+.sc-bit { fill: none; stroke: var(--gold-hi); stroke-width: .7; }
+.sc-blab { fill: var(--silk-dim); font: 600 14px var(--text); paint-order: stroke; stroke: #0a2a22; stroke-width: 4px; }
+.sc-blab.sub { font-size: 12px; }
+.sc-box { fill: var(--mask-up); stroke: var(--silk-dim); stroke-width: 1.5; }
+/* .sc-blk itself is faded in by the GSAP timeline (js/schem.js): it must have no CSS transition or CSS opacity of its own,
+   or the two fight over the value (blocks ended invisible in a real GPU window). Hover dimming works on its inner shapes. */
+.sc-blk { cursor: pointer; outline: none; }
+.sc-box, .sc-name, .sc-mod { transition: opacity .2s; }
+.sc-blk.enc .sc-box, .sc-blk.dec .sc-box { stroke: var(--gold); }
+.sc-blk.fi .sc-box { stroke: var(--alarm); }
+.sc-blk.port .sc-box { fill: var(--mask-deep); }
+.sc-name { fill: var(--silk); font: 700 20px var(--display); letter-spacing: .04em; }
+.sc-name.port { font: 600 15px "Consolas", ui-monospace, monospace; }
+.sc-name.sm { font-size: 15px; }
+.sc-mod { fill: var(--silk-dim); font: 500 13px var(--text); }
+.sc-stat { fill: var(--silk-dim); font: 600 13px var(--text); }
+.sc-stat.ok { fill: var(--v-corr); } .sc-stat.al { fill: var(--v-silent); } .sc-stat.w { fill: var(--v-det); }
+.sc-bus.red .sc-wire { stroke: var(--alarm); opacity: 1; }
+.sc-bus.red .sc-blab { fill: var(--alarm); }
+.sc-dot { stroke: #0a2a22; stroke-width: 2; }
+.sc-dot.al { fill: var(--alarm); }
+/* hover / focus: highlight one block and its wires, dim the rest */
+.schem.hl .sc-blk:not(.on) > *, .schem.hl .sc-bus:not(.on) { opacity: .22; }
+.sc-blk.on .sc-box { stroke: var(--gold-hi); stroke-width: 3; fill: #1b5848; }
+.sc-bus.on .sc-wire { opacity: .25; }
+.sc-bus.on .sc-bits { opacity: 1; }
+.sc-bus.on:not(.multi) .sc-wire { opacity: 1; stroke: var(--gold-hi); }
+.sc-blk:focus-visible .sc-box { stroke: var(--gold-hi); stroke-width: 3.5; }
+
+/* detail view (in the page flow, replaces the drawing) */
+.sc-detail { display: grid; gap: var(--s2); padding: var(--s3); border-radius: 14px; background: rgba(10, 42, 34, .9); box-shadow: inset 0 0 0 1px var(--gold); }
+.sc-detail[hidden] { display: none; }
+.scd-head { display: grid; gap: var(--s1); justify-items: start; }
+.scd-title { margin: var(--s1) 0 0; font: 800 clamp(30px, 3.2vw, 46px)/1.1 var(--display); }
+.scd-sub, .scd-txt { margin: 0; font-size: 18px; line-height: 1.55; max-width: 52em; }
+.scd-sub { color: var(--silk-dim); }
+.scd-txt b { color: var(--gold); }
+.scd-ex { margin: 0; font-size: 15px; color: var(--silk-dim); }
+.scd-src { margin: 0; font-size: 14px; color: var(--silk-dim); }
+.scd-src code { color: var(--silk); }
+.scd-row { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.scd-lab { min-width: 92px; font: 600 15px "Consolas", ui-monospace, monospace; color: var(--silk-dim); }
+.scd-hex { font: 700 18px "Consolas", ui-monospace, monospace; color: var(--gold); }
+.scd-cap { margin: 0; font-size: 15px; color: var(--silk-dim); }
+.scd-arrow { font-size: 22px; color: var(--silk-dim); }
+.sc-detail .cells { display: inline-flex; gap: 3px; flex-wrap: nowrap; }
+.sc-detail .cells i { position: relative; width: 30px; height: 34px; display: grid; place-items: center; border-radius: 4px; font: 700 16px "Consolas", ui-monospace, monospace;
+  font-style: normal; color: var(--silk-dim); background: var(--mask-deep); box-shadow: inset 0 0 0 1px var(--trace); }
+.sc-detail .cells i.on { color: var(--mask-deep); background: var(--silk); }
+.sc-detail .cells i.par { box-shadow: inset 0 0 0 2px var(--gold); }
+.sc-detail .cells i.al { color: var(--mask-deep); background: var(--alarm); box-shadow: none; }
+.sc-detail .cells i.gap { margin-right: 6px; }
+.sc-detail .cells i small { position: absolute; top: 100%; left: 0; right: 0; margin-top: 2px; text-align: center; font: 500 11px var(--text); color: var(--silk-dim); }
+.sc-detail .scd-row:has(small) { padding-bottom: 16px; }
+.sc-detail .c32 i { width: 18px; height: 28px; font-size: 13px; }
+.sc-detail .c32 i.gap { margin-right: 4px; }
+.scd-eq, .scd-rule { border-collapse: collapse; font: 500 16px "Consolas", ui-monospace, monospace; }
+.scd-eq th { padding: 6px 14px 6px 0; text-align: left; color: var(--gold); }
+.scd-eq td { padding: 6px 18px 6px 0; color: var(--silk); }
+.scd-eq td b { color: var(--gold-hi); }
+.scd-rule { font-family: var(--text); font-size: 16px; }
+.scd-rule th, .scd-rule td { padding: 7px 14px; text-align: left; border-bottom: 1px solid var(--trace); }
+.scd-rule th { color: var(--silk-dim); font-weight: 600; }
+.scd-rule tr.now td { color: var(--mask-deep); background: var(--gold); font-weight: 600; }
+.scd-map { display: flex; flex-wrap: wrap; gap: 3px; }
+.scd-map i { width: 46px; padding: 4px 0; display: grid; justify-items: center; gap: 1px; border-radius: 4px; font-style: normal; background: var(--mask-deep);
+  box-shadow: inset 0 -3px 0 var(--kc, var(--trace)); }
+.scd-map i.gap { margin-right: 6px; }
+.scd-map i b { font: 700 15px "Consolas", ui-monospace, monospace; }
+.scd-map i small { font-size: 11px; color: var(--silk-dim); }
+.scd-map i em { font: 500 10px "Consolas", ui-monospace, monospace; font-style: normal; color: var(--kc); }
+.scd-map i.al { background: rgba(242, 147, 127, .25); }
+.k0 { --kc: var(--k0); } .k1 { --kc: var(--k1); } .k2 { --kc: var(--k2); } .k3 { --kc: var(--k3); }
+.scd-lab.k0, .scd-lab.k1, .scd-lab.k2, .scd-lab.k3 { color: var(--kc); }
+
+/* ------------------------------------------------------------------ chapter art */
+.ha-art { width: 100%; display: grid; gap: var(--s2); justify-items: center; }
+.ha-cap { margin: 0; font-size: 17px; color: var(--silk-dim); text-align: center; max-width: 34em; }
+.ha-cap b.al, .ha-res b.al { color: var(--alarm); }
+.ha-res { margin: 0; font-size: 18px; text-align: center; }
+.ha-res b.ok { color: var(--v-corr); } .ha-res b.det { color: var(--v-det); }
+.ch-art .cells { display: inline-flex; gap: 2px; }
+.ch-art .cells .b { position: relative; width: 24px; height: 30px; display: grid; place-items: center; border-radius: 3px; font: 700 14px "Consolas", ui-monospace, monospace;
+  font-style: normal; color: var(--silk-dim); background: var(--mask-deep); box-shadow: inset 0 -3px 0 var(--kc, var(--trace)); }
+.ch-art .cells .b.one { color: var(--silk); background: #1d5546; }
+.ch-art .cells .b.gap { margin-right: 5px; }
+.ch-art .cells .b.par { box-shadow: inset 0 0 0 2px var(--gold); }
+.ch-art .cells .b small { position: absolute; top: 100%; left: 0; right: 0; margin-top: 2px; text-align: center; font: 500 10px var(--text); color: var(--silk-dim); }
+.ch-art .cells .b.burst { box-shadow: inset 0 0 0 2px var(--alarm); }
+.ch-art .cells .b.burst.hit, .ch-art .xr .b.burst, .ch-art .dec-row .b.burst { color: var(--mask-deep); background: var(--alarm); }
+.ch-art .dec-row .b.mis { color: var(--mask-deep); background: var(--alarm); outline: 2px dashed var(--silk); outline-offset: -2px; }
+.ch-art .dec-row .b.fixed { background: var(--gold); box-shadow: none; transition: background .4s; }
+.ch-art .c32 { gap: 1px; }
+.ch-art .c32 .b { width: 12px; height: 26px; font-size: 10px; }
+.ch-art .c32 .b.gap { margin-right: 3px; }
+.lab { min-width: 64px; font: 600 14px "Consolas", ui-monospace, monospace; color: var(--kc, var(--silk-dim)); }
+.cwbands { display: flex; gap: 4px; }
+.cwbands span { width: calc(8 * 12px + 7 * 1px); padding: 3px 0; text-align: center; border-radius: 3px; font: 600 13px "Consolas", ui-monospace, monospace;
+  color: var(--silk-dim); box-shadow: inset 0 0 0 1px var(--trace); }
+.cwbands span.hit { color: var(--alarm); box-shadow: inset 0 0 0 1px var(--alarm); }
+.frame-row .cells .b { box-shadow: inset 0 -3px 0 var(--kc, var(--trace)); }
+.frame-row .cells .b.burst { box-shadow: inset 0 0 0 2px var(--alarm); }
+.enc-rows, .il-cws, .dec-rows, .xor-rows { display: grid; gap: var(--s1); }
+.enc-row, .il-cw, .dec-row, .xr { display: flex; align-items: center; gap: var(--s1); }
+.enc-row { padding-bottom: 12px; }
+.arr { display: inline-block; width: 26px; height: 2px; background: var(--silk-dim); position: relative; }
+.arr::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--silk-dim); border-right: 0; }
+.arr.down { width: 2px; height: 24px; }
+.arr.down::after { right: -4px; top: auto; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--silk-dim); border-bottom: 0; }
+.hexv { font: 700 16px "Consolas", ui-monospace, monospace; color: var(--gold); }
+.eqt { border-collapse: collapse; font: 500 15px "Consolas", ui-monospace, monospace; }
+.eqt caption { margin-bottom: 6px; text-align: left; font: 600 15px var(--text); color: var(--silk-dim); }
+.eqt th { padding: 4px 12px 4px 0; text-align: left; color: var(--gold); }
+.eqt td { padding: 4px 14px 4px 0; }
+.eqt td b { color: var(--gold-hi); }
+.xr .lab { min-width: 118px; text-align: right; }
+.xr.res .lab { color: var(--silk); }
+.dk { font-size: 14px; color: var(--silk-dim); white-space: nowrap; }
+.dk b { color: var(--silk); }
+.dk.act { padding: 3px 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--trace); }
+.dk.act.ok { color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold); }
+.dk.act.det { color: var(--v-det); box-shadow: inset 0 0 0 1px var(--v-det); }
+
+/* chapter 6: stacked bars per burst length, with and without interleaving */
+.ha-art.lim { justify-items: stretch; position: relative; }
+.lim-legend { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-size: 15px; color: var(--silk); }
+.lim-legend .sw { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border-radius: 3px; }
+.sw.corr, .sg.corr { background: var(--v-corr); }
+.sw.det, .sg.det { background: var(--v-det); }
+.sw.wrong, .sg.wrong { background: var(--v-silent); }
+.lim-head, .lim-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2); align-items: center; }
+.lim-head { font-size: 14px; color: var(--silk-dim); }
+.lim-rows { display: grid; gap: 4px; }
+.ll { font: 600 14px "Consolas", ui-monospace, monospace; color: var(--silk-dim); text-align: right; }
+.lim-row.twelve .ll { color: var(--alarm); }
+.sbar { display: flex; height: 16px; gap: 2px; }
+.sg { display: block; width: var(--w); height: 100%; min-width: 3px; }
+.sg:first-child { border-radius: 4px 0 0 4px; } .sg:last-child { border-radius: 0 4px 4px 0; } .sg:only-child { border-radius: 4px; }
+.lim-tip { position: absolute; z-index: 3; padding: 6px 10px; border-radius: 6px; background: var(--mask-deep); box-shadow: 0 0 0 1px var(--silk-dim); font-size: 14px; color: var(--silk); pointer-events: none; white-space: nowrap; }
+.lim-tip[hidden] { display: none; }
+#lim-tbl-b { justify-self: start; }
+.lim-tbl[hidden] { display: none; }
+.lim-tbl { overflow-x: auto; }
+.lim-tab, .tw-tab { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.lim-tab th, .lim-tab td, .tw-tab th, .tw-tab td { padding: 4px 10px; text-align: right; border-bottom: 1px solid var(--trace); }
+.lim-tab th, .tw-tab th { color: var(--silk-dim); font-weight: 600; }
+.tw-tab { margin: var(--s1) 0; }
+.tw-tab caption { text-align: left; font-size: 14px; color: var(--silk-dim); margin-bottom: 4px; }
+.tw-tab td.al { color: var(--alarm); font-weight: 600; }
+.how-aside p { margin: 0 0 var(--s1); }
+.how-aside p:last-child { margin-bottom: 0; }
+
+@media (max-width: 760px) {
+  .sc-stage, .sc-detail { padding: var(--s2) var(--s1); }
+  .schem { max-height: none; }
+  .sc-detail .cells i { width: 24px; height: 30px; font-size: 14px; }
+  .sc-detail .c32 i { width: 8px; height: 22px; font-size: 8px; }
+  .sc-detail .c32 i.gap { margin-right: 2px; }
+  .sc-detail .cells { gap: 1px; }
+  .scd-map i { width: 38px; } .scd-map i.gap { margin-right: 0; }
+  .scd-eq, .scd-rule { font-size: 13px; display: block; overflow-x: auto; max-width: 100%; }
+  .scd-lab { min-width: 0; width: 100%; }
+  .ch-art .c32 .b { width: 8px; height: 22px; font-size: 8px; }
+  .ch-art .c32 .b.gap { margin-right: 1px; }
+  .ch-art .cells { gap: 1px; }
+  .cwbands span { width: calc(8 * 8px + 7 * 1px + 1px); font-size: 11px; }
+  .xr { flex-wrap: wrap; row-gap: 2px; } .xr .lab { min-width: 0; width: 100%; text-align: left; }
+  .enc-row .cells .b, .il-cw .cells .b, .dec-row .cells .b { width: 19px; height: 26px; font-size: 12px; }
+  .dec-row { flex-wrap: wrap; row-gap: 4px; }
+  .eqt { font-size: 13px; }
+  .lim-head, .lim-row { grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: var(--s1); }
+  .tw-tab, .lim-tab { display: block; overflow-x: auto; max-width: 100%; font-size: 12px; }
+  .tw-tab th, .tw-tab td { padding: 4px 6px; }
+}
+/* equation and rule tables keep their natural width (the page's general table rule would stretch them) */
+.scd-eq, .eqt, .tw-tab, .lim-tab { width: auto; }
+.scd-rule { width: auto; max-width: 760px; }
+/* fit the chapter art inside its card at every width */
+.how .ch-art { padding: var(--s3); }
+/* chart cards start level with their chapter heading (below the chapter number), with no empty band above or below */
+.how .ch { align-items: start; }
+.how .ch-art { margin-top: calc(22px + var(--s2)); align-content: start; min-height: 0; }
+.ch-line { display: block; }
+.ch-line + .ch-line { margin-top: 6px; }
+.ch-line.ch-after { margin-top: var(--s2); }
+.nw { white-space: nowrap; }
+.xor-rows .xr { flex-direction: column; align-items: flex-start; gap: 4px; }
+.xor-rows .xr .lab { min-width: 0; text-align: left; }
+.enc-row .cells .b, .dec-row .cells .b, .il-cw .cells .b { width: 21px; }
+.enc-row .lab, .dec-row .lab, .il-cw .lab { min-width: 44px; }
+.enc-row .arr { width: 18px; }
+/* 32-bit rows share the card width: each cell is 1/32 of it, so the rows and the cw bands always fit and line up */
+.ch-art .frame-row, .xor-rows, .xor-rows .xr { width: 100%; }
+.ch-art .c32 { display: flex; width: 100%; }
+.ch-art .c32 .b { flex: 1 1 0; width: auto; min-width: 0; }
+.cwbands { width: 100%; }
+.cwbands span { flex: 1 1 0; width: auto; }
+@media (max-width: 760px) { .ch-art .c32 .b { font-size: 8px; } }
+/* top-to-bottom drawing on narrow screens: it is shown at about half size, so its text is set larger */
+.schem.tall .sc-name { font-size: 30px; }
+.schem.tall .sc-name.port { font-size: 18px; }
+.schem.tall .sc-name.sm { font-size: 22px; }
+.schem.tall .sc-mod { font-size: 20px; }
+.schem.tall .sc-blab { font-size: 20px; }
+.schem.tall .sc-blab.sub { font-size: 17px; }
+.schem.tall .sc-stat { font-size: 16px; }
+@media (max-width: 760px) {
+  .ch > * { min-width: 0; }
+  .how .ch-art { padding: var(--s2) var(--s1); }
+  .enc-row { gap: 5px; }
+  .enc-row .cells .b { width: 15px; font-size: 11px; }
+  .enc-row .lab { min-width: 38px; font-size: 12px; }
+  .enc-row .arr { width: 12px; }
+  .hexv { font-size: 13px; }
+  .eqt { display: block; max-width: 100%; overflow-x: auto; }
+  .eqt td { white-space: normal; }
+}
+/* 32-bit rows in the inside views share the width like the chapter rows */
+.sc-detail .scd-row:has(.c32) { flex-wrap: wrap; row-gap: 4px; }
+.sc-detail .scd-row:has(.c32) .scd-lab { width: 100%; }
+.sc-detail .c32 { display: flex; width: 100%; max-width: 760px; }
+.sc-detail .c32 i { flex: 1 1 0; width: auto; min-width: 0; }
+@media (max-width: 760px) {
+  .lim-tab { display: table; font-size: 12px; }
+  .lim-tab th, .lim-tab td { padding: 3px 4px; }
+}
+
+/* one column (phone, narrow windows): the chart follows the text, no offset */
+@media (max-width: 760px) { .how .ch-art { margin-top: 0; } }

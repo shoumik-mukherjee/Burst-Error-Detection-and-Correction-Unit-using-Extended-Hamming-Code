@@ -1,0 +1,378 @@
+$date
+   Sat Dec 19 22:15:07 2026
+$end
+
+$version
+  2026.1
+  $dumpfile ("tb_wave.vcd") 
+$end
+
+$timescale
+  1ps
+$end
+
+$scope module tb_wave $end
+$var reg 16 ! data_in [15:0] $end
+$var reg 32 " error_mask [31:0] $end
+$var wire 16 # data_out [15:0] $end
+$var wire 1 $ corrected $end
+$var wire 1 % uncorrectable $end
+$scope module uut $end
+$var wire 16 & data_in [15:0] $end
+$var wire 32 ' error_mask [31:0] $end
+$var wire 16 # data_out [15:0] $end
+$var wire 1 $ corrected $end
+$var wire 1 % uncorrectable $end
+$var wire 8 ( cw0 [7:0] $end
+$var wire 8 ) cw1 [7:0] $end
+$var wire 8 * cw2 [7:0] $end
+$var wire 8 + cw3 [7:0] $end
+$var wire 32 , frame_tx [31:0] $end
+$var wire 32 - frame_rx [31:0] $end
+$var wire 8 . rcw0 [7:0] $end
+$var wire 8 / rcw1 [7:0] $end
+$var wire 8 0 rcw2 [7:0] $end
+$var wire 8 1 rcw3 [7:0] $end
+$var wire 1 2 se0 $end
+$var wire 1 3 se1 $end
+$var wire 1 4 se2 $end
+$var wire 1 5 se3 $end
+$var wire 1 6 de0 $end
+$var wire 1 7 de1 $end
+$var wire 1 8 de2 $end
+$var wire 1 9 de3 $end
+$scope module ENC0 $end
+$var wire 4 : data [3:0] $end
+$var wire 8 ( cw [7:0] $end
+$var wire 1 ; p1 $end
+$var wire 1 < p2 $end
+$var wire 1 = p4 $end
+$var wire 1 > p0 $end
+$upscope $end
+$scope module ENC1 $end
+$var wire 4 ? data [7:4] $end
+$var wire 8 ) cw [7:0] $end
+$var wire 1 @ p1 $end
+$var wire 1 A p2 $end
+$var wire 1 B p4 $end
+$var wire 1 C p0 $end
+$upscope $end
+$scope module ENC2 $end
+$var wire 4 D data [11:8] $end
+$var wire 8 * cw [7:0] $end
+$var wire 1 E p1 $end
+$var wire 1 F p2 $end
+$var wire 1 G p4 $end
+$var wire 1 H p0 $end
+$upscope $end
+$scope module ENC3 $end
+$var wire 4 I data [15:12] $end
+$var wire 8 + cw [7:0] $end
+$var wire 1 J p1 $end
+$var wire 1 K p2 $end
+$var wire 1 L p4 $end
+$var wire 1 M p0 $end
+$upscope $end
+$scope module IL $end
+$var wire 8 ( cw0 [7:0] $end
+$var wire 8 ) cw1 [7:0] $end
+$var wire 8 * cw2 [7:0] $end
+$var wire 8 + cw3 [7:0] $end
+$var wire 32 , frame [31:0] $end
+$upscope $end
+$scope module FI $end
+$var wire 32 , frame_in [31:0] $end
+$var wire 32 ' error_mask [31:0] $end
+$var wire 32 - frame_out [31:0] $end
+$upscope $end
+$scope module DIL $end
+$var wire 32 - frame [31:0] $end
+$var wire 8 . cw0 [7:0] $end
+$var wire 8 / cw1 [7:0] $end
+$var wire 8 0 cw2 [7:0] $end
+$var wire 8 1 cw3 [7:0] $end
+$upscope $end
+$scope module DEC0 $end
+$var wire 8 . cw [7:0] $end
+$var wire 4 N data [3:0] $end
+$var wire 1 2 single_err $end
+$var wire 1 6 double_err $end
+$var wire 1 O s1 $end
+$var wire 1 P s2 $end
+$var wire 1 Q s4 $end
+$var wire 3 R syn [2:0] $end
+$var wire 1 S par_err $end
+$upscope $end
+$scope module DEC1 $end
+$var wire 8 / cw [7:0] $end
+$var wire 4 T data [7:4] $end
+$var wire 1 3 single_err $end
+$var wire 1 7 double_err $end
+$var wire 1 U s1 $end
+$var wire 1 V s2 $end
+$var wire 1 W s4 $end
+$var wire 3 X syn [2:0] $end
+$var wire 1 Y par_err $end
+$upscope $end
+$scope module DEC2 $end
+$var wire 8 0 cw [7:0] $end
+$var wire 4 Z data [11:8] $end
+$var wire 1 4 single_err $end
+$var wire 1 8 double_err $end
+$var wire 1 [ s1 $end
+$var wire 1 \ s2 $end
+$var wire 1 ] s4 $end
+$var wire 3 ^ syn [2:0] $end
+$var wire 1 _ par_err $end
+$upscope $end
+$scope module DEC3 $end
+$var wire 8 1 cw [7:0] $end
+$var wire 4 ` data [15:12] $end
+$var wire 1 5 single_err $end
+$var wire 1 9 double_err $end
+$var wire 1 a s1 $end
+$var wire 1 b s2 $end
+$var wire 1 c s4 $end
+$var wire 3 d syn [2:0] $end
+$var wire 1 e par_err $end
+$upscope $end
+$upscope $end
+$scope function burst $end
+$var reg 32 f burst [31:0] $end
+$var integer 32 g len [31:0] $end
+$var integer 32 h start [31:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+
+#0
+$dumpvars
+b1010001111000101 !
+b0 "
+b1010001111000101 #
+0$
+0%
+b1010001111000101 &
+b0 '
+b1011010 (
+b11000011 )
+b111100 *
+b10100101 +
+b10100011110001010101110000111010 ,
+b10100011110001010101110000111010 -
+b1011010 .
+b11000011 /
+b111100 0
+b10100101 1
+02
+03
+04
+05
+06
+07
+08
+09
+b101 :
+1;
+0<
+1=
+0>
+b1100 ?
+1@
+0A
+0B
+1C
+b11 D
+0E
+1F
+1G
+0H
+b1010 I
+0J
+1K
+0L
+1M
+b101 N
+0O
+0P
+0Q
+b0 R
+0S
+b1100 T
+0U
+0V
+0W
+b0 X
+0Y
+b11 Z
+0[
+0\
+0]
+b0 ^
+0_
+b1010 `
+0a
+0b
+0c
+b0 d
+0e
+bx f
+bx g
+bx h
+$end
+
+#100000
+b1111000000000000 "
+b1010001111000101 #
+1$
+b1111000000000000 '
+b10100011110001011010110000111010 -
+b1010010 .
+b11001011 /
+b110100 0
+b10101101 1
+12
+13
+14
+15
+b101 N
+1O
+1P
+b11 R
+1S
+b1100 T
+1U
+1V
+b11 X
+1Y
+b11 Z
+1[
+1\
+b11 ^
+1_
+b1010 `
+1a
+1b
+b11 d
+1e
+b1111000000000000 f
+b100 g
+b1100 h
+
+#200000
+b11111111000000000000 "
+b1011001011010100 #
+0$
+1%
+b11111111000000000000 '
+b10100011110010101010110000111010 -
+b1000010 .
+b11011011 /
+b100100 0
+b10111101 1
+02
+03
+04
+05
+16
+17
+18
+19
+b100 N
+1Q
+b111 R
+0S
+b1101 T
+1W
+b111 X
+0Y
+b10 Z
+1]
+b111 ^
+0_
+b1011 `
+1c
+b111 d
+0e
+b11111111000000000000 f
+b1000 g
+
+#300000
+b111111111111000000000000 "
+b1001000011110110 #
+1$
+0%
+b111111111111000000000000 '
+b10100011001110101010110000111010 -
+b1100010 .
+b11111011 /
+b100 0
+b10011101 1
+12
+13
+14
+15
+06
+07
+08
+09
+b110 N
+0O
+0Q
+b10 R
+1S
+b1111 T
+0U
+0W
+b10 X
+1Y
+b0 Z
+0[
+0]
+b10 ^
+1_
+b1001 `
+0a
+0c
+b10 d
+1e
+b111111111111000000000000 f
+b1100 g
+
+#400000
+b111111111111 "
+b1011001011010100 #
+1$
+0%
+b111111111111 '
+b10100011110001010101001111000101 -
+b1011101 .
+b11000100 /
+b111011 0
+b10100010 1
+12
+13
+14
+15
+06
+07
+08
+09
+b100 N
+1O
+b11 R
+1S
+b1101 T
+1U
+b11 X
+1Y
+b10 Z
+1[
+b11 ^
+1_
+b1011 `
+1a
+b11 d
+1e
+b111111111111 f
+b0 h

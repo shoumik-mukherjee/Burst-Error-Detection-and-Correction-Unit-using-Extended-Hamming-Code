@@ -1,0 +1,1212 @@
+# rtl_netlist.txt -- written by rtl_export.tcl: Vivado 2026.1, synth_design -rtl -top burst_ecc_top -part xc7a50tftg256-1
+# source: rtl/*.v. Do not edit by hand.
+PORT corrected out
+PORT data_in[0] in
+PORT data_in[1] in
+PORT data_in[2] in
+PORT data_in[3] in
+PORT data_in[4] in
+PORT data_in[5] in
+PORT data_in[6] in
+PORT data_in[7] in
+PORT data_in[8] in
+PORT data_in[9] in
+PORT data_in[10] in
+PORT data_in[11] in
+PORT data_in[12] in
+PORT data_in[13] in
+PORT data_in[14] in
+PORT data_in[15] in
+PORT data_out[0] out
+PORT data_out[1] out
+PORT data_out[2] out
+PORT data_out[3] out
+PORT data_out[4] out
+PORT data_out[5] out
+PORT data_out[6] out
+PORT data_out[7] out
+PORT data_out[8] out
+PORT data_out[9] out
+PORT data_out[10] out
+PORT data_out[11] out
+PORT data_out[12] out
+PORT data_out[13] out
+PORT data_out[14] out
+PORT data_out[15] out
+PORT error_mask[0] in
+PORT error_mask[1] in
+PORT error_mask[2] in
+PORT error_mask[3] in
+PORT error_mask[4] in
+PORT error_mask[5] in
+PORT error_mask[6] in
+PORT error_mask[7] in
+PORT error_mask[8] in
+PORT error_mask[9] in
+PORT error_mask[10] in
+PORT error_mask[11] in
+PORT error_mask[12] in
+PORT error_mask[13] in
+PORT error_mask[14] in
+PORT error_mask[15] in
+PORT error_mask[16] in
+PORT error_mask[17] in
+PORT error_mask[18] in
+PORT error_mask[19] in
+PORT error_mask[20] in
+PORT error_mask[21] in
+PORT error_mask[22] in
+PORT error_mask[23] in
+PORT error_mask[24] in
+PORT error_mask[25] in
+PORT error_mask[26] in
+PORT error_mask[27] in
+PORT error_mask[28] in
+PORT error_mask[29] in
+PORT error_mask[30] in
+PORT error_mask[31] in
+PORT uncorrectable out
+CELL corrected0_i RTL_OR1
+PIN corrected0_i/I0 in corrected1 -
+PIN corrected0_i/I1 in se2 -
+PIN corrected0_i/O out corrected0 -
+CELL corrected1_i RTL_OR1
+PIN corrected1_i/I0 in se0 -
+PIN corrected1_i/I1 in se1 -
+PIN corrected1_i/O out corrected1 -
+CELL corrected_i RTL_OR1
+PIN corrected_i/I0 in corrected0 -
+PIN corrected_i/I1 in se3 -
+PIN corrected_i/O out corrected -
+CELL DEC0 hamming_dec
+PIN DEC0/cw[0] in rcw0[0] DEC0/cw[0]
+PIN DEC0/cw[1] in rcw0[1] DEC0/cw[1]
+PIN DEC0/cw[2] in rcw0[2] DEC0/cw[2]
+PIN DEC0/cw[3] in rcw0[3] DEC0/cw[3]
+PIN DEC0/cw[4] in rcw0[4] DEC0/cw[4]
+PIN DEC0/cw[5] in rcw0[5] DEC0/cw[5]
+PIN DEC0/cw[6] in rcw0[6] DEC0/cw[6]
+PIN DEC0/cw[7] in rcw0[7] DEC0/cw[7]
+PIN DEC0/data[0] out data_out[0] DEC0/data[0]
+PIN DEC0/data[1] out data_out[1] DEC0/data[1]
+PIN DEC0/data[2] out data_out[2] DEC0/data[2]
+PIN DEC0/data[3] out data_out[3] DEC0/data[3]
+PIN DEC0/double_err out de0 DEC0/double_err
+PIN DEC0/single_err out se0 DEC0/single_err
+CELL DEC0/data0_i RTL_XOR8
+PIN DEC0/data0_i/I0 in DEC0/cw[3] -
+PIN DEC0/data0_i/I1 in - -
+PIN DEC0/data0_i/O out DEC0/data[0] -
+CELL DEC0/data0_i__0 RTL_XOR8
+PIN DEC0/data0_i__0/I0 in DEC0/cw[5] -
+PIN DEC0/data0_i__0/I1 in DEC0/p_1_in -
+PIN DEC0/data0_i__0/O out DEC0/data[1] -
+CELL DEC0/data0_i__1 RTL_XOR8
+PIN DEC0/data0_i__1/I0 in DEC0/cw[6] -
+PIN DEC0/data0_i__1/I1 in DEC0/p_3_in -
+PIN DEC0/data0_i__1/O out DEC0/data[2] -
+CELL DEC0/data0_i__2 RTL_XOR8
+PIN DEC0/data0_i__2/I0 in DEC0/cw[7] -
+PIN DEC0/data0_i__2/I1 in DEC0/syn_i_n_0 -
+PIN DEC0/data0_i__2/O out DEC0/data[3] -
+CELL DEC0/double_err0_i RTL_NEQ
+PIN DEC0/double_err0_i/I0[0] in DEC0/syn[0] -
+PIN DEC0/double_err0_i/I0[1] in DEC0/syn[1] -
+PIN DEC0/double_err0_i/I0[2] in DEC0/syn[2] -
+PIN DEC0/double_err0_i/I1[0] in DEC0/<const0> -
+PIN DEC0/double_err0_i/I1[1] in DEC0/<const0> -
+PIN DEC0/double_err0_i/I1[2] in DEC0/<const0> -
+PIN DEC0/double_err0_i/O out DEC0/double_err0 -
+CELL DEC0/double_err_i RTL_AND
+PROP DEC0/double_err_i INV I0
+PIN DEC0/double_err_i/I0 in DEC0/single_err -
+PIN DEC0/double_err_i/I1 in DEC0/double_err0 -
+PIN DEC0/double_err_i/O out DEC0/double_err -
+CELL DEC0/GND GND
+PIN DEC0/GND/G out DEC0/<const0> -
+CELL DEC0/par_err0_i RTL_XOR8
+PIN DEC0/par_err0_i/I0 in DEC0/par_err1 -
+PIN DEC0/par_err0_i/I1 in DEC0/cw[6] -
+PIN DEC0/par_err0_i/O out DEC0/par_err0 -
+CELL DEC0/par_err1_i RTL_XOR8
+PIN DEC0/par_err1_i/I0 in DEC0/par_err2 -
+PIN DEC0/par_err1_i/I1 in DEC0/cw[5] -
+PIN DEC0/par_err1_i/O out DEC0/par_err1 -
+CELL DEC0/par_err2_i RTL_XOR8
+PIN DEC0/par_err2_i/I0 in DEC0/par_err3 -
+PIN DEC0/par_err2_i/I1 in DEC0/cw[4] -
+PIN DEC0/par_err2_i/O out DEC0/par_err2 -
+CELL DEC0/par_err3_i RTL_XOR8
+PIN DEC0/par_err3_i/I0 in DEC0/par_err4 -
+PIN DEC0/par_err3_i/I1 in DEC0/cw[3] -
+PIN DEC0/par_err3_i/O out DEC0/par_err3 -
+CELL DEC0/par_err4_i RTL_XOR8
+PIN DEC0/par_err4_i/I0 in DEC0/par_err5 -
+PIN DEC0/par_err4_i/I1 in DEC0/cw[2] -
+PIN DEC0/par_err4_i/O out DEC0/par_err4 -
+CELL DEC0/par_err5_i RTL_XOR8
+PIN DEC0/par_err5_i/I0 in DEC0/cw[0] -
+PIN DEC0/par_err5_i/I1 in DEC0/cw[1] -
+PIN DEC0/par_err5_i/O out DEC0/par_err5 -
+CELL DEC0/par_err_i RTL_XOR8
+PIN DEC0/par_err_i/I0 in DEC0/par_err0 -
+PIN DEC0/par_err_i/I1 in DEC0/cw[7] -
+PIN DEC0/par_err_i/O out DEC0/single_err -
+CELL DEC0/s1_i RTL_XOR8
+PIN DEC0/s1_i/I0 in DEC0/s10 -
+PIN DEC0/s1_i/I1 in DEC0/cw[7] -
+PIN DEC0/s1_i/O out DEC0/syn[0] -
+CELL DEC0/s2_i RTL_XOR8
+PIN DEC0/s2_i/I0 in DEC0/s20 -
+PIN DEC0/s2_i/I1 in DEC0/cw[7] -
+PIN DEC0/s2_i/O out DEC0/syn[1] -
+CELL DEC0/s4_i RTL_XOR8
+PIN DEC0/s4_i/I0 in DEC0/s40 -
+PIN DEC0/s4_i/I1 in DEC0/cw[7] -
+PIN DEC0/s4_i/O out DEC0/syn[2] -
+CELL DEC0/s10_i RTL_XOR8
+PIN DEC0/s10_i/I0 in DEC0/s11 -
+PIN DEC0/s10_i/I1 in DEC0/cw[5] -
+PIN DEC0/s10_i/O out DEC0/s10 -
+CELL DEC0/s11_i RTL_XOR8
+PIN DEC0/s11_i/I0 in DEC0/cw[1] -
+PIN DEC0/s11_i/I1 in DEC0/cw[3] -
+PIN DEC0/s11_i/O out DEC0/s11 -
+CELL DEC0/s20_i RTL_XOR8
+PIN DEC0/s20_i/I0 in DEC0/s21 -
+PIN DEC0/s20_i/I1 in DEC0/cw[6] -
+PIN DEC0/s20_i/O out DEC0/s20 -
+CELL DEC0/s21_i RTL_XOR8
+PIN DEC0/s21_i/I0 in DEC0/cw[2] -
+PIN DEC0/s21_i/I1 in DEC0/cw[3] -
+PIN DEC0/s21_i/O out DEC0/s21 -
+CELL DEC0/s40_i RTL_XOR8
+PIN DEC0/s40_i/I0 in DEC0/s41 -
+PIN DEC0/s40_i/I1 in DEC0/cw[6] -
+PIN DEC0/s40_i/O out DEC0/s40 -
+CELL DEC0/s41_i RTL_XOR8
+PIN DEC0/s41_i/I0 in DEC0/cw[4] -
+PIN DEC0/s41_i/I1 in DEC0/cw[5] -
+PIN DEC0/s41_i/O out DEC0/s41 -
+CELL DEC0/syn_i RTL_MUX
+PROP DEC0/syn_i SEL_VAL I0:S=4'b1011,I1:S=4'b1101,I2:S=4'b1110,I3:S=4'b1111
+PIN DEC0/syn_i/I0[0] in DEC0/<const1> -
+PIN DEC0/syn_i/I0[1] in DEC0/<const0> -
+PIN DEC0/syn_i/I0[2] in DEC0/<const0> -
+PIN DEC0/syn_i/I0[3] in DEC0/<const0> -
+PIN DEC0/syn_i/I1[0] in DEC0/<const0> -
+PIN DEC0/syn_i/I1[1] in DEC0/<const1> -
+PIN DEC0/syn_i/I1[2] in DEC0/<const0> -
+PIN DEC0/syn_i/I1[3] in DEC0/<const0> -
+PIN DEC0/syn_i/I2[0] in DEC0/<const0> -
+PIN DEC0/syn_i/I2[1] in DEC0/<const0> -
+PIN DEC0/syn_i/I2[2] in DEC0/<const1> -
+PIN DEC0/syn_i/I2[3] in DEC0/<const0> -
+PIN DEC0/syn_i/I3[0] in DEC0/<const0> -
+PIN DEC0/syn_i/I3[1] in DEC0/<const0> -
+PIN DEC0/syn_i/I3[2] in DEC0/<const0> -
+PIN DEC0/syn_i/I3[3] in DEC0/<const1> -
+PIN DEC0/syn_i/O[0] out DEC0/syn_i_n_3 -
+PIN DEC0/syn_i/O[1] out DEC0/p_1_in -
+PIN DEC0/syn_i/O[2] out DEC0/p_3_in -
+PIN DEC0/syn_i/O[3] out DEC0/syn_i_n_0 -
+PIN DEC0/syn_i/S[0] in DEC0/syn[0] -
+PIN DEC0/syn_i/S[1] in DEC0/syn[1] -
+PIN DEC0/syn_i/S[2] in DEC0/syn[2] -
+PIN DEC0/syn_i/S[3] in DEC0/single_err -
+CELL DEC0/VCC VCC
+PIN DEC0/VCC/P out DEC0/<const1> -
+CELL DEC1 hamming_dec
+PIN DEC1/cw[0] in rcw1[0] DEC1/cw[0]
+PIN DEC1/cw[1] in rcw1[1] DEC1/cw[1]
+PIN DEC1/cw[2] in rcw1[2] DEC1/cw[2]
+PIN DEC1/cw[3] in rcw1[3] DEC1/cw[3]
+PIN DEC1/cw[4] in rcw1[4] DEC1/cw[4]
+PIN DEC1/cw[5] in rcw1[5] DEC1/cw[5]
+PIN DEC1/cw[6] in rcw1[6] DEC1/cw[6]
+PIN DEC1/cw[7] in rcw1[7] DEC1/cw[7]
+PIN DEC1/data[0] out data_out[4] DEC1/data[0]
+PIN DEC1/data[1] out data_out[5] DEC1/data[1]
+PIN DEC1/data[2] out data_out[6] DEC1/data[2]
+PIN DEC1/data[3] out data_out[7] DEC1/data[3]
+PIN DEC1/double_err out de1 DEC1/double_err
+PIN DEC1/single_err out se1 DEC1/single_err
+CELL DEC1/data0_i RTL_XOR8
+PIN DEC1/data0_i/I0 in DEC1/cw[3] -
+PIN DEC1/data0_i/I1 in - -
+PIN DEC1/data0_i/O out DEC1/data[0] -
+CELL DEC1/data0_i__0 RTL_XOR8
+PIN DEC1/data0_i__0/I0 in DEC1/cw[5] -
+PIN DEC1/data0_i__0/I1 in DEC1/p_1_in -
+PIN DEC1/data0_i__0/O out DEC1/data[1] -
+CELL DEC1/data0_i__1 RTL_XOR8
+PIN DEC1/data0_i__1/I0 in DEC1/cw[6] -
+PIN DEC1/data0_i__1/I1 in DEC1/p_3_in -
+PIN DEC1/data0_i__1/O out DEC1/data[2] -
+CELL DEC1/data0_i__2 RTL_XOR8
+PIN DEC1/data0_i__2/I0 in DEC1/cw[7] -
+PIN DEC1/data0_i__2/I1 in DEC1/syn_i_n_0 -
+PIN DEC1/data0_i__2/O out DEC1/data[3] -
+CELL DEC1/double_err0_i RTL_NEQ
+PIN DEC1/double_err0_i/I0[0] in DEC1/syn[0] -
+PIN DEC1/double_err0_i/I0[1] in DEC1/syn[1] -
+PIN DEC1/double_err0_i/I0[2] in DEC1/syn[2] -
+PIN DEC1/double_err0_i/I1[0] in DEC1/<const0> -
+PIN DEC1/double_err0_i/I1[1] in DEC1/<const0> -
+PIN DEC1/double_err0_i/I1[2] in DEC1/<const0> -
+PIN DEC1/double_err0_i/O out DEC1/double_err0 -
+CELL DEC1/double_err_i RTL_AND
+PROP DEC1/double_err_i INV I0
+PIN DEC1/double_err_i/I0 in DEC1/single_err -
+PIN DEC1/double_err_i/I1 in DEC1/double_err0 -
+PIN DEC1/double_err_i/O out DEC1/double_err -
+CELL DEC1/GND GND
+PIN DEC1/GND/G out DEC1/<const0> -
+CELL DEC1/par_err0_i RTL_XOR8
+PIN DEC1/par_err0_i/I0 in DEC1/par_err1 -
+PIN DEC1/par_err0_i/I1 in DEC1/cw[6] -
+PIN DEC1/par_err0_i/O out DEC1/par_err0 -
+CELL DEC1/par_err1_i RTL_XOR8
+PIN DEC1/par_err1_i/I0 in DEC1/par_err2 -
+PIN DEC1/par_err1_i/I1 in DEC1/cw[5] -
+PIN DEC1/par_err1_i/O out DEC1/par_err1 -
+CELL DEC1/par_err2_i RTL_XOR8
+PIN DEC1/par_err2_i/I0 in DEC1/par_err3 -
+PIN DEC1/par_err2_i/I1 in DEC1/cw[4] -
+PIN DEC1/par_err2_i/O out DEC1/par_err2 -
+CELL DEC1/par_err3_i RTL_XOR8
+PIN DEC1/par_err3_i/I0 in DEC1/par_err4 -
+PIN DEC1/par_err3_i/I1 in DEC1/cw[3] -
+PIN DEC1/par_err3_i/O out DEC1/par_err3 -
+CELL DEC1/par_err4_i RTL_XOR8
+PIN DEC1/par_err4_i/I0 in DEC1/par_err5 -
+PIN DEC1/par_err4_i/I1 in DEC1/cw[2] -
+PIN DEC1/par_err4_i/O out DEC1/par_err4 -
+CELL DEC1/par_err5_i RTL_XOR8
+PIN DEC1/par_err5_i/I0 in DEC1/cw[0] -
+PIN DEC1/par_err5_i/I1 in DEC1/cw[1] -
+PIN DEC1/par_err5_i/O out DEC1/par_err5 -
+CELL DEC1/par_err_i RTL_XOR8
+PIN DEC1/par_err_i/I0 in DEC1/par_err0 -
+PIN DEC1/par_err_i/I1 in DEC1/cw[7] -
+PIN DEC1/par_err_i/O out DEC1/single_err -
+CELL DEC1/s1_i RTL_XOR8
+PIN DEC1/s1_i/I0 in DEC1/s10 -
+PIN DEC1/s1_i/I1 in DEC1/cw[7] -
+PIN DEC1/s1_i/O out DEC1/syn[0] -
+CELL DEC1/s2_i RTL_XOR8
+PIN DEC1/s2_i/I0 in DEC1/s20 -
+PIN DEC1/s2_i/I1 in DEC1/cw[7] -
+PIN DEC1/s2_i/O out DEC1/syn[1] -
+CELL DEC1/s4_i RTL_XOR8
+PIN DEC1/s4_i/I0 in DEC1/s40 -
+PIN DEC1/s4_i/I1 in DEC1/cw[7] -
+PIN DEC1/s4_i/O out DEC1/syn[2] -
+CELL DEC1/s10_i RTL_XOR8
+PIN DEC1/s10_i/I0 in DEC1/s11 -
+PIN DEC1/s10_i/I1 in DEC1/cw[5] -
+PIN DEC1/s10_i/O out DEC1/s10 -
+CELL DEC1/s11_i RTL_XOR8
+PIN DEC1/s11_i/I0 in DEC1/cw[1] -
+PIN DEC1/s11_i/I1 in DEC1/cw[3] -
+PIN DEC1/s11_i/O out DEC1/s11 -
+CELL DEC1/s20_i RTL_XOR8
+PIN DEC1/s20_i/I0 in DEC1/s21 -
+PIN DEC1/s20_i/I1 in DEC1/cw[6] -
+PIN DEC1/s20_i/O out DEC1/s20 -
+CELL DEC1/s21_i RTL_XOR8
+PIN DEC1/s21_i/I0 in DEC1/cw[2] -
+PIN DEC1/s21_i/I1 in DEC1/cw[3] -
+PIN DEC1/s21_i/O out DEC1/s21 -
+CELL DEC1/s40_i RTL_XOR8
+PIN DEC1/s40_i/I0 in DEC1/s41 -
+PIN DEC1/s40_i/I1 in DEC1/cw[6] -
+PIN DEC1/s40_i/O out DEC1/s40 -
+CELL DEC1/s41_i RTL_XOR8
+PIN DEC1/s41_i/I0 in DEC1/cw[4] -
+PIN DEC1/s41_i/I1 in DEC1/cw[5] -
+PIN DEC1/s41_i/O out DEC1/s41 -
+CELL DEC1/syn_i RTL_MUX
+PROP DEC1/syn_i SEL_VAL I0:S=4'b1011,I1:S=4'b1101,I2:S=4'b1110,I3:S=4'b1111
+PIN DEC1/syn_i/I0[0] in DEC1/<const1> -
+PIN DEC1/syn_i/I0[1] in DEC1/<const0> -
+PIN DEC1/syn_i/I0[2] in DEC1/<const0> -
+PIN DEC1/syn_i/I0[3] in DEC1/<const0> -
+PIN DEC1/syn_i/I1[0] in DEC1/<const0> -
+PIN DEC1/syn_i/I1[1] in DEC1/<const1> -
+PIN DEC1/syn_i/I1[2] in DEC1/<const0> -
+PIN DEC1/syn_i/I1[3] in DEC1/<const0> -
+PIN DEC1/syn_i/I2[0] in DEC1/<const0> -
+PIN DEC1/syn_i/I2[1] in DEC1/<const0> -
+PIN DEC1/syn_i/I2[2] in DEC1/<const1> -
+PIN DEC1/syn_i/I2[3] in DEC1/<const0> -
+PIN DEC1/syn_i/I3[0] in DEC1/<const0> -
+PIN DEC1/syn_i/I3[1] in DEC1/<const0> -
+PIN DEC1/syn_i/I3[2] in DEC1/<const0> -
+PIN DEC1/syn_i/I3[3] in DEC1/<const1> -
+PIN DEC1/syn_i/O[0] out DEC1/syn_i_n_3 -
+PIN DEC1/syn_i/O[1] out DEC1/p_1_in -
+PIN DEC1/syn_i/O[2] out DEC1/p_3_in -
+PIN DEC1/syn_i/O[3] out DEC1/syn_i_n_0 -
+PIN DEC1/syn_i/S[0] in DEC1/syn[0] -
+PIN DEC1/syn_i/S[1] in DEC1/syn[1] -
+PIN DEC1/syn_i/S[2] in DEC1/syn[2] -
+PIN DEC1/syn_i/S[3] in DEC1/single_err -
+CELL DEC1/VCC VCC
+PIN DEC1/VCC/P out DEC1/<const1> -
+CELL DEC2 hamming_dec
+PIN DEC2/cw[0] in rcw2[0] DEC2/cw[0]
+PIN DEC2/cw[1] in rcw2[1] DEC2/cw[1]
+PIN DEC2/cw[2] in rcw2[2] DEC2/cw[2]
+PIN DEC2/cw[3] in rcw2[3] DEC2/cw[3]
+PIN DEC2/cw[4] in rcw2[4] DEC2/cw[4]
+PIN DEC2/cw[5] in rcw2[5] DEC2/cw[5]
+PIN DEC2/cw[6] in rcw2[6] DEC2/cw[6]
+PIN DEC2/cw[7] in rcw2[7] DEC2/cw[7]
+PIN DEC2/data[0] out data_out[8] DEC2/data[0]
+PIN DEC2/data[1] out data_out[9] DEC2/data[1]
+PIN DEC2/data[2] out data_out[10] DEC2/data[2]
+PIN DEC2/data[3] out data_out[11] DEC2/data[3]
+PIN DEC2/double_err out de2 DEC2/double_err
+PIN DEC2/single_err out se2 DEC2/single_err
+CELL DEC2/data0_i RTL_XOR8
+PIN DEC2/data0_i/I0 in DEC2/cw[3] -
+PIN DEC2/data0_i/I1 in - -
+PIN DEC2/data0_i/O out DEC2/data[0] -
+CELL DEC2/data0_i__0 RTL_XOR8
+PIN DEC2/data0_i__0/I0 in DEC2/cw[5] -
+PIN DEC2/data0_i__0/I1 in DEC2/p_1_in -
+PIN DEC2/data0_i__0/O out DEC2/data[1] -
+CELL DEC2/data0_i__1 RTL_XOR8
+PIN DEC2/data0_i__1/I0 in DEC2/cw[6] -
+PIN DEC2/data0_i__1/I1 in DEC2/p_3_in -
+PIN DEC2/data0_i__1/O out DEC2/data[2] -
+CELL DEC2/data0_i__2 RTL_XOR8
+PIN DEC2/data0_i__2/I0 in DEC2/cw[7] -
+PIN DEC2/data0_i__2/I1 in DEC2/syn_i_n_0 -
+PIN DEC2/data0_i__2/O out DEC2/data[3] -
+CELL DEC2/double_err0_i RTL_NEQ
+PIN DEC2/double_err0_i/I0[0] in DEC2/syn[0] -
+PIN DEC2/double_err0_i/I0[1] in DEC2/syn[1] -
+PIN DEC2/double_err0_i/I0[2] in DEC2/syn[2] -
+PIN DEC2/double_err0_i/I1[0] in DEC2/<const0> -
+PIN DEC2/double_err0_i/I1[1] in DEC2/<const0> -
+PIN DEC2/double_err0_i/I1[2] in DEC2/<const0> -
+PIN DEC2/double_err0_i/O out DEC2/double_err0 -
+CELL DEC2/double_err_i RTL_AND
+PROP DEC2/double_err_i INV I0
+PIN DEC2/double_err_i/I0 in DEC2/single_err -
+PIN DEC2/double_err_i/I1 in DEC2/double_err0 -
+PIN DEC2/double_err_i/O out DEC2/double_err -
+CELL DEC2/GND GND
+PIN DEC2/GND/G out DEC2/<const0> -
+CELL DEC2/par_err0_i RTL_XOR8
+PIN DEC2/par_err0_i/I0 in DEC2/par_err1 -
+PIN DEC2/par_err0_i/I1 in DEC2/cw[6] -
+PIN DEC2/par_err0_i/O out DEC2/par_err0 -
+CELL DEC2/par_err1_i RTL_XOR8
+PIN DEC2/par_err1_i/I0 in DEC2/par_err2 -
+PIN DEC2/par_err1_i/I1 in DEC2/cw[5] -
+PIN DEC2/par_err1_i/O out DEC2/par_err1 -
+CELL DEC2/par_err2_i RTL_XOR8
+PIN DEC2/par_err2_i/I0 in DEC2/par_err3 -
+PIN DEC2/par_err2_i/I1 in DEC2/cw[4] -
+PIN DEC2/par_err2_i/O out DEC2/par_err2 -
+CELL DEC2/par_err3_i RTL_XOR8
+PIN DEC2/par_err3_i/I0 in DEC2/par_err4 -
+PIN DEC2/par_err3_i/I1 in DEC2/cw[3] -
+PIN DEC2/par_err3_i/O out DEC2/par_err3 -
+CELL DEC2/par_err4_i RTL_XOR8
+PIN DEC2/par_err4_i/I0 in DEC2/par_err5 -
+PIN DEC2/par_err4_i/I1 in DEC2/cw[2] -
+PIN DEC2/par_err4_i/O out DEC2/par_err4 -
+CELL DEC2/par_err5_i RTL_XOR8
+PIN DEC2/par_err5_i/I0 in DEC2/cw[0] -
+PIN DEC2/par_err5_i/I1 in DEC2/cw[1] -
+PIN DEC2/par_err5_i/O out DEC2/par_err5 -
+CELL DEC2/par_err_i RTL_XOR8
+PIN DEC2/par_err_i/I0 in DEC2/par_err0 -
+PIN DEC2/par_err_i/I1 in DEC2/cw[7] -
+PIN DEC2/par_err_i/O out DEC2/single_err -
+CELL DEC2/s1_i RTL_XOR8
+PIN DEC2/s1_i/I0 in DEC2/s10 -
+PIN DEC2/s1_i/I1 in DEC2/cw[7] -
+PIN DEC2/s1_i/O out DEC2/syn[0] -
+CELL DEC2/s2_i RTL_XOR8
+PIN DEC2/s2_i/I0 in DEC2/s20 -
+PIN DEC2/s2_i/I1 in DEC2/cw[7] -
+PIN DEC2/s2_i/O out DEC2/syn[1] -
+CELL DEC2/s4_i RTL_XOR8
+PIN DEC2/s4_i/I0 in DEC2/s40 -
+PIN DEC2/s4_i/I1 in DEC2/cw[7] -
+PIN DEC2/s4_i/O out DEC2/syn[2] -
+CELL DEC2/s10_i RTL_XOR8
+PIN DEC2/s10_i/I0 in DEC2/s11 -
+PIN DEC2/s10_i/I1 in DEC2/cw[5] -
+PIN DEC2/s10_i/O out DEC2/s10 -
+CELL DEC2/s11_i RTL_XOR8
+PIN DEC2/s11_i/I0 in DEC2/cw[1] -
+PIN DEC2/s11_i/I1 in DEC2/cw[3] -
+PIN DEC2/s11_i/O out DEC2/s11 -
+CELL DEC2/s20_i RTL_XOR8
+PIN DEC2/s20_i/I0 in DEC2/s21 -
+PIN DEC2/s20_i/I1 in DEC2/cw[6] -
+PIN DEC2/s20_i/O out DEC2/s20 -
+CELL DEC2/s21_i RTL_XOR8
+PIN DEC2/s21_i/I0 in DEC2/cw[2] -
+PIN DEC2/s21_i/I1 in DEC2/cw[3] -
+PIN DEC2/s21_i/O out DEC2/s21 -
+CELL DEC2/s40_i RTL_XOR8
+PIN DEC2/s40_i/I0 in DEC2/s41 -
+PIN DEC2/s40_i/I1 in DEC2/cw[6] -
+PIN DEC2/s40_i/O out DEC2/s40 -
+CELL DEC2/s41_i RTL_XOR8
+PIN DEC2/s41_i/I0 in DEC2/cw[4] -
+PIN DEC2/s41_i/I1 in DEC2/cw[5] -
+PIN DEC2/s41_i/O out DEC2/s41 -
+CELL DEC2/syn_i RTL_MUX
+PROP DEC2/syn_i SEL_VAL I0:S=4'b1011,I1:S=4'b1101,I2:S=4'b1110,I3:S=4'b1111
+PIN DEC2/syn_i/I0[0] in DEC2/<const1> -
+PIN DEC2/syn_i/I0[1] in DEC2/<const0> -
+PIN DEC2/syn_i/I0[2] in DEC2/<const0> -
+PIN DEC2/syn_i/I0[3] in DEC2/<const0> -
+PIN DEC2/syn_i/I1[0] in DEC2/<const0> -
+PIN DEC2/syn_i/I1[1] in DEC2/<const1> -
+PIN DEC2/syn_i/I1[2] in DEC2/<const0> -
+PIN DEC2/syn_i/I1[3] in DEC2/<const0> -
+PIN DEC2/syn_i/I2[0] in DEC2/<const0> -
+PIN DEC2/syn_i/I2[1] in DEC2/<const0> -
+PIN DEC2/syn_i/I2[2] in DEC2/<const1> -
+PIN DEC2/syn_i/I2[3] in DEC2/<const0> -
+PIN DEC2/syn_i/I3[0] in DEC2/<const0> -
+PIN DEC2/syn_i/I3[1] in DEC2/<const0> -
+PIN DEC2/syn_i/I3[2] in DEC2/<const0> -
+PIN DEC2/syn_i/I3[3] in DEC2/<const1> -
+PIN DEC2/syn_i/O[0] out DEC2/syn_i_n_3 -
+PIN DEC2/syn_i/O[1] out DEC2/p_1_in -
+PIN DEC2/syn_i/O[2] out DEC2/p_3_in -
+PIN DEC2/syn_i/O[3] out DEC2/syn_i_n_0 -
+PIN DEC2/syn_i/S[0] in DEC2/syn[0] -
+PIN DEC2/syn_i/S[1] in DEC2/syn[1] -
+PIN DEC2/syn_i/S[2] in DEC2/syn[2] -
+PIN DEC2/syn_i/S[3] in DEC2/single_err -
+CELL DEC2/VCC VCC
+PIN DEC2/VCC/P out DEC2/<const1> -
+CELL DEC3 hamming_dec
+PIN DEC3/cw[0] in rcw3[0] DEC3/cw[0]
+PIN DEC3/cw[1] in rcw3[1] DEC3/cw[1]
+PIN DEC3/cw[2] in rcw3[2] DEC3/cw[2]
+PIN DEC3/cw[3] in rcw3[3] DEC3/cw[3]
+PIN DEC3/cw[4] in rcw3[4] DEC3/cw[4]
+PIN DEC3/cw[5] in rcw3[5] DEC3/cw[5]
+PIN DEC3/cw[6] in rcw3[6] DEC3/cw[6]
+PIN DEC3/cw[7] in rcw3[7] DEC3/cw[7]
+PIN DEC3/data[0] out data_out[12] DEC3/data[0]
+PIN DEC3/data[1] out data_out[13] DEC3/data[1]
+PIN DEC3/data[2] out data_out[14] DEC3/data[2]
+PIN DEC3/data[3] out data_out[15] DEC3/data[3]
+PIN DEC3/double_err out de3 DEC3/double_err
+PIN DEC3/single_err out se3 DEC3/single_err
+CELL DEC3/data0_i RTL_XOR8
+PIN DEC3/data0_i/I0 in DEC3/cw[3] -
+PIN DEC3/data0_i/I1 in - -
+PIN DEC3/data0_i/O out DEC3/data[0] -
+CELL DEC3/data0_i__0 RTL_XOR8
+PIN DEC3/data0_i__0/I0 in DEC3/cw[5] -
+PIN DEC3/data0_i__0/I1 in DEC3/p_1_in -
+PIN DEC3/data0_i__0/O out DEC3/data[1] -
+CELL DEC3/data0_i__1 RTL_XOR8
+PIN DEC3/data0_i__1/I0 in DEC3/cw[6] -
+PIN DEC3/data0_i__1/I1 in DEC3/p_3_in -
+PIN DEC3/data0_i__1/O out DEC3/data[2] -
+CELL DEC3/data0_i__2 RTL_XOR8
+PIN DEC3/data0_i__2/I0 in DEC3/cw[7] -
+PIN DEC3/data0_i__2/I1 in DEC3/syn_i_n_0 -
+PIN DEC3/data0_i__2/O out DEC3/data[3] -
+CELL DEC3/double_err0_i RTL_NEQ
+PIN DEC3/double_err0_i/I0[0] in DEC3/syn[0] -
+PIN DEC3/double_err0_i/I0[1] in DEC3/syn[1] -
+PIN DEC3/double_err0_i/I0[2] in DEC3/syn[2] -
+PIN DEC3/double_err0_i/I1[0] in DEC3/<const0> -
+PIN DEC3/double_err0_i/I1[1] in DEC3/<const0> -
+PIN DEC3/double_err0_i/I1[2] in DEC3/<const0> -
+PIN DEC3/double_err0_i/O out DEC3/double_err0 -
+CELL DEC3/double_err_i RTL_AND
+PROP DEC3/double_err_i INV I0
+PIN DEC3/double_err_i/I0 in DEC3/single_err -
+PIN DEC3/double_err_i/I1 in DEC3/double_err0 -
+PIN DEC3/double_err_i/O out DEC3/double_err -
+CELL DEC3/GND GND
+PIN DEC3/GND/G out DEC3/<const0> -
+CELL DEC3/par_err0_i RTL_XOR8
+PIN DEC3/par_err0_i/I0 in DEC3/par_err1 -
+PIN DEC3/par_err0_i/I1 in DEC3/cw[6] -
+PIN DEC3/par_err0_i/O out DEC3/par_err0 -
+CELL DEC3/par_err1_i RTL_XOR8
+PIN DEC3/par_err1_i/I0 in DEC3/par_err2 -
+PIN DEC3/par_err1_i/I1 in DEC3/cw[5] -
+PIN DEC3/par_err1_i/O out DEC3/par_err1 -
+CELL DEC3/par_err2_i RTL_XOR8
+PIN DEC3/par_err2_i/I0 in DEC3/par_err3 -
+PIN DEC3/par_err2_i/I1 in DEC3/cw[4] -
+PIN DEC3/par_err2_i/O out DEC3/par_err2 -
+CELL DEC3/par_err3_i RTL_XOR8
+PIN DEC3/par_err3_i/I0 in DEC3/par_err4 -
+PIN DEC3/par_err3_i/I1 in DEC3/cw[3] -
+PIN DEC3/par_err3_i/O out DEC3/par_err3 -
+CELL DEC3/par_err4_i RTL_XOR8
+PIN DEC3/par_err4_i/I0 in DEC3/par_err5 -
+PIN DEC3/par_err4_i/I1 in DEC3/cw[2] -
+PIN DEC3/par_err4_i/O out DEC3/par_err4 -
+CELL DEC3/par_err5_i RTL_XOR8
+PIN DEC3/par_err5_i/I0 in DEC3/cw[0] -
+PIN DEC3/par_err5_i/I1 in DEC3/cw[1] -
+PIN DEC3/par_err5_i/O out DEC3/par_err5 -
+CELL DEC3/par_err_i RTL_XOR8
+PIN DEC3/par_err_i/I0 in DEC3/par_err0 -
+PIN DEC3/par_err_i/I1 in DEC3/cw[7] -
+PIN DEC3/par_err_i/O out DEC3/single_err -
+CELL DEC3/s1_i RTL_XOR8
+PIN DEC3/s1_i/I0 in DEC3/s10 -
+PIN DEC3/s1_i/I1 in DEC3/cw[7] -
+PIN DEC3/s1_i/O out DEC3/syn[0] -
+CELL DEC3/s2_i RTL_XOR8
+PIN DEC3/s2_i/I0 in DEC3/s20 -
+PIN DEC3/s2_i/I1 in DEC3/cw[7] -
+PIN DEC3/s2_i/O out DEC3/syn[1] -
+CELL DEC3/s4_i RTL_XOR8
+PIN DEC3/s4_i/I0 in DEC3/s40 -
+PIN DEC3/s4_i/I1 in DEC3/cw[7] -
+PIN DEC3/s4_i/O out DEC3/syn[2] -
+CELL DEC3/s10_i RTL_XOR8
+PIN DEC3/s10_i/I0 in DEC3/s11 -
+PIN DEC3/s10_i/I1 in DEC3/cw[5] -
+PIN DEC3/s10_i/O out DEC3/s10 -
+CELL DEC3/s11_i RTL_XOR8
+PIN DEC3/s11_i/I0 in DEC3/cw[1] -
+PIN DEC3/s11_i/I1 in DEC3/cw[3] -
+PIN DEC3/s11_i/O out DEC3/s11 -
+CELL DEC3/s20_i RTL_XOR8
+PIN DEC3/s20_i/I0 in DEC3/s21 -
+PIN DEC3/s20_i/I1 in DEC3/cw[6] -
+PIN DEC3/s20_i/O out DEC3/s20 -
+CELL DEC3/s21_i RTL_XOR8
+PIN DEC3/s21_i/I0 in DEC3/cw[2] -
+PIN DEC3/s21_i/I1 in DEC3/cw[3] -
+PIN DEC3/s21_i/O out DEC3/s21 -
+CELL DEC3/s40_i RTL_XOR8
+PIN DEC3/s40_i/I0 in DEC3/s41 -
+PIN DEC3/s40_i/I1 in DEC3/cw[6] -
+PIN DEC3/s40_i/O out DEC3/s40 -
+CELL DEC3/s41_i RTL_XOR8
+PIN DEC3/s41_i/I0 in DEC3/cw[4] -
+PIN DEC3/s41_i/I1 in DEC3/cw[5] -
+PIN DEC3/s41_i/O out DEC3/s41 -
+CELL DEC3/syn_i RTL_MUX
+PROP DEC3/syn_i SEL_VAL I0:S=4'b1011,I1:S=4'b1101,I2:S=4'b1110,I3:S=4'b1111
+PIN DEC3/syn_i/I0[0] in DEC3/<const1> -
+PIN DEC3/syn_i/I0[1] in DEC3/<const0> -
+PIN DEC3/syn_i/I0[2] in DEC3/<const0> -
+PIN DEC3/syn_i/I0[3] in DEC3/<const0> -
+PIN DEC3/syn_i/I1[0] in DEC3/<const0> -
+PIN DEC3/syn_i/I1[1] in DEC3/<const1> -
+PIN DEC3/syn_i/I1[2] in DEC3/<const0> -
+PIN DEC3/syn_i/I1[3] in DEC3/<const0> -
+PIN DEC3/syn_i/I2[0] in DEC3/<const0> -
+PIN DEC3/syn_i/I2[1] in DEC3/<const0> -
+PIN DEC3/syn_i/I2[2] in DEC3/<const1> -
+PIN DEC3/syn_i/I2[3] in DEC3/<const0> -
+PIN DEC3/syn_i/I3[0] in DEC3/<const0> -
+PIN DEC3/syn_i/I3[1] in DEC3/<const0> -
+PIN DEC3/syn_i/I3[2] in DEC3/<const0> -
+PIN DEC3/syn_i/I3[3] in DEC3/<const1> -
+PIN DEC3/syn_i/O[0] out DEC3/syn_i_n_3 -
+PIN DEC3/syn_i/O[1] out DEC3/p_1_in -
+PIN DEC3/syn_i/O[2] out DEC3/p_3_in -
+PIN DEC3/syn_i/O[3] out DEC3/syn_i_n_0 -
+PIN DEC3/syn_i/S[0] in DEC3/syn[0] -
+PIN DEC3/syn_i/S[1] in DEC3/syn[1] -
+PIN DEC3/syn_i/S[2] in DEC3/syn[2] -
+PIN DEC3/syn_i/S[3] in DEC3/single_err -
+CELL DEC3/VCC VCC
+PIN DEC3/VCC/P out DEC3/<const1> -
+CELL DIL deinterleaver
+PIN DIL/cw0[0] out rcw0[0] DIL/frame[0]
+PIN DIL/cw0[1] out rcw0[1] DIL/frame[4]
+PIN DIL/cw0[2] out rcw0[2] DIL/frame[8]
+PIN DIL/cw0[3] out rcw0[3] DIL/frame[12]
+PIN DIL/cw0[4] out rcw0[4] DIL/frame[16]
+PIN DIL/cw0[5] out rcw0[5] DIL/frame[20]
+PIN DIL/cw0[6] out rcw0[6] DIL/frame[24]
+PIN DIL/cw0[7] out rcw0[7] DIL/frame[28]
+PIN DIL/cw1[0] out rcw1[0] DIL/frame[1]
+PIN DIL/cw1[1] out rcw1[1] DIL/frame[5]
+PIN DIL/cw1[2] out rcw1[2] DIL/frame[9]
+PIN DIL/cw1[3] out rcw1[3] DIL/frame[13]
+PIN DIL/cw1[4] out rcw1[4] DIL/frame[17]
+PIN DIL/cw1[5] out rcw1[5] DIL/frame[21]
+PIN DIL/cw1[6] out rcw1[6] DIL/frame[25]
+PIN DIL/cw1[7] out rcw1[7] DIL/frame[29]
+PIN DIL/cw2[0] out rcw2[0] DIL/frame[2]
+PIN DIL/cw2[1] out rcw2[1] DIL/frame[6]
+PIN DIL/cw2[2] out rcw2[2] DIL/frame[10]
+PIN DIL/cw2[3] out rcw2[3] DIL/frame[14]
+PIN DIL/cw2[4] out rcw2[4] DIL/frame[18]
+PIN DIL/cw2[5] out rcw2[5] DIL/frame[22]
+PIN DIL/cw2[6] out rcw2[6] DIL/frame[26]
+PIN DIL/cw2[7] out rcw2[7] DIL/frame[30]
+PIN DIL/cw3[0] out rcw3[0] DIL/frame[3]
+PIN DIL/cw3[1] out rcw3[1] DIL/frame[7]
+PIN DIL/cw3[2] out rcw3[2] DIL/frame[11]
+PIN DIL/cw3[3] out rcw3[3] DIL/frame[15]
+PIN DIL/cw3[4] out rcw3[4] DIL/frame[19]
+PIN DIL/cw3[5] out rcw3[5] DIL/frame[23]
+PIN DIL/cw3[6] out rcw3[6] DIL/frame[27]
+PIN DIL/cw3[7] out rcw3[7] DIL/frame[31]
+PIN DIL/frame[0] in frame_rx[0] DIL/frame[0]
+PIN DIL/frame[1] in frame_rx[1] DIL/frame[1]
+PIN DIL/frame[2] in frame_rx[2] DIL/frame[2]
+PIN DIL/frame[3] in frame_rx[3] DIL/frame[3]
+PIN DIL/frame[4] in frame_rx[4] DIL/frame[4]
+PIN DIL/frame[5] in frame_rx[5] DIL/frame[5]
+PIN DIL/frame[6] in frame_rx[6] DIL/frame[6]
+PIN DIL/frame[7] in frame_rx[7] DIL/frame[7]
+PIN DIL/frame[8] in frame_rx[8] DIL/frame[8]
+PIN DIL/frame[9] in frame_rx[9] DIL/frame[9]
+PIN DIL/frame[10] in frame_rx[10] DIL/frame[10]
+PIN DIL/frame[11] in frame_rx[11] DIL/frame[11]
+PIN DIL/frame[12] in frame_rx[12] DIL/frame[12]
+PIN DIL/frame[13] in frame_rx[13] DIL/frame[13]
+PIN DIL/frame[14] in frame_rx[14] DIL/frame[14]
+PIN DIL/frame[15] in frame_rx[15] DIL/frame[15]
+PIN DIL/frame[16] in frame_rx[16] DIL/frame[16]
+PIN DIL/frame[17] in frame_rx[17] DIL/frame[17]
+PIN DIL/frame[18] in frame_rx[18] DIL/frame[18]
+PIN DIL/frame[19] in frame_rx[19] DIL/frame[19]
+PIN DIL/frame[20] in frame_rx[20] DIL/frame[20]
+PIN DIL/frame[21] in frame_rx[21] DIL/frame[21]
+PIN DIL/frame[22] in frame_rx[22] DIL/frame[22]
+PIN DIL/frame[23] in frame_rx[23] DIL/frame[23]
+PIN DIL/frame[24] in frame_rx[24] DIL/frame[24]
+PIN DIL/frame[25] in frame_rx[25] DIL/frame[25]
+PIN DIL/frame[26] in frame_rx[26] DIL/frame[26]
+PIN DIL/frame[27] in frame_rx[27] DIL/frame[27]
+PIN DIL/frame[28] in frame_rx[28] DIL/frame[28]
+PIN DIL/frame[29] in frame_rx[29] DIL/frame[29]
+PIN DIL/frame[30] in frame_rx[30] DIL/frame[30]
+PIN DIL/frame[31] in frame_rx[31] DIL/frame[31]
+CELL ENC0 hamming_enc
+PIN ENC0/cw[0] out cw0[0] ENC0/cw[0]
+PIN ENC0/cw[1] out cw0[1] ENC0/cw[1]
+PIN ENC0/cw[2] out cw0[2] ENC0/cw[2]
+PIN ENC0/cw[3] out cw0[3] ENC0/data[0]
+PIN ENC0/cw[4] out cw0[4] ENC0/cw[4]
+PIN ENC0/cw[5] out cw0[5] ENC0/data[1]
+PIN ENC0/cw[6] out cw0[6] ENC0/data[2]
+PIN ENC0/cw[7] out cw0[7] ENC0/data[3]
+PIN ENC0/data[0] in data_in[0] ENC0/data[0]
+PIN ENC0/data[1] in data_in[1] ENC0/data[1]
+PIN ENC0/data[2] in data_in[2] ENC0/data[2]
+PIN ENC0/data[3] in data_in[3] ENC0/data[3]
+CELL ENC0/p0_i RTL_XOR8
+PIN ENC0/p0_i/I0 in ENC0/p00 -
+PIN ENC0/p0_i/I1 in ENC0/data[3] -
+PIN ENC0/p0_i/O out ENC0/cw[0] -
+CELL ENC0/p00_i RTL_XOR8
+PIN ENC0/p00_i/I0 in ENC0/p01 -
+PIN ENC0/p00_i/I1 in ENC0/data[2] -
+PIN ENC0/p00_i/O out ENC0/p00 -
+CELL ENC0/p1_i RTL_XOR8
+PIN ENC0/p1_i/I0 in ENC0/p10 -
+PIN ENC0/p1_i/I1 in ENC0/data[3] -
+PIN ENC0/p1_i/O out ENC0/cw[1] -
+CELL ENC0/p01_i RTL_XOR8
+PIN ENC0/p01_i/I0 in ENC0/p02 -
+PIN ENC0/p01_i/I1 in ENC0/data[1] -
+PIN ENC0/p01_i/O out ENC0/p01 -
+CELL ENC0/p2_i RTL_XOR8
+PIN ENC0/p2_i/I0 in ENC0/p20 -
+PIN ENC0/p2_i/I1 in ENC0/data[3] -
+PIN ENC0/p2_i/O out ENC0/cw[2] -
+CELL ENC0/p02_i RTL_XOR8
+PIN ENC0/p02_i/I0 in ENC0/p03 -
+PIN ENC0/p02_i/I1 in ENC0/cw[4] -
+PIN ENC0/p02_i/O out ENC0/p02 -
+CELL ENC0/p03_i RTL_XOR8
+PIN ENC0/p03_i/I0 in ENC0/p04 -
+PIN ENC0/p03_i/I1 in ENC0/data[0] -
+PIN ENC0/p03_i/O out ENC0/p03 -
+CELL ENC0/p4_i RTL_XOR8
+PIN ENC0/p4_i/I0 in ENC0/p40 -
+PIN ENC0/p4_i/I1 in ENC0/data[3] -
+PIN ENC0/p4_i/O out ENC0/cw[4] -
+CELL ENC0/p04_i RTL_XOR8
+PIN ENC0/p04_i/I0 in ENC0/cw[1] -
+PIN ENC0/p04_i/I1 in ENC0/cw[2] -
+PIN ENC0/p04_i/O out ENC0/p04 -
+CELL ENC0/p10_i RTL_XOR8
+PIN ENC0/p10_i/I0 in ENC0/data[0] -
+PIN ENC0/p10_i/I1 in ENC0/data[1] -
+PIN ENC0/p10_i/O out ENC0/p10 -
+CELL ENC0/p20_i RTL_XOR8
+PIN ENC0/p20_i/I0 in ENC0/data[0] -
+PIN ENC0/p20_i/I1 in ENC0/data[2] -
+PIN ENC0/p20_i/O out ENC0/p20 -
+CELL ENC0/p40_i RTL_XOR8
+PIN ENC0/p40_i/I0 in ENC0/data[1] -
+PIN ENC0/p40_i/I1 in ENC0/data[2] -
+PIN ENC0/p40_i/O out ENC0/p40 -
+CELL ENC1 hamming_enc
+PIN ENC1/cw[0] out cw1[0] ENC1/cw[0]
+PIN ENC1/cw[1] out cw1[1] ENC1/cw[1]
+PIN ENC1/cw[2] out cw1[2] ENC1/cw[2]
+PIN ENC1/cw[3] out cw1[3] ENC1/data[0]
+PIN ENC1/cw[4] out cw1[4] ENC1/cw[4]
+PIN ENC1/cw[5] out cw1[5] ENC1/data[1]
+PIN ENC1/cw[6] out cw1[6] ENC1/data[2]
+PIN ENC1/cw[7] out cw1[7] ENC1/data[3]
+PIN ENC1/data[0] in data_in[4] ENC1/data[0]
+PIN ENC1/data[1] in data_in[5] ENC1/data[1]
+PIN ENC1/data[2] in data_in[6] ENC1/data[2]
+PIN ENC1/data[3] in data_in[7] ENC1/data[3]
+CELL ENC1/p0_i RTL_XOR8
+PIN ENC1/p0_i/I0 in ENC1/p00 -
+PIN ENC1/p0_i/I1 in ENC1/data[3] -
+PIN ENC1/p0_i/O out ENC1/cw[0] -
+CELL ENC1/p00_i RTL_XOR8
+PIN ENC1/p00_i/I0 in ENC1/p01 -
+PIN ENC1/p00_i/I1 in ENC1/data[2] -
+PIN ENC1/p00_i/O out ENC1/p00 -
+CELL ENC1/p1_i RTL_XOR8
+PIN ENC1/p1_i/I0 in ENC1/p10 -
+PIN ENC1/p1_i/I1 in ENC1/data[3] -
+PIN ENC1/p1_i/O out ENC1/cw[1] -
+CELL ENC1/p01_i RTL_XOR8
+PIN ENC1/p01_i/I0 in ENC1/p02 -
+PIN ENC1/p01_i/I1 in ENC1/data[1] -
+PIN ENC1/p01_i/O out ENC1/p01 -
+CELL ENC1/p2_i RTL_XOR8
+PIN ENC1/p2_i/I0 in ENC1/p20 -
+PIN ENC1/p2_i/I1 in ENC1/data[3] -
+PIN ENC1/p2_i/O out ENC1/cw[2] -
+CELL ENC1/p02_i RTL_XOR8
+PIN ENC1/p02_i/I0 in ENC1/p03 -
+PIN ENC1/p02_i/I1 in ENC1/cw[4] -
+PIN ENC1/p02_i/O out ENC1/p02 -
+CELL ENC1/p03_i RTL_XOR8
+PIN ENC1/p03_i/I0 in ENC1/p04 -
+PIN ENC1/p03_i/I1 in ENC1/data[0] -
+PIN ENC1/p03_i/O out ENC1/p03 -
+CELL ENC1/p4_i RTL_XOR8
+PIN ENC1/p4_i/I0 in ENC1/p40 -
+PIN ENC1/p4_i/I1 in ENC1/data[3] -
+PIN ENC1/p4_i/O out ENC1/cw[4] -
+CELL ENC1/p04_i RTL_XOR8
+PIN ENC1/p04_i/I0 in ENC1/cw[1] -
+PIN ENC1/p04_i/I1 in ENC1/cw[2] -
+PIN ENC1/p04_i/O out ENC1/p04 -
+CELL ENC1/p10_i RTL_XOR8
+PIN ENC1/p10_i/I0 in ENC1/data[0] -
+PIN ENC1/p10_i/I1 in ENC1/data[1] -
+PIN ENC1/p10_i/O out ENC1/p10 -
+CELL ENC1/p20_i RTL_XOR8
+PIN ENC1/p20_i/I0 in ENC1/data[0] -
+PIN ENC1/p20_i/I1 in ENC1/data[2] -
+PIN ENC1/p20_i/O out ENC1/p20 -
+CELL ENC1/p40_i RTL_XOR8
+PIN ENC1/p40_i/I0 in ENC1/data[1] -
+PIN ENC1/p40_i/I1 in ENC1/data[2] -
+PIN ENC1/p40_i/O out ENC1/p40 -
+CELL ENC2 hamming_enc
+PIN ENC2/cw[0] out cw2[0] ENC2/cw[0]
+PIN ENC2/cw[1] out cw2[1] ENC2/cw[1]
+PIN ENC2/cw[2] out cw2[2] ENC2/cw[2]
+PIN ENC2/cw[3] out cw2[3] ENC2/data[0]
+PIN ENC2/cw[4] out cw2[4] ENC2/cw[4]
+PIN ENC2/cw[5] out cw2[5] ENC2/data[1]
+PIN ENC2/cw[6] out cw2[6] ENC2/data[2]
+PIN ENC2/cw[7] out cw2[7] ENC2/data[3]
+PIN ENC2/data[0] in data_in[8] ENC2/data[0]
+PIN ENC2/data[1] in data_in[9] ENC2/data[1]
+PIN ENC2/data[2] in data_in[10] ENC2/data[2]
+PIN ENC2/data[3] in data_in[11] ENC2/data[3]
+CELL ENC2/p0_i RTL_XOR8
+PIN ENC2/p0_i/I0 in ENC2/p00 -
+PIN ENC2/p0_i/I1 in ENC2/data[3] -
+PIN ENC2/p0_i/O out ENC2/cw[0] -
+CELL ENC2/p00_i RTL_XOR8
+PIN ENC2/p00_i/I0 in ENC2/p01 -
+PIN ENC2/p00_i/I1 in ENC2/data[2] -
+PIN ENC2/p00_i/O out ENC2/p00 -
+CELL ENC2/p1_i RTL_XOR8
+PIN ENC2/p1_i/I0 in ENC2/p10 -
+PIN ENC2/p1_i/I1 in ENC2/data[3] -
+PIN ENC2/p1_i/O out ENC2/cw[1] -
+CELL ENC2/p01_i RTL_XOR8
+PIN ENC2/p01_i/I0 in ENC2/p02 -
+PIN ENC2/p01_i/I1 in ENC2/data[1] -
+PIN ENC2/p01_i/O out ENC2/p01 -
+CELL ENC2/p2_i RTL_XOR8
+PIN ENC2/p2_i/I0 in ENC2/p20 -
+PIN ENC2/p2_i/I1 in ENC2/data[3] -
+PIN ENC2/p2_i/O out ENC2/cw[2] -
+CELL ENC2/p02_i RTL_XOR8
+PIN ENC2/p02_i/I0 in ENC2/p03 -
+PIN ENC2/p02_i/I1 in ENC2/cw[4] -
+PIN ENC2/p02_i/O out ENC2/p02 -
+CELL ENC2/p03_i RTL_XOR8
+PIN ENC2/p03_i/I0 in ENC2/p04 -
+PIN ENC2/p03_i/I1 in ENC2/data[0] -
+PIN ENC2/p03_i/O out ENC2/p03 -
+CELL ENC2/p4_i RTL_XOR8
+PIN ENC2/p4_i/I0 in ENC2/p40 -
+PIN ENC2/p4_i/I1 in ENC2/data[3] -
+PIN ENC2/p4_i/O out ENC2/cw[4] -
+CELL ENC2/p04_i RTL_XOR8
+PIN ENC2/p04_i/I0 in ENC2/cw[1] -
+PIN ENC2/p04_i/I1 in ENC2/cw[2] -
+PIN ENC2/p04_i/O out ENC2/p04 -
+CELL ENC2/p10_i RTL_XOR8
+PIN ENC2/p10_i/I0 in ENC2/data[0] -
+PIN ENC2/p10_i/I1 in ENC2/data[1] -
+PIN ENC2/p10_i/O out ENC2/p10 -
+CELL ENC2/p20_i RTL_XOR8
+PIN ENC2/p20_i/I0 in ENC2/data[0] -
+PIN ENC2/p20_i/I1 in ENC2/data[2] -
+PIN ENC2/p20_i/O out ENC2/p20 -
+CELL ENC2/p40_i RTL_XOR8
+PIN ENC2/p40_i/I0 in ENC2/data[1] -
+PIN ENC2/p40_i/I1 in ENC2/data[2] -
+PIN ENC2/p40_i/O out ENC2/p40 -
+CELL ENC3 hamming_enc
+PIN ENC3/cw[0] out cw3[0] ENC3/cw[0]
+PIN ENC3/cw[1] out cw3[1] ENC3/cw[1]
+PIN ENC3/cw[2] out cw3[2] ENC3/cw[2]
+PIN ENC3/cw[3] out cw3[3] ENC3/data[0]
+PIN ENC3/cw[4] out cw3[4] ENC3/cw[4]
+PIN ENC3/cw[5] out cw3[5] ENC3/data[1]
+PIN ENC3/cw[6] out cw3[6] ENC3/data[2]
+PIN ENC3/cw[7] out cw3[7] ENC3/data[3]
+PIN ENC3/data[0] in data_in[12] ENC3/data[0]
+PIN ENC3/data[1] in data_in[13] ENC3/data[1]
+PIN ENC3/data[2] in data_in[14] ENC3/data[2]
+PIN ENC3/data[3] in data_in[15] ENC3/data[3]
+CELL ENC3/p0_i RTL_XOR8
+PIN ENC3/p0_i/I0 in ENC3/p00 -
+PIN ENC3/p0_i/I1 in ENC3/data[3] -
+PIN ENC3/p0_i/O out ENC3/cw[0] -
+CELL ENC3/p00_i RTL_XOR8
+PIN ENC3/p00_i/I0 in ENC3/p01 -
+PIN ENC3/p00_i/I1 in ENC3/data[2] -
+PIN ENC3/p00_i/O out ENC3/p00 -
+CELL ENC3/p1_i RTL_XOR8
+PIN ENC3/p1_i/I0 in ENC3/p10 -
+PIN ENC3/p1_i/I1 in ENC3/data[3] -
+PIN ENC3/p1_i/O out ENC3/cw[1] -
+CELL ENC3/p01_i RTL_XOR8
+PIN ENC3/p01_i/I0 in ENC3/p02 -
+PIN ENC3/p01_i/I1 in ENC3/data[1] -
+PIN ENC3/p01_i/O out ENC3/p01 -
+CELL ENC3/p2_i RTL_XOR8
+PIN ENC3/p2_i/I0 in ENC3/p20 -
+PIN ENC3/p2_i/I1 in ENC3/data[3] -
+PIN ENC3/p2_i/O out ENC3/cw[2] -
+CELL ENC3/p02_i RTL_XOR8
+PIN ENC3/p02_i/I0 in ENC3/p03 -
+PIN ENC3/p02_i/I1 in ENC3/cw[4] -
+PIN ENC3/p02_i/O out ENC3/p02 -
+CELL ENC3/p03_i RTL_XOR8
+PIN ENC3/p03_i/I0 in ENC3/p04 -
+PIN ENC3/p03_i/I1 in ENC3/data[0] -
+PIN ENC3/p03_i/O out ENC3/p03 -
+CELL ENC3/p4_i RTL_XOR8
+PIN ENC3/p4_i/I0 in ENC3/p40 -
+PIN ENC3/p4_i/I1 in ENC3/data[3] -
+PIN ENC3/p4_i/O out ENC3/cw[4] -
+CELL ENC3/p04_i RTL_XOR8
+PIN ENC3/p04_i/I0 in ENC3/cw[1] -
+PIN ENC3/p04_i/I1 in ENC3/cw[2] -
+PIN ENC3/p04_i/O out ENC3/p04 -
+CELL ENC3/p10_i RTL_XOR8
+PIN ENC3/p10_i/I0 in ENC3/data[0] -
+PIN ENC3/p10_i/I1 in ENC3/data[1] -
+PIN ENC3/p10_i/O out ENC3/p10 -
+CELL ENC3/p20_i RTL_XOR8
+PIN ENC3/p20_i/I0 in ENC3/data[0] -
+PIN ENC3/p20_i/I1 in ENC3/data[2] -
+PIN ENC3/p20_i/O out ENC3/p20 -
+CELL ENC3/p40_i RTL_XOR8
+PIN ENC3/p40_i/I0 in ENC3/data[1] -
+PIN ENC3/p40_i/I1 in ENC3/data[2] -
+PIN ENC3/p40_i/O out ENC3/p40 -
+CELL FI fault_injector
+PIN FI/error_mask[0] in error_mask[0] FI/error_mask[0]
+PIN FI/error_mask[1] in error_mask[1] FI/error_mask[1]
+PIN FI/error_mask[2] in error_mask[2] FI/error_mask[2]
+PIN FI/error_mask[3] in error_mask[3] FI/error_mask[3]
+PIN FI/error_mask[4] in error_mask[4] FI/error_mask[4]
+PIN FI/error_mask[5] in error_mask[5] FI/error_mask[5]
+PIN FI/error_mask[6] in error_mask[6] FI/error_mask[6]
+PIN FI/error_mask[7] in error_mask[7] FI/error_mask[7]
+PIN FI/error_mask[8] in error_mask[8] FI/error_mask[8]
+PIN FI/error_mask[9] in error_mask[9] FI/error_mask[9]
+PIN FI/error_mask[10] in error_mask[10] FI/error_mask[10]
+PIN FI/error_mask[11] in error_mask[11] FI/error_mask[11]
+PIN FI/error_mask[12] in error_mask[12] FI/error_mask[12]
+PIN FI/error_mask[13] in error_mask[13] FI/error_mask[13]
+PIN FI/error_mask[14] in error_mask[14] FI/error_mask[14]
+PIN FI/error_mask[15] in error_mask[15] FI/error_mask[15]
+PIN FI/error_mask[16] in error_mask[16] FI/error_mask[16]
+PIN FI/error_mask[17] in error_mask[17] FI/error_mask[17]
+PIN FI/error_mask[18] in error_mask[18] FI/error_mask[18]
+PIN FI/error_mask[19] in error_mask[19] FI/error_mask[19]
+PIN FI/error_mask[20] in error_mask[20] FI/error_mask[20]
+PIN FI/error_mask[21] in error_mask[21] FI/error_mask[21]
+PIN FI/error_mask[22] in error_mask[22] FI/error_mask[22]
+PIN FI/error_mask[23] in error_mask[23] FI/error_mask[23]
+PIN FI/error_mask[24] in error_mask[24] FI/error_mask[24]
+PIN FI/error_mask[25] in error_mask[25] FI/error_mask[25]
+PIN FI/error_mask[26] in error_mask[26] FI/error_mask[26]
+PIN FI/error_mask[27] in error_mask[27] FI/error_mask[27]
+PIN FI/error_mask[28] in error_mask[28] FI/error_mask[28]
+PIN FI/error_mask[29] in error_mask[29] FI/error_mask[29]
+PIN FI/error_mask[30] in error_mask[30] FI/error_mask[30]
+PIN FI/error_mask[31] in error_mask[31] FI/error_mask[31]
+PIN FI/frame_in[0] in frame_tx[0] FI/frame_in[0]
+PIN FI/frame_in[1] in frame_tx[1] FI/frame_in[1]
+PIN FI/frame_in[2] in frame_tx[2] FI/frame_in[2]
+PIN FI/frame_in[3] in frame_tx[3] FI/frame_in[3]
+PIN FI/frame_in[4] in frame_tx[4] FI/frame_in[4]
+PIN FI/frame_in[5] in frame_tx[5] FI/frame_in[5]
+PIN FI/frame_in[6] in frame_tx[6] FI/frame_in[6]
+PIN FI/frame_in[7] in frame_tx[7] FI/frame_in[7]
+PIN FI/frame_in[8] in frame_tx[8] FI/frame_in[8]
+PIN FI/frame_in[9] in frame_tx[9] FI/frame_in[9]
+PIN FI/frame_in[10] in frame_tx[10] FI/frame_in[10]
+PIN FI/frame_in[11] in frame_tx[11] FI/frame_in[11]
+PIN FI/frame_in[12] in frame_tx[12] FI/frame_in[12]
+PIN FI/frame_in[13] in frame_tx[13] FI/frame_in[13]
+PIN FI/frame_in[14] in frame_tx[14] FI/frame_in[14]
+PIN FI/frame_in[15] in frame_tx[15] FI/frame_in[15]
+PIN FI/frame_in[16] in frame_tx[16] FI/frame_in[16]
+PIN FI/frame_in[17] in frame_tx[17] FI/frame_in[17]
+PIN FI/frame_in[18] in frame_tx[18] FI/frame_in[18]
+PIN FI/frame_in[19] in frame_tx[19] FI/frame_in[19]
+PIN FI/frame_in[20] in frame_tx[20] FI/frame_in[20]
+PIN FI/frame_in[21] in frame_tx[21] FI/frame_in[21]
+PIN FI/frame_in[22] in frame_tx[22] FI/frame_in[22]
+PIN FI/frame_in[23] in frame_tx[23] FI/frame_in[23]
+PIN FI/frame_in[24] in frame_tx[24] FI/frame_in[24]
+PIN FI/frame_in[25] in frame_tx[25] FI/frame_in[25]
+PIN FI/frame_in[26] in frame_tx[26] FI/frame_in[26]
+PIN FI/frame_in[27] in frame_tx[27] FI/frame_in[27]
+PIN FI/frame_in[28] in frame_tx[28] FI/frame_in[28]
+PIN FI/frame_in[29] in frame_tx[29] FI/frame_in[29]
+PIN FI/frame_in[30] in frame_tx[30] FI/frame_in[30]
+PIN FI/frame_in[31] in frame_tx[31] FI/frame_in[31]
+PIN FI/frame_out[0] out frame_rx[0] FI/frame_out[0]
+PIN FI/frame_out[1] out frame_rx[1] FI/frame_out[1]
+PIN FI/frame_out[2] out frame_rx[2] FI/frame_out[2]
+PIN FI/frame_out[3] out frame_rx[3] FI/frame_out[3]
+PIN FI/frame_out[4] out frame_rx[4] FI/frame_out[4]
+PIN FI/frame_out[5] out frame_rx[5] FI/frame_out[5]
+PIN FI/frame_out[6] out frame_rx[6] FI/frame_out[6]
+PIN FI/frame_out[7] out frame_rx[7] FI/frame_out[7]
+PIN FI/frame_out[8] out frame_rx[8] FI/frame_out[8]
+PIN FI/frame_out[9] out frame_rx[9] FI/frame_out[9]
+PIN FI/frame_out[10] out frame_rx[10] FI/frame_out[10]
+PIN FI/frame_out[11] out frame_rx[11] FI/frame_out[11]
+PIN FI/frame_out[12] out frame_rx[12] FI/frame_out[12]
+PIN FI/frame_out[13] out frame_rx[13] FI/frame_out[13]
+PIN FI/frame_out[14] out frame_rx[14] FI/frame_out[14]
+PIN FI/frame_out[15] out frame_rx[15] FI/frame_out[15]
+PIN FI/frame_out[16] out frame_rx[16] FI/frame_out[16]
+PIN FI/frame_out[17] out frame_rx[17] FI/frame_out[17]
+PIN FI/frame_out[18] out frame_rx[18] FI/frame_out[18]
+PIN FI/frame_out[19] out frame_rx[19] FI/frame_out[19]
+PIN FI/frame_out[20] out frame_rx[20] FI/frame_out[20]
+PIN FI/frame_out[21] out frame_rx[21] FI/frame_out[21]
+PIN FI/frame_out[22] out frame_rx[22] FI/frame_out[22]
+PIN FI/frame_out[23] out frame_rx[23] FI/frame_out[23]
+PIN FI/frame_out[24] out frame_rx[24] FI/frame_out[24]
+PIN FI/frame_out[25] out frame_rx[25] FI/frame_out[25]
+PIN FI/frame_out[26] out frame_rx[26] FI/frame_out[26]
+PIN FI/frame_out[27] out frame_rx[27] FI/frame_out[27]
+PIN FI/frame_out[28] out frame_rx[28] FI/frame_out[28]
+PIN FI/frame_out[29] out frame_rx[29] FI/frame_out[29]
+PIN FI/frame_out[30] out frame_rx[30] FI/frame_out[30]
+PIN FI/frame_out[31] out frame_rx[31] FI/frame_out[31]
+CELL FI/frame_out_i RTL_XOR11
+PIN FI/frame_out_i/I0[0] in FI/frame_in[0] -
+PIN FI/frame_out_i/I0[1] in FI/frame_in[1] -
+PIN FI/frame_out_i/I0[2] in FI/frame_in[2] -
+PIN FI/frame_out_i/I0[3] in FI/frame_in[3] -
+PIN FI/frame_out_i/I0[4] in FI/frame_in[4] -
+PIN FI/frame_out_i/I0[5] in FI/frame_in[5] -
+PIN FI/frame_out_i/I0[6] in FI/frame_in[6] -
+PIN FI/frame_out_i/I0[7] in FI/frame_in[7] -
+PIN FI/frame_out_i/I0[8] in FI/frame_in[8] -
+PIN FI/frame_out_i/I0[9] in FI/frame_in[9] -
+PIN FI/frame_out_i/I0[10] in FI/frame_in[10] -
+PIN FI/frame_out_i/I0[11] in FI/frame_in[11] -
+PIN FI/frame_out_i/I0[12] in FI/frame_in[12] -
+PIN FI/frame_out_i/I0[13] in FI/frame_in[13] -
+PIN FI/frame_out_i/I0[14] in FI/frame_in[14] -
+PIN FI/frame_out_i/I0[15] in FI/frame_in[15] -
+PIN FI/frame_out_i/I0[16] in FI/frame_in[16] -
+PIN FI/frame_out_i/I0[17] in FI/frame_in[17] -
+PIN FI/frame_out_i/I0[18] in FI/frame_in[18] -
+PIN FI/frame_out_i/I0[19] in FI/frame_in[19] -
+PIN FI/frame_out_i/I0[20] in FI/frame_in[20] -
+PIN FI/frame_out_i/I0[21] in FI/frame_in[21] -
+PIN FI/frame_out_i/I0[22] in FI/frame_in[22] -
+PIN FI/frame_out_i/I0[23] in FI/frame_in[23] -
+PIN FI/frame_out_i/I0[24] in FI/frame_in[24] -
+PIN FI/frame_out_i/I0[25] in FI/frame_in[25] -
+PIN FI/frame_out_i/I0[26] in FI/frame_in[26] -
+PIN FI/frame_out_i/I0[27] in FI/frame_in[27] -
+PIN FI/frame_out_i/I0[28] in FI/frame_in[28] -
+PIN FI/frame_out_i/I0[29] in FI/frame_in[29] -
+PIN FI/frame_out_i/I0[30] in FI/frame_in[30] -
+PIN FI/frame_out_i/I0[31] in FI/frame_in[31] -
+PIN FI/frame_out_i/I1[0] in FI/error_mask[0] -
+PIN FI/frame_out_i/I1[1] in FI/error_mask[1] -
+PIN FI/frame_out_i/I1[2] in FI/error_mask[2] -
+PIN FI/frame_out_i/I1[3] in FI/error_mask[3] -
+PIN FI/frame_out_i/I1[4] in FI/error_mask[4] -
+PIN FI/frame_out_i/I1[5] in FI/error_mask[5] -
+PIN FI/frame_out_i/I1[6] in FI/error_mask[6] -
+PIN FI/frame_out_i/I1[7] in FI/error_mask[7] -
+PIN FI/frame_out_i/I1[8] in FI/error_mask[8] -
+PIN FI/frame_out_i/I1[9] in FI/error_mask[9] -
+PIN FI/frame_out_i/I1[10] in FI/error_mask[10] -
+PIN FI/frame_out_i/I1[11] in FI/error_mask[11] -
+PIN FI/frame_out_i/I1[12] in FI/error_mask[12] -
+PIN FI/frame_out_i/I1[13] in FI/error_mask[13] -
+PIN FI/frame_out_i/I1[14] in FI/error_mask[14] -
+PIN FI/frame_out_i/I1[15] in FI/error_mask[15] -
+PIN FI/frame_out_i/I1[16] in FI/error_mask[16] -
+PIN FI/frame_out_i/I1[17] in FI/error_mask[17] -
+PIN FI/frame_out_i/I1[18] in FI/error_mask[18] -
+PIN FI/frame_out_i/I1[19] in FI/error_mask[19] -
+PIN FI/frame_out_i/I1[20] in FI/error_mask[20] -
+PIN FI/frame_out_i/I1[21] in FI/error_mask[21] -
+PIN FI/frame_out_i/I1[22] in FI/error_mask[22] -
+PIN FI/frame_out_i/I1[23] in FI/error_mask[23] -
+PIN FI/frame_out_i/I1[24] in FI/error_mask[24] -
+PIN FI/frame_out_i/I1[25] in FI/error_mask[25] -
+PIN FI/frame_out_i/I1[26] in FI/error_mask[26] -
+PIN FI/frame_out_i/I1[27] in FI/error_mask[27] -
+PIN FI/frame_out_i/I1[28] in FI/error_mask[28] -
+PIN FI/frame_out_i/I1[29] in FI/error_mask[29] -
+PIN FI/frame_out_i/I1[30] in FI/error_mask[30] -
+PIN FI/frame_out_i/I1[31] in FI/error_mask[31] -
+PIN FI/frame_out_i/O[0] out FI/frame_out[0] -
+PIN FI/frame_out_i/O[1] out FI/frame_out[1] -
+PIN FI/frame_out_i/O[2] out FI/frame_out[2] -
+PIN FI/frame_out_i/O[3] out FI/frame_out[3] -
+PIN FI/frame_out_i/O[4] out FI/frame_out[4] -
+PIN FI/frame_out_i/O[5] out FI/frame_out[5] -
+PIN FI/frame_out_i/O[6] out FI/frame_out[6] -
+PIN FI/frame_out_i/O[7] out FI/frame_out[7] -
+PIN FI/frame_out_i/O[8] out FI/frame_out[8] -
+PIN FI/frame_out_i/O[9] out FI/frame_out[9] -
+PIN FI/frame_out_i/O[10] out FI/frame_out[10] -
+PIN FI/frame_out_i/O[11] out FI/frame_out[11] -
+PIN FI/frame_out_i/O[12] out FI/frame_out[12] -
+PIN FI/frame_out_i/O[13] out FI/frame_out[13] -
+PIN FI/frame_out_i/O[14] out FI/frame_out[14] -
+PIN FI/frame_out_i/O[15] out FI/frame_out[15] -
+PIN FI/frame_out_i/O[16] out FI/frame_out[16] -
+PIN FI/frame_out_i/O[17] out FI/frame_out[17] -
+PIN FI/frame_out_i/O[18] out FI/frame_out[18] -
+PIN FI/frame_out_i/O[19] out FI/frame_out[19] -
+PIN FI/frame_out_i/O[20] out FI/frame_out[20] -
+PIN FI/frame_out_i/O[21] out FI/frame_out[21] -
+PIN FI/frame_out_i/O[22] out FI/frame_out[22] -
+PIN FI/frame_out_i/O[23] out FI/frame_out[23] -
+PIN FI/frame_out_i/O[24] out FI/frame_out[24] -
+PIN FI/frame_out_i/O[25] out FI/frame_out[25] -
+PIN FI/frame_out_i/O[26] out FI/frame_out[26] -
+PIN FI/frame_out_i/O[27] out FI/frame_out[27] -
+PIN FI/frame_out_i/O[28] out FI/frame_out[28] -
+PIN FI/frame_out_i/O[29] out FI/frame_out[29] -
+PIN FI/frame_out_i/O[30] out FI/frame_out[30] -
+PIN FI/frame_out_i/O[31] out FI/frame_out[31] -
+CELL IL interleaver
+PIN IL/cw0[0] in cw0[0] IL/cw0[0]
+PIN IL/cw0[1] in cw0[1] IL/cw0[1]
+PIN IL/cw0[2] in cw0[2] IL/cw0[2]
+PIN IL/cw0[3] in cw0[3] IL/cw0[3]
+PIN IL/cw0[4] in cw0[4] IL/cw0[4]
+PIN IL/cw0[5] in cw0[5] IL/cw0[5]
+PIN IL/cw0[6] in cw0[6] IL/cw0[6]
+PIN IL/cw0[7] in cw0[7] IL/cw0[7]
+PIN IL/cw1[0] in cw1[0] IL/cw1[0]
+PIN IL/cw1[1] in cw1[1] IL/cw1[1]
+PIN IL/cw1[2] in cw1[2] IL/cw1[2]
+PIN IL/cw1[3] in cw1[3] IL/cw1[3]
+PIN IL/cw1[4] in cw1[4] IL/cw1[4]
+PIN IL/cw1[5] in cw1[5] IL/cw1[5]
+PIN IL/cw1[6] in cw1[6] IL/cw1[6]
+PIN IL/cw1[7] in cw1[7] IL/cw1[7]
+PIN IL/cw2[0] in cw2[0] IL/cw2[0]
+PIN IL/cw2[1] in cw2[1] IL/cw2[1]
+PIN IL/cw2[2] in cw2[2] IL/cw2[2]
+PIN IL/cw2[3] in cw2[3] IL/cw2[3]
+PIN IL/cw2[4] in cw2[4] IL/cw2[4]
+PIN IL/cw2[5] in cw2[5] IL/cw2[5]
+PIN IL/cw2[6] in cw2[6] IL/cw2[6]
+PIN IL/cw2[7] in cw2[7] IL/cw2[7]
+PIN IL/cw3[0] in cw3[0] IL/cw3[0]
+PIN IL/cw3[1] in cw3[1] IL/cw3[1]
+PIN IL/cw3[2] in cw3[2] IL/cw3[2]
+PIN IL/cw3[3] in cw3[3] IL/cw3[3]
+PIN IL/cw3[4] in cw3[4] IL/cw3[4]
+PIN IL/cw3[5] in cw3[5] IL/cw3[5]
+PIN IL/cw3[6] in cw3[6] IL/cw3[6]
+PIN IL/cw3[7] in cw3[7] IL/cw3[7]
+PIN IL/frame[0] out frame_tx[0] IL/cw0[0]
+PIN IL/frame[1] out frame_tx[1] IL/cw1[0]
+PIN IL/frame[2] out frame_tx[2] IL/cw2[0]
+PIN IL/frame[3] out frame_tx[3] IL/cw3[0]
+PIN IL/frame[4] out frame_tx[4] IL/cw0[1]
+PIN IL/frame[5] out frame_tx[5] IL/cw1[1]
+PIN IL/frame[6] out frame_tx[6] IL/cw2[1]
+PIN IL/frame[7] out frame_tx[7] IL/cw3[1]
+PIN IL/frame[8] out frame_tx[8] IL/cw0[2]
+PIN IL/frame[9] out frame_tx[9] IL/cw1[2]
+PIN IL/frame[10] out frame_tx[10] IL/cw2[2]
+PIN IL/frame[11] out frame_tx[11] IL/cw3[2]
+PIN IL/frame[12] out frame_tx[12] IL/cw0[3]
+PIN IL/frame[13] out frame_tx[13] IL/cw1[3]
+PIN IL/frame[14] out frame_tx[14] IL/cw2[3]
+PIN IL/frame[15] out frame_tx[15] IL/cw3[3]
+PIN IL/frame[16] out frame_tx[16] IL/cw0[4]
+PIN IL/frame[17] out frame_tx[17] IL/cw1[4]
+PIN IL/frame[18] out frame_tx[18] IL/cw2[4]
+PIN IL/frame[19] out frame_tx[19] IL/cw3[4]
+PIN IL/frame[20] out frame_tx[20] IL/cw0[5]
+PIN IL/frame[21] out frame_tx[21] IL/cw1[5]
+PIN IL/frame[22] out frame_tx[22] IL/cw2[5]
+PIN IL/frame[23] out frame_tx[23] IL/cw3[5]
+PIN IL/frame[24] out frame_tx[24] IL/cw0[6]
+PIN IL/frame[25] out frame_tx[25] IL/cw1[6]
+PIN IL/frame[26] out frame_tx[26] IL/cw2[6]
+PIN IL/frame[27] out frame_tx[27] IL/cw3[6]
+PIN IL/frame[28] out frame_tx[28] IL/cw0[7]
+PIN IL/frame[29] out frame_tx[29] IL/cw1[7]
+PIN IL/frame[30] out frame_tx[30] IL/cw2[7]
+PIN IL/frame[31] out frame_tx[31] IL/cw3[7]
+CELL uncorrectable0_i RTL_OR1
+PIN uncorrectable0_i/I0 in uncorrectable1 -
+PIN uncorrectable0_i/I1 in de2 -
+PIN uncorrectable0_i/O out uncorrectable0 -
+CELL uncorrectable1_i RTL_OR1
+PIN uncorrectable1_i/I0 in de0 -
+PIN uncorrectable1_i/I1 in de1 -
+PIN uncorrectable1_i/O out uncorrectable1 -
+CELL uncorrectable_i RTL_OR1
+PIN uncorrectable_i/I0 in uncorrectable0 -
+PIN uncorrectable_i/I1 in de3 -
+PIN uncorrectable_i/O out uncorrectable -

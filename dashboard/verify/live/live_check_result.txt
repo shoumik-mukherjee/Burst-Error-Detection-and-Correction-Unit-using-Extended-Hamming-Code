@@ -1,0 +1,7 @@
+# live_check_result.txt -- written by run_live_check.mjs (2026-12-20T04:29:54.677Z). Do not edit by hand.
+Demo live viewer vs js/ecc.js: 744 values compared (24 runs x 31 signals), 0 mismatches
+Hardware live viewer vs js/ecc.js: 93 values compared (runs 1, 4 and 24), 0 mismatches
+Replay was available (hologram running)
+
+CHECKS 35
+FAILED 0
