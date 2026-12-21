@@ -1,16 +1,39 @@
-# HANDOFF: part (g) board link built (simulation-checked), (f2) still open; state on 2026-12-20
+# HANDOFF: board tested on the EDGE Artix 7 (both bitstreams pass), (f2) and (g) still not approved; state on 2026-12-21
 
-## NEXT SESSION (in this order)
-- Git: branch main-full-local (full old history) is LOCAL ONLY, never push it. main = one clean commit. Documents
-  (.docx/.pptx/.pdf) are not pushed. vivado_proj/burst_ecc.xpr still has the old board part and names: needs cleaning.
-1. Monday lab: the first real board test, checklist `board/MONDAY.md`. The user sends back the outputs / saved long-test
-   log. Until then every board value on the pages is "not available yet". Part (g) is NOT approved.
-2. After the lab: put the real board result where it belongs (report, Hardware Part B is filled live from the page;
-   a saved log is the lasting evidence; decide with the user whether a board-log file goes into dashboard/verify/).
-3. Layout check at the remaining sizes at 150% (see below), one size per run; then the screenshots (section d).
-4. The user's review of (f2) and (g). Nothing is approved until the user says so.
+## NEXT SESSION
+- Git: branch main-full-local (full old history) is LOCAL ONLY, never push it. Documents (.docx/.pptx/.pdf) are not
+  pushed. Nothing is pushed until the user types "push". Nothing is approved until the user says so.
 
-## g5. Board display: LEDs D5/D6 + 7-segment (built and checked in simulation, NOT run on the board, NOT approved)
+## HARDWARE RESULT (measured on the EDGE Artix 7 over UART, 2026-12-21; files in `evidence/`, see evidence/README.md)
+- `evidence/board_long_test_2026-12-21T05-58-42-796Z.txt`, bitstream v1 (`board/build/burst_ecc_uart_v1.bit`, UART
+  link only, SHA-256 4b5af80fbba940bdb29b7aa15e192099d4001497af6f5da2c18f8b8eaf3ab5a6): CASES 7840 of 7840,
+  MISMATCHES 0, LINK ERRORS 0; board verdicts CORRECTED 2440, DETECTED 4380, SILENT ERROR 1020; ping 5a 00 42 45 01 88.
+- `evidence/board_long_test_2026-12-21T07-11-21-027Z.txt`, current bitstream (`board/build/burst_ecc_uart.bit`, with
+  display and flag LEDs, SHA-256 86e8c69174ccd7f51cc221f4f2c08f262bdc6b49861fb5079d77187de2a998e2): CASES 7840 of
+  7840, MISMATCHES 0, LINK ERRORS 0; same verdict counts.
+- Display check (user, by eye): after the last case of the second log (case 7840: data 90c0, mask ffff0000, reply
+  5a 00 7e 2e 00 ac) the 7-segment display showed 7E2E = that reply's data_out. Which way D5/D6 were at that moment
+  is not recorded (flags 00, so both should be off).
+- Honest-failure checks (user, on the lab PC): with no board answer, Connect gives an error with no result and no
+  hologram; "Use simulation instead" then gives a clearly marked SIMULATION MODE.
+- `board/ping.ps1`: user's fixes committed (ConvertTo-UartHex, Write-Host). The old Write-Output lines went into
+  Test-Reply's return value, so a -Demo MISMATCH would still have ended "ALL REPLIES MATCH"; fixed by Write-Host.
+- Still to decide with the user: where the board result goes in the report, and whether the Hardware tab should cite
+  `evidence/` (today Part B is filled live from the page only).
+
+## LEFT TO DO
+1. Layout check at 150% for the sizes not yet run: 1280x650, 1366x768, 1536x864, 1920x1080, 390x844 (ONE size per
+   run: a full run ran out of memory).
+2. The screenshot script (section d).
+3. The user's approval of (f2) (and of (g) / g5).
+4. Hologram polish: cluttered, overlapping lines; the bottom circle is cut off by the caption text; a 3D drag-to-rotate
+   digital-twin view about a fixed axis; the buttons "Show details" and "All results" overlap; large gaps on the
+   How it works page.
+5. Pipeline step 8 text runs past the window at 390x844.
+6. Clean `vivado_proj/burst_ecc.xpr` (old board part, names, local path). Ask before changing vivado_proj/.
+7. Update the report, presentation and poster for the EDGE Artix 7 and the measured results (ask first).
+
+## g5. Board display: LEDs D5/D6 + 7-segment (commits 2ea343a, 8cca8bf; run on the board, see above; NOT approved)
 - Pins: supplied by the user from the official EDGE XDC rev 2.1 (the page itself could not be fetched: bot check, then
   auto mode blocked the archive copy). led[2] J1 D5 = corrected, led[3] K1 D6 = uncorrectable (last valid run);
   digit[0..3] F2 E1 G5 G4 (DISP1 left .. DISP4 right), Seven_Seg[0..7] G2 G1 H5 H4 J5 J4 H2 H1 (A..G, DP). 4 digits,
@@ -32,7 +55,7 @@
 - `board/build/burst_ecc_uart_v1.bit` = the old bitstream (sha256 4b5af80f...). `program.tcl -tclargs <file>`.
   `board/MONDAY.md` section 4b (what D3-D6 and the display show; polarity fix).
 
-## g. PART (g): DONE in simulation, NOT run on the board, NOT approved (commits on main, nothing pushed)
+## g. PART (g): DONE, run on the board 2026-12-21 (7840/7840, see HARDWARE RESULT), NOT approved
 - G1 `1232f25`: `board/uart_rx.v`, `uart_tx.v`, `burst_ecc_uart_top.v` (115200 8N1, divisor 434 = 115,207.37 baud,
   +0.0064 %; ping, cmd 01 run, cmd 02 detailed; 50 ms timeout; LEDs J3 heartbeat, H3 toggles per good frame),
   `edge_artix7.xdc` (only lines from the official EDGE XDC rev 2.1), `tb_burst_ecc_uart.v` (SystemVerilog, xvlog -sv),

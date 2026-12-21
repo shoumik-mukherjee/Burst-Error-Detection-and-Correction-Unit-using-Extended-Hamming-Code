@@ -17,8 +17,8 @@ Team names and USNs are kept out of the repo (local file dashboard/verify/site/n
 - (f) Hardware tab with the xsim waveform viewer: `df7ec79`
 - (f2) design changes: NOT approved. Hologram done `a6da3e1`. Four features have EQUAL priority: hologram (Demo),
   live waveform (Demo + Hardware), Pipeline, schematic (How it works). Done and left: see HANDOFF.md.
-- (g) board link over UART: built and checked in simulation, NOT approved, NOT yet run on the board (lab test Monday,
-  checklist `board/MONDAY.md`). G1 `1232f25`, G2 `77f066d`, G3 `22ae01f`, G4 `d8fc2a7`; see HANDOFF.md.
+- (g) board link over UART + display/flag LEDs (g5): NOT approved. Run on the board 2026-12-21: 7840/7840, 0 mismatches,
+  0 link errors for both bitstreams (logs in `evidence/`, see evidence/README.md). Left to do: HANDOFF.md "LEFT TO DO".
 
 ## Board
 EDGE Artix 7 (Invent Logics), part `xc7a50tftg256-1`. 50 MHz clock on N11. UART: C4 = FPGA to PC (TX),
