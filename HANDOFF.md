@@ -10,6 +10,28 @@
 3. Layout check at the remaining sizes at 150% (see below), one size per run; then the screenshots (section d).
 4. The user's review of (f2) and (g). Nothing is approved until the user says so.
 
+## g5. Board display: LEDs D5/D6 + 7-segment (built and checked in simulation, NOT run on the board, NOT approved)
+- Pins: supplied by the user from the official EDGE XDC rev 2.1 (the page itself could not be fetched: bot check, then
+  auto mode blocked the archive copy). led[2] J1 D5 = corrected, led[3] K1 D6 = uncorrectable (last valid run);
+  digit[0..3] F2 E1 G5 G4 (DISP1 left .. DISP4 right), Seven_Seg[0..7] G2 G1 H5 H4 J5 J4 H2 H1 (A..G, DP). 4 digits,
+  common anode; "Seven_Seg: 0 = segment on", "digit: 1 = digit on (NPN)". led[0] J3 D3 / led[1] H3 D4 unchanged.
+- `board/burst_ecc_uart_top.v`: parameters SEG_ACTIVE_LOW = 1, DIGIT_ACTIVE_HIGH = 1 (the only polarity setting),
+  REFRESH_BITS = 16 (1.31 ms full refresh = 762.9 Hz, 327.68 us per digit). digit[0] (left) = data_out[15:12]. Dashes
+  and D5/D6 off until the first valid run; ping / bad checksum / unknown cmd / dropped frame change nothing; DP off.
+  UART protocol and replies unchanged.
+- `board/tb_burst_ecc_uart.v` test 10 (polarities written in the TB from the XDC text, not read from the design):
+  digit lines 0000 before the first clock; display read from the pins over 1.4 ms and decoded with the TB's own 0-F +
+  dash table, one digit on at a time, DP off; power-up dashes; all 8 demo exchanges; unchanged after ping, bad
+  checksum, unknown cmd, half frame; extra run 0x178E (digits 1 7 8 e). UART TB: 4843 checks, FAILED 0 (589
+  exchanges); JS vs xsim: 580 runs, MISMATCHES 0. Dashboard board check: CHECKS 1265, FAILED 0 (was 1263: +1 exchange).
+- Build (Vivado 2026.1, routed): Slice LUTs 294 (was 271), Slice Registers 408 (362), Bonded IOB 19 (5),
+  WNS +13.163 ns (+12.916), WHS +0.131 ns (+0.047), 0 failing endpoints, ERROR 0, CRITICAL WARNING 0, WARNING 2
+  (the old FSM-reset one + [Synth 8-3917] Seven_Seg[7] driven by constant 1 = DP off, intended), DRC 0. IO report
+  pins match the XDC. Reports copied (copy_reports.js now also replaces the Host name with <host>); hw_data.js
+  regenerated (Hardware tab shows the new numbers; hardware check 217, FAILED 0).
+- `board/build/burst_ecc_uart_v1.bit` = the old bitstream (sha256 4b5af80f...). `program.tcl -tclargs <file>`.
+  `board/MONDAY.md` section 4b (what D3-D6 and the display show; polarity fix).
+
 ## g. PART (g): DONE in simulation, NOT run on the board, NOT approved (commits on main, nothing pushed)
 - G1 `1232f25`: `board/uart_rx.v`, `uart_tx.v`, `burst_ecc_uart_top.v` (115200 8N1, divisor 434 = 115,207.37 baud,
   +0.0064 %; ping, cmd 01 run, cmd 02 detailed; 50 ms timeout; LEDs J3 heartbeat, H3 toggles per good frame),

@@ -10,6 +10,12 @@
 //   5 half frame (no reply, then a ping works)            6 junk bytes before A5
 //   7 back-to-back frames                                 8 baud margin: frames sent 2 % fast and 2 % slow
 //   9 sweep on 0xA3C5: every burst length 1-32 at every start (528 runs, cmd 01) + length 1-32 at start 0 (cmd 02)
+//  10 display and flag LEDs: at power-up 4 dashes and led[2], led[3] off; after each demo exchange the 4 digits show
+//     data_out in hex (digit[0] = left = most significant) and led[2] / led[3] = corrected / uncorrectable; after a ping, a bad checksum,
+//     an unknown command and a half frame nothing changes; one extra run (0x178E, no burst) shows the digits 1 7 8 e
+//     that the demo never shows, so all 16 entries of the table are seen on the pins. The display is read from the pins over 1.4 ms (more than one
+//     full refresh), every pattern is decoded against the testbench's own table for 0-F and the dash, and exactly one
+//     digit select must be active at every sample.
 // Pass criteria: every reply byte equals the expected byte; every expected reply has exactly 6 (or 23) bytes and
 // arrives within 200 ms; no reply where none is expected; flags bit 2 = 0 (part of the expected bytes); no framing
 // error on the reply line. One check = one byte compared, plus one per reply length, plus the extra checks named below.
@@ -27,8 +33,17 @@ module tb_burst_ecc_uart;
     always #(CLK_NS / 2) clk = ~clk;
     reg  rxd = 1'b1;
     wire txd;
-    wire [1:0] led;
-    burst_ecc_uart_top DUT (.clk(clk), .usb_uart_rxd(rxd), .usb_uart_txd(txd), .led(led));
+    wire [3:0] led;
+    wire [7:0] Seven_Seg;
+    wire [3:0] digit;
+    burst_ecc_uart_top DUT (.clk(clk), .usb_uart_rxd(rxd), .usb_uart_txd(txd), .led(led),
+                            .Seven_Seg(Seven_Seg), .digit(digit));
+    // polarities from the official XDC page (NOT read from the design): "Seven_Seg[7:0]: 0 = segment on",
+    // "digit[3:0]: 1 = digit on". A design built with the wrong parameter values fails these checks.
+    wire [7:0] seg_lit = ~Seven_Seg;                     // 1 = segment lit, [7] = DP
+    wire [3:0] dig_on  =  digit;                         // 1 = digit on, [0] = left
+    reg  [3:0] digit_at_cfg;                             // digit lines 5 ns after start, before the first clock edge
+    initial #5 digit_at_cfg = digit;
 
     // ------------------------------------------------------------------ reference
     reg  [15:0] rd = 16'd0;
@@ -190,6 +205,70 @@ module tb_burst_ecc_uart;
 
     byte unsigned PING_R[$];          // ping reply 5A 00 42 45 01 88, set at time 0
 
+    // ------------------------------------------------------------------ display reader
+    // reference table, written here independently: bit 0 = a ... bit 6 = g, 1 = lit. Index 16 = dash.
+    function automatic int seg_to_sym(input [6:0] lit);
+        case (lit)
+            7'h3F: return 0;   7'h06: return 1;   7'h5B: return 2;   7'h4F: return 3;
+            7'h66: return 4;   7'h6D: return 5;   7'h7D: return 6;   7'h07: return 7;
+            7'h7F: return 8;   7'h6F: return 9;   7'h77: return 10;  7'h7C: return 11;
+            7'h39: return 12;  7'h5E: return 13;  7'h79: return 14;  7'h71: return 15;
+            7'h40: return 16;
+            default: return -1;
+        endcase
+    endfunction
+    function automatic string symstr(input int v);
+        if (v == 16) return "-";
+        if (v < 0) return "?";
+        return $sformatf("%1h", v[3:0]);
+    endfunction
+
+    int    dsym[4];                   // symbol seen on digit i, i = 0 left .. 3 right (-1 none / undecodable, -2 changed)
+    bit    disp_ok;                   // exactly one digit on at every sample, DP never lit
+    task automatic read_display();
+        bit [3:0] a_on;
+        bit [6:0] lit;
+        int k, v;
+        for (int i = 0; i < 4; i++) dsym[i] = -1;
+        disp_ok = 1;
+        repeat (1400) begin                                    // 1400 x 1 us = 1.4 ms > one refresh (1.31 ms)
+            #(1000.0);
+            a_on = dig_on;
+            lit  = seg_lit[6:0];
+            if ($countones(a_on) != 1 || seg_lit[7] !== 1'b0) disp_ok = 0;
+            else begin
+                k = 0;
+                while (!a_on[k]) k++;
+                v = seg_to_sym(lit);
+                if (v < 0) disp_ok = 0;
+                if (dsym[k] == -1) dsym[k] = v;
+                else if (dsym[k] != v) dsym[k] = -2;
+            end
+        end
+    endtask
+
+    // expected: 16 = four dashes, else the hex digits of val; c / u = expected led[2] / led[3]
+    task automatic check_display(input string what, input bit dashes, input [15:0] val, input bit c, input bit u);
+        string got_s = "", exp_s = "";
+        bit ok_d = 1;
+        int e;
+        read_display();
+        for (int i = 0; i < 4; i++) begin                    // left to right
+            e = dashes ? 16 : val[4*(3-i) +: 4];
+            got_s = {got_s, symstr(dsym[i])};
+            exp_s = {exp_s, symstr(e)};
+            checks++;
+            if (dsym[i] != e) begin ok_d = 0; failed++;
+                $display("FAIL %s: digit %0d shows %s, expected %s", what, i, symstr(dsym[i]), symstr(e)); end
+        end
+        check($sformatf("%s display %s (expected %s): one digit select at a time, dp off, every pattern decodable",
+                        what, got_s, exp_s), disp_ok);
+        check($sformatf("%s led[2] corrected = %0d (expected %0d)", what, led[2], c), led[2] === c);
+        check($sformatf("%s led[3] uncorrectable = %0d (expected %0d)", what, led[3], u), led[3] === u);
+        $fdisplay(ff, "DISPLAY | %s | shows %s led[3:2] %0d%0d | expected %s %0d%0d | %s", what, got_s, led[3], led[2],
+                  exp_s, u, c, okstr(ok_d && disp_ok && led[2] === c && led[3] === u));
+    endtask
+
     // ------------------------------------------------------------------ tests
     initial begin
         byte unsigned f[$];
@@ -202,15 +281,21 @@ module tb_burst_ecc_uart;
         $fdisplay(ff, "# test | info | TX bytes sent | RX bytes received | EXP bytes expected (reference burst_ecc_top) | OK/FAIL");
         $fdisplay(ff, "# baud: bit time 8680 ns (434 clocks of 20 ns) unless info says otherwise. Hex bytes in wire order.");
         #(BIT_NS * 20);
+        check($sformatf("10-config: no digit selected before the first clock, digit = %b (expected 0000)", digit_at_cfg),
+              digit_at_cfg === 4'b0000);
+        check_display("10-powerup", 1, 16'h0000, 0, 0);
 
         // 1 ping
         xact("1-ping", "cmd=00", '{8'hA5, 8'h00, 8'h00}, PING_R, BIT_NS, 1);
+        check_display("10-after-ping (no run yet)", 1, 16'h0000, 0, 0);
 
         // 2 demo examples, burst starts at bit 12
         lens = '{0, 4, 8, 12};
         foreach (lens[i]) begin
             do_run($sformatf("2-demo-%0d", lens[i]), 8'h01, 16'hA3C5, ((32'd1 << lens[i]) - 1) << 12, BIT_NS, 1);
+            check_display($sformatf("10-demo-%0d cmd 01", lens[i]), 0, r_out, r_c, r_u);
             do_run($sformatf("2-demo-%0d", lens[i]), 8'h02, 16'hA3C5, ((32'd1 << lens[i]) - 1) << 12, BIT_NS, 1);
+            check_display($sformatf("10-demo-%0d cmd 02", lens[i]), 0, r_out, r_c, r_u);
         end
         check("2-demo-12 data_out = 0x90F6 (CLAUDE.md)", r_out == 16'h90F6 && r_c == 1'b1 && r_u == 1'b0);
 
@@ -221,14 +306,20 @@ module tb_burst_ecc_uart;
              '{8'h5A, 8'h01, 8'h00, 8'h00, 8'h00, 8'h01}, BIT_NS, 1);
         check("3-badchk burst_ecc_top data_in unchanged", DUT.data_reg === keep_d);
         check("3-badchk burst_ecc_top error_mask unchanged", DUT.mask_reg === keep_m);
+        check_display("10-after-badchk (still the 12-bit demo)", 0, 16'h90F6, 1, 0);
 
         // 4 unknown command: reply straight after the command byte, then 50 ms of dropping
         xact("4-unknown", "cmd=7f", '{8'hA5, 8'h7F}, '{8'h5A, 8'h02, 8'h00, 8'h00, 8'h00, 8'h02}, BIT_NS, 1);
+        check_display("10-after-unknown-cmd", 0, 16'h90F6, 1, 0);
         xact("4-drain", "ping sent during the 50 ms drain: dropped", '{8'hA5, 8'h00, 8'h00}, {}, BIT_NS, 1);
         xact("4-after", "ping after the drain", '{8'hA5, 8'h00, 8'h00}, PING_R, BIT_NS, 1);
 
         // 5 half frame
         xact("5-half", "A5 01 A3 then silence: dropped after 50 ms", '{8'hA5, 8'h01, 8'hA3}, {}, BIT_NS, 1);
+        check_display("10-after-half-frame", 0, 16'h90F6, 1, 0);
+        // the demo shows 0 2 3 4 5 6 9 a b c d f; this run shows the other four digits (1 7 8 e)
+        do_run("10-digits", 8'h01, 16'h178E, 32'h00000000, BIT_NS, 1);
+        check_display("10-digits 178e", 0, 16'h178E, 0, 0);
         xact("5-after", "ping after the half frame", '{8'hA5, 8'h00, 8'h00}, PING_R, BIT_NS, 1);
 
         // 6 junk before the marker

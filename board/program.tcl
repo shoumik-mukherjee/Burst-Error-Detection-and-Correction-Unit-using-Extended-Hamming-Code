@@ -1,11 +1,19 @@
-# board/program.tcl -- loads board/build/burst_ecc_uart.bit into the EDGE Artix 7 over JTAG (Vivado Hardware Manager).
+# board/program.tcl -- loads a bitstream into the EDGE Artix 7 over JTAG (Vivado Hardware Manager).
+# Default: board/build/burst_ecc_uart.bit. Another file: give it after -tclargs, either a bare name in board/build/
+# (for example burst_ecc_uart_v1.bit, the build without the display) or a full path.
 # Configuration memory only (not flash): the design is lost when the board is switched off.
 # Run from the project root (PowerShell, one line):
 #   & "D:\vivado\2026.1\Vivado\bin\vivado.bat" -mode batch -source board\program.tcl -log board\build\program.log -journal board\build\program.jou
+#   & "D:\vivado\2026.1\Vivado\bin\vivado.bat" -mode batch -source board\program.tcl -log board\build\program.log -journal board\build\program.jou -tclargs burst_ecc_uart_v1.bit
 # Exit code 0 = PROGRAMMED OK. Exit code 1 = a message says why (NO BITSTREAM, NO HW SERVER, NO BOARD FOUND,
 # WRONG DEVICE, PROGRAMMING FAILED). It never waits for input.
 set here [file dirname [file normalize [info script]]]
 set bit  [file join $here build burst_ecc_uart.bit]
+if {[info exists argv] && [llength $argv] > 0} {
+    set arg [lindex $argv 0]
+    if {[file exists $arg]} { set bit [file normalize $arg] } else { set bit [file join $here build $arg] }
+}
+puts "bitstream: $bit"
 
 proc quit_with {code msg} {
     puts $msg

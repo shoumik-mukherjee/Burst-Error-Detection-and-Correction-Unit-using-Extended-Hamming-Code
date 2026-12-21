@@ -1,23 +1,81 @@
 # board/uart_frames.txt -- written by board/tb_burst_ecc_uart.v in Vivado xsim.
 # test | info | TX bytes sent | RX bytes received | EXP bytes expected (reference burst_ecc_top) | OK/FAIL
 # baud: bit time 8680 ns (434 clocks of 20 ns) unless info says otherwise. Hex bytes in wire order.
+CHECK | 10-config: no digit selected before the first clock, digit = 0000 (expected 0000) | OK
+CHECK | 10-powerup display ---- (expected ----): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-powerup led[2] corrected = 0 (expected 0) | OK
+CHECK | 10-powerup led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-powerup | shows ---- led[3:2] 00 | expected ---- 00 | OK
 1-ping | cmd=00 | TX a5 00 00 | RX 5a 00 42 45 01 88 | EXP 5a 00 42 45 01 88 | OK
+CHECK | 10-after-ping (no run yet) display ---- (expected ----): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-after-ping (no run yet) led[2] corrected = 0 (expected 0) | OK
+CHECK | 10-after-ping (no run yet) led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-after-ping (no run yet) | shows ---- led[3:2] 00 | expected ---- 00 | OK
 2-demo-0 | cmd=01 data=a3c5 mask=00000000 | TX a5 01 a3 c5 00 00 00 00 69 | RX 5a 00 a3 c5 00 68 | EXP 5a 00 a3 c5 00 68 | OK
+CHECK | 10-demo-0 cmd 01 display a3c5 (expected a3c5): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-demo-0 cmd 01 led[2] corrected = 0 (expected 0) | OK
+CHECK | 10-demo-0 cmd 01 led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-demo-0 cmd 01 | shows a3c5 led[3:2] 00 | expected a3c5 00 | OK
 2-demo-0 | cmd=02 data=a3c5 mask=00000000 | TX a5 02 a3 c5 00 00 00 00 6a | RX 5a 00 a3 c5 00 5a c3 3c a5 a3 c5 5c 3a a3 c5 5c 3a 5a c3 3c a5 00 60 | EXP 5a 00 a3 c5 00 5a c3 3c a5 a3 c5 5c 3a a3 c5 5c 3a 5a c3 3c a5 00 60 | OK
+CHECK | 10-demo-0 cmd 02 display a3c5 (expected a3c5): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-demo-0 cmd 02 led[2] corrected = 0 (expected 0) | OK
+CHECK | 10-demo-0 cmd 02 led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-demo-0 cmd 02 | shows a3c5 led[3:2] 00 | expected a3c5 00 | OK
 2-demo-4 | cmd=01 data=a3c5 mask=0000f000 | TX a5 01 a3 c5 00 00 f0 00 59 | RX 5a 00 a3 c5 01 69 | EXP 5a 00 a3 c5 01 69 | OK
+CHECK | 10-demo-4 cmd 01 display a3c5 (expected a3c5): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-demo-4 cmd 01 led[2] corrected = 1 (expected 1) | OK
+CHECK | 10-demo-4 cmd 01 led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-demo-4 cmd 01 | shows a3c5 led[3:2] 01 | expected a3c5 01 | OK
 2-demo-4 | cmd=02 data=a3c5 mask=0000f000 | TX a5 02 a3 c5 00 00 f0 00 5a | RX 5a 00 a3 c5 01 5a c3 3c a5 a3 c5 5c 3a a3 c5 ac 3a 52 cb 34 ad 0f c0 | EXP 5a 00 a3 c5 01 5a c3 3c a5 a3 c5 5c 3a a3 c5 ac 3a 52 cb 34 ad 0f c0 | OK
+CHECK | 10-demo-4 cmd 02 display a3c5 (expected a3c5): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-demo-4 cmd 02 led[2] corrected = 1 (expected 1) | OK
+CHECK | 10-demo-4 cmd 02 led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-demo-4 cmd 02 | shows a3c5 led[3:2] 01 | expected a3c5 01 | OK
 2-demo-8 | cmd=01 data=a3c5 mask=000ff000 | TX a5 01 a3 c5 00 0f f0 00 68 | RX 5a 00 b2 d4 02 88 | EXP 5a 00 b2 d4 02 88 | OK
+CHECK | 10-demo-8 cmd 01 display b2d4 (expected b2d4): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-demo-8 cmd 01 led[2] corrected = 0 (expected 0) | OK
+CHECK | 10-demo-8 cmd 01 led[3] uncorrectable = 1 (expected 1) | OK
+DISPLAY | 10-demo-8 cmd 01 | shows b2d4 led[3:2] 10 | expected b2d4 10 | OK
 2-demo-8 | cmd=02 data=a3c5 mask=000ff000 | TX a5 02 a3 c5 00 0f f0 00 69 | RX 5a 00 b2 d4 02 5a c3 3c a5 a3 c5 5c 3a a3 ca ac 3a 42 db 24 bd f0 c5 | EXP 5a 00 b2 d4 02 5a c3 3c a5 a3 c5 5c 3a a3 ca ac 3a 42 db 24 bd f0 c5 | OK
+CHECK | 10-demo-8 cmd 02 display b2d4 (expected b2d4): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-demo-8 cmd 02 led[2] corrected = 0 (expected 0) | OK
+CHECK | 10-demo-8 cmd 02 led[3] uncorrectable = 1 (expected 1) | OK
+DISPLAY | 10-demo-8 cmd 02 | shows b2d4 led[3:2] 10 | expected b2d4 10 | OK
 2-demo-12 | cmd=01 data=a3c5 mask=00fff000 | TX a5 01 a3 c5 00 ff f0 00 58 | RX 5a 00 90 f6 01 87 | EXP 5a 00 90 f6 01 87 | OK
+CHECK | 10-demo-12 cmd 01 display 90f6 (expected 90f6): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-demo-12 cmd 01 led[2] corrected = 1 (expected 1) | OK
+CHECK | 10-demo-12 cmd 01 led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-demo-12 cmd 01 | shows 90f6 led[3:2] 01 | expected 90f6 01 | OK
 2-demo-12 | cmd=02 data=a3c5 mask=00fff000 | TX a5 02 a3 c5 00 ff f0 00 59 | RX 5a 00 90 f6 01 5a c3 3c a5 a3 c5 5c 3a a3 3a ac 3a 62 fb 04 9d 0f 53 | EXP 5a 00 90 f6 01 5a c3 3c a5 a3 c5 5c 3a a3 3a ac 3a 62 fb 04 9d 0f 53 | OK
+CHECK | 10-demo-12 cmd 02 display 90f6 (expected 90f6): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-demo-12 cmd 02 led[2] corrected = 1 (expected 1) | OK
+CHECK | 10-demo-12 cmd 02 led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-demo-12 cmd 02 | shows 90f6 led[3:2] 01 | expected 90f6 01 | OK
 CHECK | 2-demo-12 data_out = 0x90F6 (CLAUDE.md) | OK
 3-badchk | cmd=01 data=a3c5 mask=0000f000 chk=ff (right: 69) | TX a5 01 a3 c5 00 00 f0 00 ff | RX 5a 01 00 00 00 01 | EXP 5a 01 00 00 00 01 | OK
 CHECK | 3-badchk burst_ecc_top data_in unchanged | OK
 CHECK | 3-badchk burst_ecc_top error_mask unchanged | OK
+CHECK | 10-after-badchk (still the 12-bit demo) display 90f6 (expected 90f6): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-after-badchk (still the 12-bit demo) led[2] corrected = 1 (expected 1) | OK
+CHECK | 10-after-badchk (still the 12-bit demo) led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-after-badchk (still the 12-bit demo) | shows 90f6 led[3:2] 01 | expected 90f6 01 | OK
 4-unknown | cmd=7f | TX a5 7f | RX 5a 02 00 00 00 02 | EXP 5a 02 00 00 00 02 | OK
+CHECK | 10-after-unknown-cmd display 90f6 (expected 90f6): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-after-unknown-cmd led[2] corrected = 1 (expected 1) | OK
+CHECK | 10-after-unknown-cmd led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-after-unknown-cmd | shows 90f6 led[3:2] 01 | expected 90f6 01 | OK
 4-drain | ping sent during the 50 ms drain: dropped | TX a5 00 00 | RX  | EXP  | OK
 4-after | ping after the drain | TX a5 00 00 | RX 5a 00 42 45 01 88 | EXP 5a 00 42 45 01 88 | OK
 5-half | A5 01 A3 then silence: dropped after 50 ms | TX a5 01 a3 | RX  | EXP  | OK
+CHECK | 10-after-half-frame display 90f6 (expected 90f6): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-after-half-frame led[2] corrected = 1 (expected 1) | OK
+CHECK | 10-after-half-frame led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-after-half-frame | shows 90f6 led[3:2] 01 | expected 90f6 01 | OK
+10-digits | cmd=01 data=178e mask=00000000 | TX a5 01 17 8e 00 00 00 00 a6 | RX 5a 00 17 8e 00 a5 | EXP 5a 00 17 8e 00 a5 | OK
+CHECK | 10-digits 178e display 178e (expected 178e): one digit select at a time, dp off, every pattern decodable | OK
+CHECK | 10-digits 178e led[2] corrected = 0 (expected 0) | OK
+CHECK | 10-digits 178e led[3] uncorrectable = 0 (expected 0) | OK
+DISPLAY | 10-digits 178e | shows 178e led[3:2] 00 | expected 178e 00 | OK
 5-after | ping after the half frame | TX a5 00 00 | RX 5a 00 42 45 01 88 | EXP 5a 00 42 45 01 88 | OK
 6-junk | 00 ff 5a 13 then a ping | TX 00 ff 5a 13 a5 00 00 | RX 5a 00 42 45 01 88 | EXP 5a 00 42 45 01 88 | OK
 7-b2b | cmd=01 data=1234 mask=0000000f | TX a5 01 12 34 00 00 00 0f 56 | RX 5a 00 12 34 01 47 | EXP 5a 00 12 34 01 47 | OK

@@ -2,7 +2,8 @@
 # Only the message lines are copied; the log header (computer name) is left out.
 ERROR 0
 CRITICAL WARNING 0
-WARNING 1
+WARNING 2
 bitstream written: yes (board/build/burst_ecc_uart.bit)
 
 WARNING: [Synth 8-13157] FSM with state register 'st_reg' is not having reset. This may cause incorrect behavior. User should consider using FSM_SAFE_STATE attribute on the register
+WARNING: [Synth 8-3917] design burst_ecc_uart_top has port Seven_Seg[7] driven by constant 1

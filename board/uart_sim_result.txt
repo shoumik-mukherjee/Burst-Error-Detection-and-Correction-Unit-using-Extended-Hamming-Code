@@ -1,5 +1,5 @@
 board/uart_sim_result.txt -- Vivado xsim, board/tb_burst_ecc_uart.v on board/burst_ecc_uart_top.v
-exchanges: 588 (frames and replies in board/uart_frames.txt)
-simulated time: 1367.439 ms
-UART TB: 4737 checks, FAILED 0
-JS (dashboard/js/ecc.js) vs xsim replies: 579 runs (sweep 528 cmd 01, detailed 32 cmd 02, others 19), MISMATCHES 0
+exchanges: 589 (frames and replies in board/uart_frames.txt)
+simulated time: 1388.601 ms
+UART TB: 4843 checks, FAILED 0
+JS (dashboard/js/ecc.js) vs xsim replies: 580 runs (sweep 528 cmd 01, detailed 32 cmd 02, others 20), MISMATCHES 0

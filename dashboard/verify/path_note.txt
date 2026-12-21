@@ -4,20 +4,20 @@ project (a path on the author's laptop) is shortened to <project>. No other char
 Checked per file: same line count; each changed line is the old line with only the path replaced; all numbers in
 the file (outside the path), in order, are identical before and after.
 
-xsim_tb_burst.txt: 0 paths replaced; lines 52 -> 52; numbers outside the path 176 -> 176, identical; every other character identical
-xsim_tb_hamming.txt: 0 paths replaced; lines 35 -> 35; numbers outside the path 51 -> 51, identical; every other character identical
-wave/xsim_tb_wave.txt: 0 paths replaced; lines 32 -> 32; numbers outside the path 50 -> 50, identical; every other character identical
-schematic/trace_data0_vivado_log.txt: 0 paths replaced; lines 307 -> 307; numbers outside the path 647 -> 647, identical; every other character identical
-schematic/vivado_rtl_export_log.txt: 0 paths replaced; lines 116 -> 116; numbers outside the path 212 -> 212, identical; every other character identical
-synth/burst_ecc_top_utilization_synth_xc7a50tftg256-1.rpt: 0 paths replaced; lines 178 -> 178; numbers outside the path 300 -> 300, identical; every other character identical
-synth/hamming_enc_utilization_synth_xc7a50tftg256-1.rpt: 0 paths replaced; lines 176 -> 176; numbers outside the path 296 -> 296, identical; every other character identical
-synth/hamming_dec_utilization_synth_xc7a50tftg256-1.rpt: 0 paths replaced; lines 177 -> 177; numbers outside the path 298 -> 298, identical; every other character identical
-board/burst_ecc_uart_top_utilization_synth.rpt: 1 path replaced; lines 188 -> 188; numbers outside the path 311 -> 311, identical; every other character identical
-board/burst_ecc_uart_top_utilization_impl.rpt: 1 path replaced; lines 217 -> 217; numbers outside the path 366 -> 366, identical; every other character identical
-board/burst_ecc_uart_top_timing_summary.rpt: 1 path replaced; lines 339 -> 339; numbers outside the path 413 -> 413, identical; every other character identical
-board/burst_ecc_uart_top_drc.rpt: 1 path replaced; lines 36 -> 36; numbers outside the path 31 -> 31, identical; every other character identical
-board/burst_ecc_uart_top_io.rpt: 1 path replaced; lines 299 -> 299; numbers outside the path 1210 -> 1210, identical; every other character identical
-board/build_messages.txt: 0 paths replaced; lines 9 -> 9; numbers outside the path 6 -> 6, identical; every other character identical
+xsim_tb_burst.txt: 0 paths replaced; lines 52 -> 52; numbers outside the path 175 -> 175, identical; every other character identical
+xsim_tb_hamming.txt: 0 paths replaced; lines 35 -> 35; numbers outside the path 50 -> 50, identical; every other character identical
+wave/xsim_tb_wave.txt: 0 paths replaced; lines 32 -> 32; numbers outside the path 49 -> 49, identical; every other character identical
+schematic/trace_data0_vivado_log.txt: 0 paths replaced; lines 307 -> 307; numbers outside the path 646 -> 646, identical; every other character identical
+schematic/vivado_rtl_export_log.txt: 0 paths replaced; lines 116 -> 116; numbers outside the path 211 -> 211, identical; every other character identical
+synth/burst_ecc_top_utilization_synth_xc7a50tftg256-1.rpt: 0 paths replaced; lines 178 -> 178; numbers outside the path 299 -> 299, identical; every other character identical
+synth/hamming_enc_utilization_synth_xc7a50tftg256-1.rpt: 0 paths replaced; lines 176 -> 176; numbers outside the path 295 -> 295, identical; every other character identical
+synth/hamming_dec_utilization_synth_xc7a50tftg256-1.rpt: 0 paths replaced; lines 177 -> 177; numbers outside the path 297 -> 297, identical; every other character identical
+board/burst_ecc_uart_top_utilization_synth.rpt: 1 path replaced; lines 188 -> 188; numbers outside the path 310 -> 310, identical; every other character identical
+board/burst_ecc_uart_top_utilization_impl.rpt: 1 path replaced; lines 217 -> 217; numbers outside the path 365 -> 365, identical; every other character identical
+board/burst_ecc_uart_top_timing_summary.rpt: 1 path replaced; lines 341 -> 341; numbers outside the path 420 -> 420, identical; every other character identical
+board/burst_ecc_uart_top_drc.rpt: 1 path replaced; lines 36 -> 36; numbers outside the path 30 -> 30, identical; every other character identical
+board/burst_ecc_uart_top_io.rpt: 1 path replaced; lines 299 -> 299; numbers outside the path 1265 -> 1265, identical; every other character identical
+board/build_messages.txt: 0 paths replaced; lines 10 -> 10; numbers outside the path 10 -> 10, identical; every other character identical
 
 FILES 14
 DIFFERENT 0

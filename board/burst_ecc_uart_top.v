@@ -27,17 +27,34 @@
 // between the copy's data_out / corrected / uncorrectable and burst_ecc_top's.
 //
 // LEDs: led[0] blinks (0.5 s on, 0.5 s off) while the bitstream runs; led[1] toggles on every frame with a good
-// checksum and a known command.
+// checksum and a known command; led[2] = corrected and led[3] = uncorrectable of the LAST valid run (cmd 01 or 02).
+// 7-segment display (4 digits, common anode; official EDGE XDC rev 2.1): data_out of the LAST valid run in hex.
+// digit[0] = DISP1 = LEFT digit = data_out[15:12] ... digit[3] = DISP4 = right digit = data_out[3:0].
+// Seven_Seg[0..6] = segments A..G, Seven_Seg[7] = DP (always off).
+// Before the first valid run after power-up every digit shows a dash (segment G) and led[2], led[3] are off.
+// A ping, a bad checksum, an unknown command or a dropped frame changes neither the display nor led[2] / led[3].
+// Multiplexing: the selected digit = refresh counter bits [REFRESH_BITS-1 -: 2]; with REFRESH_BITS = 16 each digit is
+// lit for 2^14 clocks (327.68 us) and the whole display is refreshed every 2^16 clocks = 1.31072 ms (762.9 Hz at
+// 50 MHz), far above the ~60 Hz where flicker becomes visible, and slow enough for the NPN anode transistors.
+// Polarity (set ONLY by these two parameters): XDC page "Seven_Seg[7:0]: 0 = segment on" -> SEG_ACTIVE_LOW = 1;
+// "digit[3:0]: 1 = digit on (each anode is switched by an NPN transistor)" -> DIGIT_ACTIVE_HIGH = 1.
+// A digit that is not selected drives its line to the off level (low with DIGIT_ACTIVE_HIGH = 1); in the first clock
+// after configuration no digit is selected, so all four digit lines are low.
 
 module burst_ecc_uart_top #(
     parameter CLKS_PER_BIT   = 434,          // 50,000,000 / 115,200 = 434.03
     parameter TIMEOUT_CLKS   = 2_500_000,    // 50 ms at 50 MHz
-    parameter HEARTBEAT_CLKS = 25_000_000    // 0.5 s at 50 MHz
+    parameter HEARTBEAT_CLKS = 25_000_000,   // 0.5 s at 50 MHz
+    parameter REFRESH_BITS   = 16,           // display refresh = 50 MHz / 2^16 = 762.9 Hz (each digit 190.7 Hz duty 1/4)
+    parameter SEG_ACTIVE_LOW    = 1,         // 1: Seven_Seg = 0 lights a segment (XDC: "0 = segment on")
+    parameter DIGIT_ACTIVE_HIGH = 1          // 1: digit = 1 turns a digit on (XDC: "1 = digit on", NPN transistor)
 ) (
     input        clk,
     input        usb_uart_rxd,               // PC -> FPGA (pin D4)
     output       usb_uart_txd,               // FPGA -> PC (pin C4)
-    output [1:0] led                         // led[0] J3, led[1] H3
+    output [3:0] led,                        // led[0] J3 D3, led[1] H3 D4, led[2] J1 D5 corrected, led[3] K1 D6 uncorrectable
+    output [7:0] Seven_Seg,                  // [0] A ... [6] G, [7] DP (never lit)
+    output [3:0] digit                       // digit[0] = left (data_out[15:12]) ... digit[3] = right (data_out[3:0])
 );
     // ------------------------------------------------------------------ UART
     wire [7:0] rx_byte;
@@ -107,6 +124,12 @@ module burst_ecc_uart_top #(
     reg [7:0]  r_sum    = 8'd0;
 
     reg        led1     = 1'b0;
+
+    // last valid run, for the display and led[2], led[3]
+    reg        shown    = 1'b0;       // 0 until the first valid run after power-up
+    reg [15:0] show_do  = 16'd0;
+    reg        show_c   = 1'b0;
+    reg        show_u   = 1'b0;
 
     // reply byte r_idx (the last byte, the checksum, is r_sum)
     reg [7:0] r_byte;
@@ -207,6 +230,10 @@ module burst_ecc_uart_top #(
                 r_rcw    <= {c_rcw3, c_rcw2, c_rcw1, c_rcw0};
                 r_sede   <= {c_de3, c_de2, c_de1, c_de0, c_se3, c_se2, c_se1, c_se0};
                 r_len    <= (cmd == 8'h02) ? 5'd23 : 5'd6;
+                shown    <= 1'b1;
+                show_do  <= top_out;
+                show_c   <= top_corr;
+                show_u   <= top_unc;
                 st       <= S_REPLY;
             end
 
@@ -244,5 +271,46 @@ module burst_ecc_uart_top #(
         end else
             hb <= hb + 25'd1;
     end
-    assign led = {led1, led0};
+    assign led = {show_u, show_c, led1, led0};
+
+    // ------------------------------------------------------------------ 7-segment display
+    reg  [REFRESH_BITS-1:0] refresh = {REFRESH_BITS{1'b0}};
+    always @(posedge clk) refresh <= refresh + 1'b1;
+    wire [1:0] sel = refresh[REFRESH_BITS-1 -: 2];     // selected digit 0 (left) .. 3 (right)
+
+    reg [3:0] nib;
+    always @(*) begin
+        case (sel)
+            2'd0: nib = show_do[15:12];
+            2'd1: nib = show_do[11:8];
+            2'd2: nib = show_do[7:4];
+            default: nib = show_do[3:0];
+        endcase
+    end
+
+    reg [6:0] seg_on;                 // 1 = segment lit, bit 0 = a ... bit 6 = g
+    always @(*) begin
+        if (!shown) seg_on = 7'b1000000;                   // dash
+        else case (nib)
+            4'h0: seg_on = 7'b0111111;  4'h1: seg_on = 7'b0000110;
+            4'h2: seg_on = 7'b1011011;  4'h3: seg_on = 7'b1001111;
+            4'h4: seg_on = 7'b1100110;  4'h5: seg_on = 7'b1101101;
+            4'h6: seg_on = 7'b1111101;  4'h7: seg_on = 7'b0000111;
+            4'h8: seg_on = 7'b1111111;  4'h9: seg_on = 7'b1101111;
+            4'hA: seg_on = 7'b1110111;  4'hB: seg_on = 7'b1111100;
+            4'hC: seg_on = 7'b0111001;  4'hD: seg_on = 7'b1011110;
+            4'hE: seg_on = 7'b1111001;  default: seg_on = 7'b1110001;   // F
+        endcase
+    end
+
+    // registered outputs (no glitches on the pins); one clock behind the refresh counter
+    reg [6:0] seg_q = 7'd0;           // 1 = lit
+    reg [3:0] dig_q = 4'd0;           // 1 = selected; none selected at configuration
+    always @(posedge clk) begin
+        seg_q <= seg_on;
+        dig_q <= 4'b0001 << sel;
+    end
+    wire [7:0] seg_lit = {1'b0, seg_q};                // DP never lit
+    assign Seven_Seg = SEG_ACTIVE_LOW    ? ~seg_lit : seg_lit;
+    assign digit     = DIGIT_ACTIVE_HIGH ?  dig_q   : ~dig_q;
 endmodule

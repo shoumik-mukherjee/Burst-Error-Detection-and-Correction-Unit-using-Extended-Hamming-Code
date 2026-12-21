@@ -47,6 +47,25 @@ If it prints `NO BOARD FOUND`, `WRONG DEVICE` or `PROGRAMMING FAILED`, send: tha
 the user manual's fix is Vivado's `install_drivers_wrapper.bat`.)
 Note: programming loads configuration memory only. After switching the board off, run step 4 again.
 
+## 4b. What the LEDs and the display show (bitstream burst_ecc_uart.bit; pins from the official EDGE XDC rev 2.1)
+- D3 (led[0], J3): blinks once a second while the design runs.
+- D4 (led[1], H3): toggles on every frame with a good checksum and a known command (ping, run, detailed run).
+- D5 (led[2], J1): on = the LAST valid run was CORRECTED (corrected flag of burst_ecc_top).
+- D6 (led[3], K1): on = the LAST valid run was UNCORRECTABLE (DETECTED).
+- 7-segment display (4 digits, DISP1 left .. DISP4 right): data_out of the last valid run in hex, most significant
+  digit on the left; decimal points off. After programming, before the first run: `----` and D5, D6 off.
+  A ping, a bad checksum, an unknown command or a half frame changes neither the display nor D5 / D6.
+- Expected after the `-Demo` runs of step 5 (from xsim): no burst `A3C5` D5 off D6 off; 4 bits `A3C5` D5 on;
+  8 bits `B2D4` D6 on; 12 bits `90F6` D5 on (a SILENT ERROR: the flag says corrected, the data is wrong).
+- If the display looks wrong: both polarities are set in ONE place, the parameters at the top of
+  `board/burst_ecc_uart_top.v`: `SEG_ACTIVE_LOW` (1 = a 0 lights a segment) and `DIGIT_ACTIVE_HIGH` (1 = a 1 turns a
+  digit on). All digits dark or all segments lit / "8" everywhere: flip one of them (segments look inverted, e.g. only
+  the unlit segments glow: flip `SEG_ACTIVE_LOW`; nothing at all lights: try `DIGIT_ACTIVE_HIGH`), then rebuild with
+  step 1 and program again with step 4. Digits in the wrong order or a wrong segment shape: send a photo (outside the
+  project) and the value the dashboard shows. The UART link does not depend on the display.
+- The old bitstream without the display is kept as `board\build\burst_ecc_uart_v1.bit`. To load it, add
+  `-tclargs burst_ecc_uart_v1.bit` at the end of the step 4 command.
+
 ## 5. Ping without the dashboard
 Replace COM5 with the n from step 3:
 
