@@ -14,23 +14,23 @@ param(
     [int]$TimeoutMs = 500
 )
 
-function Format-Hex([byte[]]$b) { ($b | ForEach-Object { $_.ToString("x2") }) -join " " }
+function ConvertTo-UartHex([byte[]]$b) { ($b | ForEach-Object { $_.ToString("x2") }) -join " " }
 
 if ($Port -eq "") {
-    Write-Output "No -Port given. COM ports on this PC:"
+    Write-Host "No -Port given. COM ports on this PC:"
     $names = [System.IO.Ports.SerialPort]::GetPortNames()
-    if ($names.Count -eq 0) { Write-Output "  (none: is the board plugged in and switched on?)" }
+    if ($names.Count -eq 0) { Write-Host "  (none: is the board plugged in and switched on?)" }
     Get-CimInstance Win32_PnPEntity -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -match "\(COM\d+\)" } |
-        ForEach-Object { Write-Output ("  " + $_.Name) }
-    Write-Output "Run again with -Port COMn (the 'USB Serial Port (COMn)' of the board)."
+        ForEach-Object { Write-Host ("  " + $_.Name) }
+    Write-Host "Run again with -Port COMn (the 'USB Serial Port (COMn)' of the board)."
     exit 2
 }
 
 $sp = New-Object System.IO.Ports.SerialPort $Port, 115200, ([System.IO.Ports.Parity]::None), 8, ([System.IO.Ports.StopBits]::One)
 $sp.ReadTimeout = $TimeoutMs
 $sp.Handshake = [System.IO.Ports.Handshake]::None
-try { $sp.Open() } catch { Write-Output "CANNOT OPEN ${Port}: $($_.Exception.Message)"; exit 2 }
+try { $sp.Open() } catch { Write-Host "CANNOT OPEN ${Port}: $($_.Exception.Message)"; exit 2 }
 
 # send a frame, read n reply bytes (or until the timeout)
 function Send-Frame([byte[]]$frame, [int]$n) {
@@ -48,16 +48,16 @@ function Test-Reply([string]$name, [byte[]]$frame, [byte[]]$expected, [string]$e
     $got = Send-Frame $frame $expected.Length
     $ok = ($got.Length -eq $expected.Length)
     for ($i = 0; $ok -and $i -lt $got.Length; $i++) { if ($got[$i] -ne $expected[$i]) { $ok = $false } }
-    Write-Output ""
-    Write-Output "$name"
-    Write-Output ("  sent         : " + (Format-Hex $frame))
-    Write-Output ("  board reply  : " + $(if ($got.Length) { Format-Hex $got } else { "(nothing within $TimeoutMs ms)" }))
-    Write-Output ("  expected     : " + (Format-Hex $expected) + "  ($expSource)")
+    Write-Host ""
+    Write-Host "$name"
+    Write-Host ("  sent         : " + (ConvertTo-UartHex $frame))
+    Write-Host ("  board reply  : " + $(if ($got.Length) { ConvertTo-UartHex $got } else { "(nothing within $TimeoutMs ms)" }))
+    Write-Host ("  expected     : " + (ConvertTo-UartHex $expected) + "  ($expSource)")
     if ($got.Length -ge 6) {
         $sum = 0; for ($i = 1; $i -lt $got.Length - 1; $i++) { $sum = ($sum + $got[$i]) % 256 }
-        Write-Output ("  reply checksum " + $(if ($sum -eq $got[$got.Length - 1]) { "ok" } else { "WRONG (computed {0:x2})" -f $sum }))
+        Write-Host ("  reply checksum " + $(if ($sum -eq $got[$got.Length - 1]) { "ok" } else { "WRONG (computed {0:x2})" -f $sum }))
     }
-    Write-Output ("  " + $(if ($ok) { "MATCH" } else { "MISMATCH" }))
+    Write-Host ("  " + $(if ($ok) { "MATCH" } else { "MISMATCH" }))
     return $ok
 }
 
@@ -67,7 +67,7 @@ if ($Demo) {
     $frames = Join-Path $PSScriptRoot "uart_frames.txt"
     foreach ($len in 0, 4, 8, 12) {
         $line = Get-Content $frames | Where-Object { $_ -like "2-demo-$len | cmd=01 *" } | Select-Object -First 1
-        if (-not $line) { Write-Output "2-demo-$len not found in uart_frames.txt"; $allOk = $false; continue }
+        if (-not $line) { Write-Host "2-demo-$len not found in uart_frames.txt"; $allOk = $false; continue }
         $parts = $line -split " \| "
         $tx  = [byte[]](($parts[2] -replace "^TX ", "") -split " " | ForEach-Object { [Convert]::ToByte($_, 16) })
         $exp = [byte[]](($parts[4] -replace "^EXP ", "") -split " " | ForEach-Object { [Convert]::ToByte($_, 16) })
@@ -76,5 +76,7 @@ if ($Demo) {
     }
 }
 $sp.Close()
-Write-Output ""
-if ($allOk) { Write-Output "ALL REPLIES MATCH"; exit 0 } else { Write-Output "SOME REPLIES MISSING OR WRONG"; exit 1 }
+Write-Host ""
+if ($allOk) { Write-Host "ALL REPLIES MATCH"; exit 0 } else { Write-Host "SOME REPLIES MISSING OR WRONG"; exit 1 }
+
+
