@@ -39,3 +39,12 @@ vivado_proj/*.runs/
 vivado_proj/*.sim/
 vivado_proj/*.hw/
 vivado_proj/*.ip_user_files/
+
+# Board photos, videos and screenshots stay on disk, never in git
+Pictures/
+/*.jpeg
+/*.jpg
+/*.mp4
+
+# Backup copies
+*.bak
