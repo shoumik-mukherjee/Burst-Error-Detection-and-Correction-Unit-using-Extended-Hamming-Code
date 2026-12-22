@@ -117,3 +117,9 @@ Send the saved long-test log in any case: it is the board result for the report.
 ## 7. After the test
 Switch the board off. Do not commit board photos. The board result is valid only from the saved log and the screenshots
 of the real run.
+
+## Demo launchers (double-click in the project root, in this order)
+1. `1_Program_Board.bat`: programs the board with Vivado (same command as `program_board_command.txt`), then prints
+   `BOARD PROGRAMMED` or `PROGRAMMING FAILED - see board\build\program.log` (with the NO BOARD FOUND line if any).
+2. `2_Open_Dashboard.bat`: opens `dashboard\index.html#/demo` in Chrome (Edge if Chrome is missing; never the default
+   browser, since Web Serial needs Chrome or Edge).

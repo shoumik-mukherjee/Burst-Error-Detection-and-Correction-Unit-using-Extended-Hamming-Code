@@ -48,3 +48,6 @@ Pictures/
 
 # Backup copies
 *.bak
+
+# Report screenshot assets (Vivado checkpoints, logs), kept on disk only
+docs_assets/

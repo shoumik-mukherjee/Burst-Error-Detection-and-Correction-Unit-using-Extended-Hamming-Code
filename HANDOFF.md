@@ -20,6 +20,20 @@
   Test-Reply's return value, so a -Demo MISMATCH would still have ended "ALL REPLIES MATCH"; fixed by Write-Host.
 - Still to decide with the user: where the board result goes in the report, and whether the Hardware tab should cite
   `evidence/` (today Part B is filled live from the page only).
+- Demo launchers in the project root (committed 2026-12-22): `1_Program_Board.bat` (program the board, prints BOARD
+  PROGRAMMED / PROGRAMMING FAILED) and `2_Open_Dashboard.bat` (demo page in Chrome, else Edge). See board/MONDAY.md.
+
+## VIVADO PROJECT RETARGETED (2026-12-22)
+- `vivado_proj/burst_ecc.xpr`: project, synth_1 and impl_1 on xc7a50tftg256-1; differs from the old file only in those
+  3 part lines (sources already relative via $PPRDIR; no names, USNs or emails found; the <Project Path> header is
+  written by Vivado and accepted as is). synth_1 rerun: 41 of 32,600 LUTs (0.13%), 66 of 170 IOB, 0 registers.
+- Both testbenches run from the project in xsim: tb_hamming PASS 592 FAIL 0; tb_burst 7,840 trials, with interleaving
+  2,440 corrected / 4,380 detected / 1,020 silent. Sim top left on tb_burst.
+- Fix: the agent shell sets NoDefaultCurrentDirectoryInExePath=1, which makes project `launch_simulation` fail with
+  "Spawn failed" (compile.bat calls bare xvlog). Unset it for the Vivado child only:
+  `cmd /c "set "NoDefaultCurrentDirectoryInExePath=" & vivado.bat -mode batch -source ..."`.
+- README: new "FPGA board" section. Report, presentation and poster updated by the user for the EDGE Artix 7 (kept
+  local only, never committed).
 
 ## LEFT TO DO
 1. Layout check at 150% for the sizes not yet run: 1280x650, 1366x768, 1536x864, 1920x1080, 390x844 (ONE size per
@@ -30,8 +44,8 @@
    digital-twin view about a fixed axis; the buttons "Show details" and "All results" overlap; large gaps on the
    How it works page.
 5. Pipeline step 8 text runs past the window at 390x844.
-6. Clean `vivado_proj/burst_ecc.xpr` (old board part, names, local path). Ask before changing vivado_proj/.
-7. Update the report, presentation and poster for the EDGE Artix 7 and the measured results (ask first).
+6. (done 2026-12-22) `vivado_proj/burst_ecc.xpr` retargeted, see above.
+7. (done 2026-12-22, by the user) report, presentation and poster updated; local only.
 
 ## g5. Board display: LEDs D5/D6 + 7-segment (commits 2ea343a, 8cca8bf; run on the board, see above; NOT approved)
 - Pins: supplied by the user from the official EDGE XDC rev 2.1 (the page itself could not be fetched: bot check, then

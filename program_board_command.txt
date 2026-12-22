@@ -1,0 +1,9 @@
+Program the EDGE Artix 7 board (run in PowerShell from the project folder, board powered on, USB cable connected, dashboard disconnected):
+
+& "D:\vivado\2026.1\Vivado\bin\vivado.bat" -mode batch -source board\program.tcl -log board\build\program.log -journal board\build\program.jou
+
+Expected last lines: PROGRAMMED OK: DONE pin is 1.
+The display then shows dashes and D3 blinks once a second.
+
+To load the old bitstream (without the display and flag LEDs), add this at the end of the same command:
+-tclargs burst_ecc_uart_v1.bit

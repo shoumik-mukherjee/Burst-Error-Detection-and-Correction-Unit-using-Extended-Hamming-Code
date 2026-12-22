@@ -69,7 +69,7 @@ p0 = p1 ^ p2 ^ d0 ^ p4 ^ d1 ^ d2 ^ d3
 | `tb/tb_burst.v` | bursts of length 1-16 at every start position, 20 data values each, with and without interleaving |
 
 ## How to run (Vivado GUI)
-1. Vivado -> **Create Project** -> RTL Project -> tick "Do not specify sources at this time" -> pick any part.
+1. Vivado -> **Create Project** -> RTL Project -> tick "Do not specify sources at this time" -> part **xc7a50tftg256-1**.
 2. **Add Sources -> Add or create design sources** -> add all 6 files in `rtl/`.
 3. **Add Sources -> Add or create simulation sources** -> add both files in `tb/`.
 4. In the Sources window, under *Simulation Sources*, right-click `tb_hamming` (or `tb_burst`) ->
@@ -114,6 +114,28 @@ puts about L/4 errors into each codeword.
 
 Each count is a multiple of 20 (the 20 data values per start position). This means the outcome
 depended only on the burst length and start position, not on the data value.
+
+## FPGA board
+- **Board:** EDGE Artix 7 (Invent Logics), part **xc7a50tftg256-1**. The project `vivado_proj/burst_ecc.xpr` uses this part.
+- **`burst_ecc_top` after synthesis:** 41 of 32,600 LUTs (0.13%), 66 of 170 I/O, 0 registers (it is purely combinational).
+- **Board build** (`board/burst_ecc_uart_top.v`, the UART wrapper around the unchanged `burst_ecc_top`): 294 LUTs and
+  408 flip-flops after implementation (`dashboard/verify/board/burst_ecc_uart_top_utilization_impl.rpt`).
+- **Board result:** all 7,840 cases of `tb_burst` were sent to the board over UART, and **7,840 of 7,840 matched** the
+  expected result, with **0 link errors** (logs in `evidence/`).
+
+**How to run it on the board**
+1. Only once, after cloning: build the bitstream. The `.bit` file is not in the repository (`board/build/` is
+   gitignored). This needs Vivado with Artix-7 device support installed. From the project root (PowerShell or cmd):
+   ```
+   mkdir board\build
+   D:\vivado\2026.1\Vivado\bin\vivado.bat -mode batch -source board\build.tcl -log board\build\build.log -journal board\build\build.jou
+   ```
+   It ends with `BUILD DONE` and writes `board\build\burst_ecc_uart.bit`, the file `1_Program_Board.bat` loads.
+2. Plug in the USB cable, switch the board on and double-click `1_Program_Board.bat`. It should print `BOARD PROGRAMMED`.
+3. Double-click `2_Open_Dashboard.bat`. It opens the dashboard demo in Chrome or Edge (the board link needs Web Serial).
+4. Click **Connect** and pick the board's serial port.
+
+On another computer, change the Vivado path in the build command and inside `1_Program_Board.bat` (`D:\vivado\2026.1\Vivado\bin\vivado.bat`).
 
 ## Conclusion
 - The (8,4) SECDED codec on its own corrects every single-bit error and detects every double-bit
