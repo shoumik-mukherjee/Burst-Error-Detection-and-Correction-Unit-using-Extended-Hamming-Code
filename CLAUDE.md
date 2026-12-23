@@ -9,7 +9,7 @@ checks it. Its look comes from the old repo `fpga-accelerator-for-sparse-nn` (br
 Team names and USNs are kept out of the repo (local file dashboard/verify/site/names.local.txt).
 
 ## Status
-Dashboard parts (a)-(f) are committed; (f2) design changes and (g) board link are NOT approved. Commits, results and
+Dashboard parts (a)-(f) are committed; (f2) design changes and (g) board link are approved. Commits, results and
 what is left: HANDOFF.md.
 
 ## Board
