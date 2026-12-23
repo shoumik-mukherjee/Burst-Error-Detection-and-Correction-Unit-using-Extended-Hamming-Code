@@ -1,4 +1,4 @@
-# HANDOFF: board tested on the EDGE Artix 7 (both bitstreams pass), (f2) and (g) still not approved; state on 2026-12-21
+# HANDOFF: board tested on the EDGE Artix 7 (both bitstreams pass), (f2) and (g) approved on 23 December 2026; state on 2026-12-21
 
 ## NEXT SESSION
 - Git: branch main-full-local (full old history) is LOCAL ONLY, never push it. Documents (.docx/.pptx/.pdf) are not
@@ -52,15 +52,15 @@
 ## LEFT TO DO
 1. (done 2026-12-22) Layout check at 150%: all 6 sizes, 0 problems (ONE size per run: a full run ran out of memory).
 2. The screenshot script (section d).
-3. The user's approval of (f2) (and of (g) / g5).
-4. Hologram polish: cluttered, overlapping lines; the bottom circle is cut off by the caption text; a 3D drag-to-rotate
+3. (done 2026-12-23) The user's approval of (f2) (and of (g) / g5).
+4. (done 2026-12-22) Hologram polish: cluttered, overlapping lines; the bottom circle is cut off by the caption text; a 3D drag-to-rotate
    digital-twin view about a fixed axis; the buttons "Show details" and "All results" overlap; large gaps on the
    How it works page.
-5. Pipeline step 8 text runs past the window at 390x844.
+5. (done 2026-12-22) Pipeline step 8 text runs past the window at 390x844.
 6. (done 2026-12-22) `vivado_proj/burst_ecc.xpr` retargeted, see above.
 7. (done 2026-12-22, by the user) report, presentation and poster updated; local only.
 
-## g5. Board display: LEDs D5/D6 + 7-segment (commits 2ea343a, 8cca8bf; run on the board, see above; NOT approved)
+## g5. Board display: LEDs D5/D6 + 7-segment (commits 2ea343a, 8cca8bf; run on the board, see above; approved on 23 December 2026)
 - Pins: supplied by the user from the official EDGE XDC rev 2.1 (the page itself could not be fetched: bot check, then
   auto mode blocked the archive copy). led[2] J1 D5 = corrected, led[3] K1 D6 = uncorrectable (last valid run);
   digit[0..3] F2 E1 G5 G4 (DISP1 left .. DISP4 right), Seven_Seg[0..7] G2 G1 H5 H4 J5 J4 H2 H1 (A..G, DP). 4 digits,
@@ -82,7 +82,7 @@
 - `board/build/burst_ecc_uart_v1.bit` = the old bitstream (sha256 4b5af80f...). `program.tcl -tclargs <file>`.
   `board/MONDAY.md` section 4b (what D3-D6 and the display show; polarity fix).
 
-## g. PART (g): DONE, run on the board 2026-12-21 (7840/7840, see HARDWARE RESULT), NOT approved
+## g. PART (g): DONE, run on the board 2026-12-21 (7840/7840, see HARDWARE RESULT), approved on 23 December 2026
 - G1 `1232f25`: `board/uart_rx.v`, `uart_tx.v`, `burst_ecc_uart_top.v` (115200 8N1, divisor 434 = 115,207.37 baud,
   +0.0064 %; ping, cmd 01 run, cmd 02 detailed; 50 ms timeout; LEDs J3 heartbeat, H3 toggles per good frame),
   `edge_artix7.xdc` (only lines from the official EDGE XDC rev 2.1), `tb_burst_ecc_uart.v` (SystemVerilog, xvlog -sv),
@@ -130,19 +130,19 @@ Layout check on the current files (`run_layout_check.mjs "" <size> <dpr>`, from 
 - 150%: all 6 sizes 0 (finished 2026-12-22).
 - 390x844 at 100%, 4 problems, all on the Pipeline page, not the hologram: `pipeline-12-step8: CUT span.pr-act "treated
   as one error: position 2 is chec..." outside the window (x 33..501, width 390)` (4 times). The text runs past the window
-  at phone width (the routine work's `.pr-act` fix does not cover this line). NOT fixed (paused). Fix after (g).
+  at phone width (the routine work's `.pr-act` fix does not cover this line). Fixed on 22 December 2026 (pipeline.css).
 - MEMORY: the full run (all sizes in one go) was stopped by the system for low memory on 2026-12-20. Run it ONE SIZE AT A
   TIME (about 1 min 45 s each), e.g. `node dashboard/verify/layout/run_layout_check.mjs "" 1280x650 1.5`. One-size runs
   print the table but do not write the result file. In PowerShell empty "" arguments are dropped: use bash.
   The full runs write `layout_check_result.txt` (100%) and `layout_check_result_150.txt` (150%).
 
-Hologram: DONE, commit `a6da3e1` (not approved). Hologram check 245 / FAILED 0. Other checks on the current files:
+Hologram: DONE, commit `a6da3e1` (approved on 23 December 2026). Hologram check 245 / FAILED 0. Other checks on the current files:
 how 270/0, pipeline 477/0, hardware 201/0 (viewer vs VCD 15,864 values, 0 mismatches; focus fix `0e7f361`), live 33/0,
 site 8/0, visual 8/0, js check MISMATCHES 0, wave 5 cases, schematic 839 / 0 / 4. FPS 60 (visible Chrome, 150%).
 
-Read this first. Then read CLAUDE.md (design facts, board, checks). Nothing is pushed. (f2) is NOT approved.
+Read this first. Then read CLAUDE.md (design facts, board, checks). Nothing is pushed. (f2) is approved on 23 December 2026.
 Save point: commit `9f2769f` "WIP (f2): save point before model switch, not approved" (it holds half-done work, see b).
-Earlier save point: `b67eccc`. Last approved part: (f) `df7ec79`.
+Earlier save point: `b67eccc`. Last approved parts: (f2) and (g), approved on 23 December 2026.
 
 ## a. DONE in (f2) (all inside `9f2769f`; items 2, 3, 7 and part of 4 were already in `b67eccc`)
 - 2 Schematic bug: GSAP `fromTo` + settle in `js/schem.js`, `css/how.css`; real-screenshot check in `dashboard/verify/visual/`.
@@ -229,7 +229,7 @@ Old list:
    Demo before connect, hologram formed (+ board photo, kept outside the project), bits at U9, at U10, chip open,
    burst at the FI, spreading, answer, live waveform after 3 runs, finished schematic, chapter 6, Hardware, Pipeline,
    Welcome. Report the torn-line schematic bug as not reproduced; ask for the user's screenshot.
-4. Then part (g), the UART board link: plan in CLAUDE.md, NOT approved; show the design first.
+4. Then part (g), the UART board link: plan in CLAUDE.md, approved on 23 December 2026.
 
 ## e. FILES THE ROUTINE WORK MUST NOT TOUCH
 `dashboard/js/holo.js`, `dashboard/css/holo.css`, the hologram parts of `dashboard/js/demo.js`,
