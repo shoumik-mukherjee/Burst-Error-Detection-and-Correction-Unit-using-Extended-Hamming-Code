@@ -86,11 +86,11 @@
           <div class="reveal" id="reveal" hidden></div>
         </div>
         <div class="d-right holo-wrap" id="d-holo-wrap">
-          <div class="holo d-holo" id="d-holo" role="img" aria-label="Hologram of the board: a slowed-down replay of the run, with the blocks inside the chip in signal order, not the silicon layout. The written result is shown beside it."></div>
+          <div class="holo d-holo" id="d-holo" role="group" aria-label="Hologram of the board: a 3D model you can turn, and a slowed-down replay of the run, with the blocks inside the chip in signal order, not the silicon layout. The written result is shown beside it."></div>
           <div class="holo-foot">
             <p class="holo-sub">Slowed-down replay. The real logic has no clock.</p>
             <p class="holo-sub2">Inside the chip the blocks are drawn in signal order, not in their places on the silicon.</p>
-            <span class="holo-btns"><button class="btn btn-ghost btn-xs" id="d-skip" type="button" hidden>Skip<span class="pulse"></span></button><button class="btn btn-ghost btn-xs" id="d-replay" type="button" hidden>Replay<span class="pulse"></span></button></span>
+            <span class="holo-btns"><button class="btn btn-ghost btn-xs" id="d-view" type="button" hidden title="Drag the board, or use the arrow keys, to turn it">Reset view<span class="pulse"></span></button><button class="btn btn-ghost btn-xs" id="d-skip" type="button" hidden>Skip<span class="pulse"></span></button><button class="btn btn-ghost btn-xs" id="d-replay" type="button" hidden>Replay<span class="pulse"></span></button></span>
           </div>
         </div>
       </div>
@@ -125,6 +125,7 @@
     $("#d-ok").addEventListener("click", () => run());
     $("#d-skip").addEventListener("click", () => { if (holo) holo.skip(); });
     $("#d-replay").addEventListener("click", () => { if (lastResult && !pending) replay(lastResult); });
+    $("#d-view").addEventListener("click", () => { if (holo && holo.ok) holo.resetView(); });
     $("#d-connect").addEventListener("click", () => { if (root.BELIVE.mode() === "none") connectBoard(); else disconnect(); });
     $("#d-retry").addEventListener("click", () => { if (errRetry) errRetry(); });
     $("#d-usesim").addEventListener("click", () => { hideErr(); if (B()) B().close(); root.BELIVE.connect("sim"); });
@@ -161,12 +162,14 @@
 
   // ---------------------------------------------------------------- hologram (optional: the page works without it)
   function startHolo(hold) {
-    const box = $("#d-holo"), wrap = $("#d-holo-wrap");
+    const box = $("#d-holo"), wrap = $("#d-holo-wrap"), vb = $("#d-view");
+    if (vb) vb.hidden = true;                                           // Reset view: only while the board is there to turn
     if (!box || !root.BEHOLO || typeof root.BEHOLO.create !== "function") { if (wrap) wrap.hidden = true; return; }
     try { holo = root.BEHOLO.create(box, { reduce, freezeT: hold, freezeAngle: hold !== null ? -0.35 : null }); }
     catch (e) { holo = null; box.innerHTML = `<div class="holo-msg err" data-on="1"><b>The hologram could not start.</b><br>${esc(e.message)}. The written result is shown as usual.</div>`; }
     if (!holo || !holo.ok) { wrap.classList.add("nogl"); return; }
     holo.on("done", (r) => { if (pending && r === pending) { const res = pending; pending = null; replayButtons(false); reveal(res, false, true); } });
+    holo.on("state", (s) => { if (vb) vb.hidden = s === "off"; });
     if (connected()) holo.form({ instant: hold !== null || formInstant });
     formInstant = true;
     fitHolo();
@@ -462,7 +465,8 @@
       .add(() => { stage.hidden = true; G.set(stage, { autoAlpha: 1, y: 0 }); rv.hidden = false; wire(); })
       .from("#rv-glyph", { scale: .3, autoAlpha: 0, duration: .8, ease: "back.out(1.6)" })
       .from(rv.querySelectorAll(".rv-answer > :not(#rv-glyph)"), { y: 20, autoAlpha: 0, duration: .5, stagger: .08 }, "-=.5")
-      .from(rv.querySelectorAll(".rv-block, .rv-rule, .rv-more"), { x: 40, autoAlpha: 0, duration: .6, stagger: .12 }, "-=.6")
+      // (.rv-more sits in the .rv-actions row: it rises with that row, never slides sideways over "All results")
+      .from(rv.querySelectorAll(".rv-block, .rv-rule"), { x: 40, autoAlpha: 0, duration: .6, stagger: .12 }, "-=.6")
       .from(".rv-actions", { y: 20, autoAlpha: 0, duration: .5 }, "-=.4");
   }
 

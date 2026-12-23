@@ -1,5 +1,5 @@
-# site_check_result.txt -- written by run_site_check.mjs (2026-12-20T05:02:46.779Z). Do not edit by hand.
-files scanned for names: 87 (all of dashboard/ except vendor/ and fonts/); page files scanned for the old project: 22
+# site_check_result.txt -- written by run_site_check.mjs (2026-12-23T05:27:48.708Z). Do not edit by hand.
+files scanned for names: 89 (all of dashboard/ except vendor/ and fonts/); page files scanned for the old project: 22
 
 CHECKS 8
 FAILED 0

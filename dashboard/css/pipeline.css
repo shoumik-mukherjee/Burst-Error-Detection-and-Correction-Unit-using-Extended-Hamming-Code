@@ -94,7 +94,8 @@
 .pr-sig { display: inline-block; padding: 6px 10px; border-radius: 6px; background: var(--mask-deep); box-shadow: inset 0 0 0 1px rgba(241, 207, 114, .5);
           font: 500 15px/1.2 "Consolas", ui-monospace, monospace; color: var(--silk); }
 .pr-sig b { color: var(--gold-hi); }
-.pr-act { display: block; flex: 1 1 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 15px; line-height: 1.35; color: var(--silk); }
+/* white-space: normal: the How page's .nw { nowrap } (css/how.css) must not stop this sentence from wrapping on a phone */
+.pr-act, .pp-panel .pr-act.nw { display: block; flex: 1 1 100%; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; font-size: 15px; line-height: 1.35; color: var(--silk); }
 .pr-act.fx { color: var(--gold-hi); }
 .pr-act.det { color: var(--v-det); }
 .pr-out { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--silk-dim); }

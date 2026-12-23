@@ -1,0 +1,5 @@
+# twin_check_result.txt -- written by run_twin_check.mjs (2026-12-23T05:22:54.388Z). Do not edit by hand.
+model: 3822 triangles, 4059 outline segments (2490 / 2334 on the top side), 245 solder joints, underside parts: SO1 SO2 SO3 SO4 BR1 BR2 BC1 BQ BR3 BT BC2 BJ
+
+CHECKS 71
+FAILED 0

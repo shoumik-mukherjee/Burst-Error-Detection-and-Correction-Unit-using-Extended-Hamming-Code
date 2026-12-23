@@ -35,9 +35,22 @@
 - README: new "FPGA board" section. Report, presentation and poster updated by the user for the EDGE Artix 7 (kept
   local only, never committed).
 
+## DASHBOARD VISUAL UPDATE (2026-12-22, approved and committed on 23 December 2026; rollback point e479631)
+- Demo hologram is now a 3D twin (js/holo.js): faces + outlines with depth-buffer hidden-line removal, underside
+  (standoffs, resistor/capacitor rows, Q2-Q5, tantalums, solder joints) placed from the back photo, heights from the edge
+  photos. Drag (mouse/touch, touch-action pan-y), arrow keys, Home, "Reset view" button; turns about the fixed board centre;
+  stops drawing off screen (a 250 ms tick keeps the replay clock); no spin under reduced motion.
+- Auto-spin (2026-12-23): 0.13 rad/s about the vertical axis through the board's centre, direction and speed of e479631, before
+  and after a replay. A drag or key stops it; 2 s after the last touch it eases back up (1.2 s) from the same angle and tilt.
+  Reset view: start view, then it spins on. During a replay: front view, no spin. No drawing off screen or in a hidden tab.
+- Layout check done at all 6 sizes at 100% and 150%: 0 problems. After the auto-spin only the Demo page was rerun (1280x800
+  and 390x844, 100%): 0 problems.
+- Layout fixes: projector circle fits above the caption; reveal no longer slides "Show details" over "All results";
+  How page gaps removed (how.css, .nw scoped to .how); Pipeline step 8 text wraps at 390 px (pipeline.css).
+- New check: `node dashboard\verify\holo\run_twin_check.mjs` (71 checks, FAILED 0). Photos only in docs_assets\ (ignored).
+
 ## LEFT TO DO
-1. Layout check at 150% for the sizes not yet run: 1280x650, 1366x768, 1536x864, 1920x1080, 390x844 (ONE size per
-   run: a full run ran out of memory).
+1. (done 2026-12-22) Layout check at 150%: all 6 sizes, 0 problems (ONE size per run: a full run ran out of memory).
 2. The screenshot script (section d).
 3. The user's approval of (f2) (and of (g) / g5).
 4. Hologram polish: cluttered, overlapping lines; the bottom circle is cut off by the caption text; a 3D drag-to-rotate
@@ -114,7 +127,7 @@
 
 Layout check on the current files (`run_layout_check.mjs "" <size> <dpr>`, from bash; TOTAL PROBLEMS per size):
 - 100%: 1280x800 0, 1280x650 0, 1366x768 0, 1536x864 0, 1920x1080 0, 390x844 **4 (FAILED)**. All 6 sizes run.
-- 150%: 1280x800 0. NOT run yet: 1280x650, 1366x768, 1536x864, 1920x1080, 390x844.
+- 150%: all 6 sizes 0 (finished 2026-12-22).
 - 390x844 at 100%, 4 problems, all on the Pipeline page, not the hologram: `pipeline-12-step8: CUT span.pr-act "treated
   as one error: position 2 is chec..." outside the window (x 33..501, width 390)` (4 times). The text runs past the window
   at phone width (the routine work's `.pr-act` fix does not cover this line). NOT fixed (paused). Fix after (g).
@@ -199,7 +212,7 @@ Earlier save point: `b67eccc`. Last approved part: (f) `df7ec79`.
 DONE: d1 (crash cause confirmed: the held `ht=` link played a result without storing it in demo.js; fixed; Skip summary
 fixed; redesign: camera fill, U9 > U10 > U1 trail, FI moment, rising answer, signal-order note, RC groups not drawn;
 `verify/holo/parts_table.mjs` + `.txt`, `reference_comparison.txt`, FPS 60). d2: all checks above; layout 150% partly.
-LEFT: layout 150% (5 sizes), d3 screenshots (script: session scratchpad `shots.mjs`, may be gone; it takes Demo before
+LEFT (layout 150% since done): d3 screenshots (script: session scratchpad `shots.mjs`, may be gone; it takes Demo before
 connect, formed, ht=0.5/1.1/3.9/5.1/6.3/7.5/9.0 on ex=3, live wave after 3 runs, schematic, ch 6, Hardware, Pipeline,
 Welcome), then d4 = part (g), which now goes FIRST.
 Old list:

@@ -207,12 +207,18 @@
 /* fit the chapter art inside its card at every width */
 .how .ch-art { padding: var(--s3); }
 /* chart cards start level with their chapter heading (below the chapter number), with no empty band above or below */
-.how .ch { align-items: start; }
+/* each chapter is as tall as its content (the shared .ch rule makes every chapter 76% of the window tall, which left
+   large empty bands between the How chapters) */
+.how .ch { align-items: start; min-height: 0; padding: var(--s4) 0; }
+/* the title screen and the closing call to action: as tall as their content, not a full / 70% window of empty space */
+.how .how-head { min-height: 0; padding: calc(var(--s5) + 40px) 0 var(--s3); }
+.how .sc-sec { padding-top: var(--s4); }
+.how .how-end { min-height: 0; padding: var(--s6) 0; }
 .how .ch-art { margin-top: calc(22px + var(--s2)); align-content: start; min-height: 0; }
 .ch-line { display: block; }
 .ch-line + .ch-line { margin-top: 6px; }
 .ch-line.ch-after { margin-top: var(--s2); }
-.nw { white-space: nowrap; }
+.how .nw { white-space: nowrap; }                       /* scoped: the Pipeline page uses .nw for its fade-in cells */
 .xor-rows .xr { flex-direction: column; align-items: flex-start; gap: 4px; }
 .xor-rows .xr .lab { min-width: 0; text-align: left; }
 .enc-row .cells .b, .dec-row .cells .b, .il-cw .cells .b { width: 21px; }

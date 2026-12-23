@@ -1,11 +1,14 @@
 /* dashboard/css/holo.css -- the hologram (js/holo.js) on the Demo page. Adapted from the reference; colours and fonts from css/app.css. */
 /* no background of its own: the page background (colour + diagonal pattern) continues behind it, so there is no seam */
 .holo { position: relative; overflow: hidden; min-height: 0; }
-.holo > .holo-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; pointer-events: auto;
+/* drag turns the board (js/holo.js). touch-action: pan-y keeps a vertical swipe for the page's own scrolling on a phone */
+.holo > .holo-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; pointer-events: auto; touch-action: pan-y; outline: none;
            -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 92%, transparent);
            -webkit-mask-composite: source-in;
            mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 92%, transparent);
            mask-composite: intersect; }
+.holo > .holo-gl.drag { cursor: grabbing; }
+.holo:has(> .holo-gl:focus-visible) { box-shadow: inset 0 0 0 2px var(--gold-hi); }
 .holo > * { position: absolute; left: 0; top: 0; margin: 0; pointer-events: none; transition: opacity .35s; }
 .holo > [data-on="0"], .holo > :not(canvas):not([data-on]) { opacity: 0 !important; visibility: hidden; }
 /* the ONE caption of the part or block that is lit (js/holo.js caption()) */

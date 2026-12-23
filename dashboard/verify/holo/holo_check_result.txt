@@ -1,4 +1,4 @@
-Hologram check (dashboard/verify/holo/run_holo_check.mjs), 2026-12-20, 1280 x 800 unless stated
+Hologram check (dashboard/verify/holo/run_holo_check.mjs), 2026-12-23, 1280 x 800 unless stated
 
 ex 0: page NO ERROR 0xA3C5 [corrected = 0, uncorrectable = 0]   hologram NO ERROR 0xA3C5 [corrected = 0, uncorrectable = 0]
 ex 1: page CORRECTED 0xA3C5 [corrected = 1, uncorrectable = 0]   hologram CORRECTED 0xA3C5 [corrected = 1, uncorrectable = 0]
@@ -111,7 +111,7 @@ PASS  after input change (data_in 0xA3C4): red DIL bits per codeword = deinterle
 PASS  after input change (data_in 0xA3C4): wrong data_out bits stay red at the end  (0x0000)
 PASS  after input change (data_in 0xA3C4): ending = repaired (every hit codeword fixed)  (fix,fix,fix,fix)
 PASS  after input change: the run used the new word  (0xA3C4)
-PASS  tab hidden: replay clock stopped  (3.02 -> 3.02 s)
+PASS  tab hidden: replay clock stopped  (3.01 -> 3.01 s)
 PASS  tab hidden: no answer yet
 PASS  tab shown again: replay finished
 PASS  after tab hidden: written result shown
@@ -238,22 +238,22 @@ PASS  nothing above the hologram: it is the first thing in its column  (d-holo)
 PASS  the page says the chip's blocks are in signal order, not the silicon layout  (Inside the chip the blocks are drawn in signal order, not in their places on the silicon.)
 PASS  board: the named parts are drawn (FPGA, USB-B, USB chip, HDMI, VGA, 7-segment, switches, LEDs, buttons, reset, headers)  (all drawn)
 PASS  board: the small-part groups whose places the photo does not give are not drawn  (RC1 not drawn, RC2 not drawn, RC3 not drawn)
-PASS  1280x800 after Run: .holo-sub fully in view  (top 567, bottom 589, free from 108 to 800)
-PASS  1280x800 after Run: #d-holo fully in view  (top 128, bottom 559, free from 108 to 800)
+PASS  1280x800 after Run: .holo-sub fully in view  (top 575, bottom 597, free from 108 to 800)
+PASS  1280x800 after Run: #d-holo fully in view  (top 128, bottom 567, free from 108 to 800)
 PASS  1280x800 after Run: window not scrolled  (scrollY 0)
 PASS  1280x800 after the replay: window not scrolled  (scrollY 0)
 PASS  1280x800 after the replay: verdict in view  (top 151, bottom 204)
-PASS  1280x650 after Run: .holo-sub fully in view  (top 519, bottom 541, free from 108 to 650)
-PASS  1280x650 after Run: #d-holo fully in view  (top 128, bottom 511, free from 108 to 650)
+PASS  1280x650 after Run: .holo-sub fully in view  (top 526, bottom 548, free from 108 to 650)
+PASS  1280x650 after Run: #d-holo fully in view  (top 128, bottom 518, free from 108 to 650)
 PASS  1280x650 after Run: window not scrolled  (scrollY 0)
 PASS  1280x650 after the replay: window not scrolled  (scrollY 0)
-PASS  1366x768 after Run: .holo-sub fully in view  (top 569, bottom 591, free from 108 to 768)
-PASS  1366x768 after Run: #d-holo fully in view  (top 128, bottom 561, free from 108 to 768)
+PASS  1366x768 after Run: .holo-sub fully in view  (top 577, bottom 599, free from 108 to 768)
+PASS  1366x768 after Run: #d-holo fully in view  (top 128, bottom 569, free from 108 to 768)
 PASS  1366x768 after Run: window not scrolled  (scrollY 0)
 PASS  1366x768 after the replay: window not scrolled  (scrollY 0)
 PASS  1366x768 after the replay: verdict in view  (top 151, bottom 208)
-PASS  1536x864 after Run: .holo-sub fully in view  (top 571, bottom 593, free from 108 to 864)
-PASS  1536x864 after Run: #d-holo fully in view  (top 128, bottom 563, free from 108 to 864)
+PASS  1536x864 after Run: .holo-sub fully in view  (top 578, bottom 600, free from 108 to 864)
+PASS  1536x864 after Run: #d-holo fully in view  (top 128, bottom 570, free from 108 to 864)
 PASS  1536x864 after Run: window not scrolled  (scrollY 0)
 PASS  1536x864 after the replay: window not scrolled  (scrollY 0)
 PASS  1536x864 after the replay: verdict in view  (top 151, bottom 212)
